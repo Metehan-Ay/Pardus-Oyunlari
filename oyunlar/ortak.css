@@ -80,3 +80,12 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .p0{background:var(--kirmizi)}.p1{background:var(--amber)}
 .hedef::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:var(--yesil);box-shadow:0 0 0 calc(var(--h)*.04) rgba(0,0,0,.35)}
 .kart{background:#fbfaf5;border-radius:8%/6%;box-shadow:0 .15rem .3rem rgba(0,0,0,.5);position:absolute}
+.dugme.cik{background:var(--kirmizi)}
+/* Sürüklenebilir ayar çubuğu */
+.cubukayar{height:4.2rem;border-radius:.6rem;background:linear-gradient(90deg,#3fbf7f,#ffb41f 55%,#e8503f);position:relative;margin:.4rem .25rem;overflow:hidden}
+.cubukayar b{position:absolute;top:0;right:0;bottom:0;background:rgba(10,16,22,.78);border-left:.35rem solid #fff}
+.oyuncu{display:flex;align-items:center;background:var(--panel);border-radius:.6rem;padding:.5rem .8rem;margin:.2rem .25rem;font-size:1.35rem;font-weight:bold;border-left:.5rem solid transparent;min-height:3.4rem}
+.oyuncu.sirada{border-left-color:var(--amber);background:var(--panel2)}
+.oyuncu span{flex:1 1 0}
+.oyuncu i{width:1.25rem;height:1.25rem;border-radius:50%;margin-left:.15rem;display:inline-block}
+.kor{position:absolute;font-size:calc(var(--h)*.17);line-height:1;text-decoration:none}

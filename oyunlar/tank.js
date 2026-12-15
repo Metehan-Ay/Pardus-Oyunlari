@@ -1,5 +1,5 @@
 /* Tank düellosu: sırayla atış, toprak patlamalarla oyulur. */
-O.ekle({id:'tank',ad:'Tank Düellosu',tur:'masa',iki:true,renk:'#6d6236',nasil:'Sahaya dokunup nişan al, oklarla ince ayar yap, Ateş. Rüzgâra dikkat et.',
+O.ekle({id:'tank',ad:'Tank Düellosu',tur:'masa',iki:true,renk:'#6d6236',nasil:'Sahada parmağını sürükleyip nişan al, oklarla ince ayar yap, Ateş. Rüzgâra dikkat et.',
 ikon:'<path d="M0 78q25-14 50-4t50 0v26H0z" fill="#4d7a3a"/><path d="M50 46L84 26l4 6-34 22z" fill="#39424d"/><path d="M34 48q0-14 16-14t16 14z" fill="#c9a03a"/><rect x="22" y="48" width="56" height="13" rx="4" fill="#ffb41f"/><rect x="18" y="60" width="64" height="15" rx="7" fill="#39424d"/><g fill="#93a7b8"><circle cx="27" cy="67.500" r="5"/><circle cx="42" cy="67.500" r="5"/><circle cx="58" cy="67.500" r="5"/><circle cx="73" cy="67.500" r="5"/></g>',
 basla:function(a){
   var W=1040,H=560,G=330,zem=[],t,sira=0,mermi=null,ruz=0,P=O.parca(),patla=null,mesgul=true,iz=[],oyuk=0,f1=Math.random()*6,f2=Math.random()*6,bul=O.dizi(5,function(){return{x:O.rast(W),y:40+O.rast(110),r:18+O.rast(18)};});
@@ -9,10 +9,11 @@ basla:function(a){
   function ad(s){return a.iki?['Kırmızı','Sarı'][s]:['Sen','Bilgisayar'][s];}
   function bende(){return !mesgul&&!a.bittiMi()&&(a.iki||!sira);}
   function namlu(k,s){var A=k.aci*Math.PI/180,y=s?-1:1;return{x:k.x+Math.cos(A)*34*y,y:k.y-25-Math.sin(A)*34,u:Math.cos(A)*k.guc*6.6*y,v:-Math.sin(A)*k.guc*6.6};}
-  var x=a.tuval(W,H,function(X,Y){
+  function nisan(X,Y){
     if(!bende())return;var k=t[sira],dx=(X-k.x)*(sira?-1:1),dy=k.y-25-Y;
     k.aci=Math.round(Math.max(5,Math.min(88,Math.atan2(dy,Math.max(dx,1))*57.3)));k.guc=Math.round(Math.max(15,Math.min(100,Math.hypot(dx,dy)/5.2)));yaz();
-  });
+  }
+  var x=a.tuval(W,H,nisan);x.sur=function(t,X,Y){if(t===1)nisan(X,Y);};
   var p=O.el('tuslar',a.panel());p.style.gridTemplateColumns='1fr 1.3fr 1fr';
   function satir(ad,alan,en,cok){
     var e=O.el('tus',p,'−');var o=O.el('',p);o.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold';var b=O.el('tus',p,'+');

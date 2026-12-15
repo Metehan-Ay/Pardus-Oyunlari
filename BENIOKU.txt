@@ -9,13 +9,18 @@ NASIL AÇILIR
 Kurulum, internet, terminal ve yönetici izni gerekmez.
 
 NASIL OYNANIR
-Her şey tek dokunuşla oynanır; klavye ve sürükleme yoktur.
-2 kişilik oyunlar sırayla oynanır.
+Her şey parmakla oynanır: dokun ya da sürükle. Klavye gerekmez.
+2 kişilik oyunlar sırayla oynanır. Kızma Birader 4 kişiye kadar oynanır.
+Tam ekrandan çıkmak için alttaki kırmızı "Tam ekrandan çık" düğmesine dokun.
+Tam ekran F11 tuşuyla açıldıysa tarayıcı bunu sayfaya kapattırmaz; yine F11 gerekir.
 
 KAYITLAR
-Rekorlar ve Şehrini Büyüt kaydı USB'de değil, o tahtanın tarayıcısında durur.
+Rekorlar ve Simit Fırını kaydı USB'de değil, o tahtanın tarayıcısında durur.
 Tarayıcı verileri silinirse ya da başka tahtaya geçilirse kayıt orada olmaz.
-Şehri taşımak için oyunun içindeki yedek alma ve yükleme düğmelerini kullan.
+Simit Fırını'nı taşımak için dükkândaki "Kayıt" düğmesinden yedek al, öbür tahtada yükle.
 
 YAVAŞ TAHTA
 Oyun yavaş kaldığını görürse çizim kalitesini kendiliğinden düşürür.
+
+KAYNAK
+Satranç taşları: Colin M.L. Burnett (cburnett), GPLv2 veya üstü.

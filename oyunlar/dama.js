@@ -47,11 +47,11 @@ var K={
 };
 O.damaK=K;
 var TAC='<path d="M26 66V36l12 12 12-18 12 18 12-12v30z" fill="#0a1016"/>';
-O.ekle({id:'dama',ad:'Dama',tur:'masa',iki:true,renk:'#8a5a33',nasil:'Taşına, sonra yeşil noktaya dokun. Taş alma varsa almak zorunludur, en çok alan yol seçilir.',
+O.ekle({id:'dama',ad:'Dama',tur:'masa',iki:true,renk:'#8a5a33',nasil:'Taşını sürükle ya da taşa, sonra yeşil noktaya dokun. Taş alma varsa almak zorunludur, en çok alan yol seçilir.',
 ikon:'<path d="M10 10h40v40H10zM50 50h40v40H50z" fill="#f0d9b0"/><path d="M50 10h40v40H50zM10 50h40v40H10z" fill="#5d3a1f"/><circle cx="30" cy="70" r="15" fill="#e8503f"/><circle cx="70" cy="30" r="15" fill="#ffb41f"/>',
 basla:function(a){
   var M,yol=[],secenek=[];
-  var g=a.izgara(8,8,function(i){
+  function bas(i){
     if(!M||M.kilitli)return;
     var d=yol.length,uygun=d?secenek.filter(function(h){return h.yol[d]===i;}):[];
     if(uygun.length){
@@ -62,7 +62,9 @@ basla:function(a){
     if(d>1)return; // çoklu alma sürüyor
     secenek=K.hamleler(M.s).filter(function(h){return h.yol[0]===i;});
     yol=secenek.length?[i]:[];ciz(M);
-  });
+  }
+  var g=a.izgara(8,8,bas);
+  a.tasi(g,bas,function(i){if(!M||M.kilitli)return null;if(yol[yol.length-1]!==i)bas(i);return yol[yol.length-1]===i?g.h[i].firstChild:null;});
   var gosterilen=null;
   function ciz(M){
     var t=M.s.t.slice(),d=yol.length,oynar={};

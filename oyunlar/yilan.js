@@ -1,4 +1,4 @@
-O.ekle({id:'yilan',ad:'Yılan',tur:'hareket',renk:'#3f8f4f',nasil:'Oklara dokunup yılanı yemlere götür. Duvara ve kendine çarpma.',
+O.ekle({id:'yilan',ad:'Yılan',tur:'hareket',renk:'#3f8f4f',nasil:'Parmağını kaydırarak ya da oklarla yılanı yemlere götür. Duvara ve kendine çarpma.',
 ikon:'<path d="M16 78h40V52H30V26h44" fill="none" stroke="#c9f2a5" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="23" r="3.5" fill="#0a1016"/><circle cx="80" cy="70" r="9" fill="#e8503f"/>',
 basla:function(a){
   var W=20,H=14,B=30,y=[[6,7],[5,7],[4,7]],yon=1,sira=[],yem,puan=0,D=[[0,-1],[1,0],[0,1],[-1,0]],basladi=false;

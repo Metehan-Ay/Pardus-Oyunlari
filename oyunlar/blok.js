@@ -1,7 +1,7 @@
 (function(){
 var P=[[[0,1],[1,1],[2,1],[3,1]],[[1,0],[2,0],[1,1],[2,1]],[[1,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]]];
 var N=[4,0,3,3,3,3,3],R=['#3fc1d6','#ffb41f','#9a78e8','#3fbf7f','#e8503f','#4f7fe0','#f08a24'];
-O.ekle({id:'blok',ad:'Blok Düşürme',tur:'hareket',renk:'#27406e',nasil:'Düşen blokları yerleştir. Dolan satır silinir, on satırda bir hızlanır.',
+O.ekle({id:'blok',ad:'Blok Düşürme',tur:'hareket',renk:'#27406e',nasil:'Bloğu parmağınla sürükle, dokununca döner, aşağı hızlı çekince iner. Düğmeler de çalışır. Dolan satır silinir, on satırda bir hızlanır.',
 ikon:'<g fill="#9a78e8"><path d="M38 10h22v22H38zM16 32h22v22H16zM38 32h22v22H38zM60 32h22v22H60z"/></g><path d="M10 68h44v22H10z" fill="#ffb41f"/><path d="M60 68h30v22H60z" fill="#3fbf7f"/>',
 basla:function(a){
   var W=10,H=18,B=30,t=O.dizi(W*H,-1),p,siradaki=O.rast(7),satir=0,puan=0,birik=0,torba=[];
@@ -31,11 +31,19 @@ basla:function(a){
   function yana(d){if(sigar(p.h,p.x+d,p.y))p.x+=d;}
   function dondur(){if(!N[p.k])return;var h=p.h.map(function(b){return[N[p.k]-1-b[1],b[0]];});
     [0,-1,1,-2,2].some(function(d){if(sigar(h,p.x+d,p.y)){p.h=h;p.x+=d;return true;}return false;});}
-  var x;yeni();x=a.tuval(W*B+130,H*B,null,ciz);
+  var x;yeni();x=a.tuval(W*B+130,H*B,function(X,Y){s0={x:X,y:Y,o:false,t:Date.now(),y0:Y};},ciz);
+  var s0=null;
+  function indir(){while(sigar(p.h,p.x,p.y+1))p.y++;kilitle();}
+  x.sur=function(t,X,Y){
+    if(!s0)return;
+    if(t===1){while(X-s0.x>B){yana(1);s0.x+=B;s0.o=true;}while(s0.x-X>B){yana(-1);s0.x-=B;s0.o=true;}while(Y-s0.y>B*1.2){s0.y+=B*1.2;s0.o=true;if(sigar(p.h,p.x,p.y+1))p.y++;}}
+    else{if(!s0.o)dondur();else if(Y-s0.y0>B*4&&Date.now()-s0.t<320)indir();s0=null;}
+    ciz(x);
+  };
   var T=O.el('tuslar',a.panel());T.style.gridTemplateColumns='1fr 1fr';
   [[O.ok(270),function(){yana(-1);}],[O.ok(90),function(){yana(1);}],
    [O.svg('<path d="M78 34A34 34 0 1 0 84 58" fill="none" stroke="currentColor" stroke-width="11"/><path d="M90 12v32H58z" fill="currentColor"/>')+'<small>Çevir</small>',dondur],
-   [O.ok(180)+'<small>İndir</small>',function(){while(sigar(p.h,p.x,p.y+1))p.y++;kilitle();}]].forEach(function(k){
+   [O.ok(180)+'<small>İndir</small>',indir]].forEach(function(k){
     var e=O.el('tus',T,k[0]);e.style.minHeight='8.5rem';O.dokun(e,function(){if(a.bittiMi())return;k[1]();ciz(x);});});
   yazi();
   a.kare(function(dt){

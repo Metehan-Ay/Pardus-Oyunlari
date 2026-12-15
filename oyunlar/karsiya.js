@@ -1,4 +1,4 @@
-O.ekle({id:'karsiya',ad:'Karşıya Geç',tur:'hareket',renk:'#3f6b54',nasil:'Oklarla ilerle. Yolda araçlardan kaç, nehirde kütüklerin üstüne bas.',
+O.ekle({id:'karsiya',ad:'Karşıya Geç',tur:'hareket',renk:'#3f6b54',nasil:'Parmağını kaydır ya da oklara bas. Yolda araçlardan kaç, nehirde kütüklerin üstüne bas.',
 ikon:'<path d="M0 12h100v26H0z" fill="#2f7fb5"/><path d="M0 38h100v12H0zM0 86h100v14H0z" fill="#5c9a4a"/><path d="M0 50h100v36H0z" fill="#39424d"/><path d="M6 67h16v3H6zM42 67h16v3H42zM78 67h16v3H78z" fill="#f2f5f7"/><rect x="12" y="18" width="40" height="13" rx="6" fill="#8a5a33"/><rect x="58" y="53" width="26" height="12" rx="3" fill="#e8503f"/><rect x="14" y="72" width="26" height="12" rx="3" fill="#ffb41f"/><circle cx="50" cy="92" r="7" fill="#f2f5f7"/>',
 basla:function(a){
   var N=13,S=11,B=60,W=N*B,H=S*B,can=3,tur=0,k={x:6,y:S-1,g:0,X:6*B+30,Y:(S-1)*B+30},h=[.75,1.1,1.5][a.z],sira=[],P=O.parca(),oldu=0;

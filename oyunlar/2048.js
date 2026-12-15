@@ -1,6 +1,6 @@
 (function(){
 var R={2:'#dfe7ee',4:'#b9d3e8',8:'#ffd27a',16:'#ffb41f',32:'#f58a3c',64:'#e8503f',128:'#c9418a',256:'#9a78e8',512:'#5f6fe0',1024:'#3d9be0',2048:'#3fbf7f'};
-O.ekle({id:'2048',ad:'2048',tur:'zeka',renk:'#c2703a',nasil:'Oklarla bütün sayıları kaydır, aynı sayılar birleşir. Kolayda geniş, zorda dar alan vardır.',
+O.ekle({id:'2048',ad:'2048',tur:'zeka',renk:'#c2703a',nasil:'Parmağını kaydır ya da oklara bas, aynı sayılar birleşir. Kolayda geniş, zorda dar alan vardır.',
 ikon:'<rect x="12" y="12" width="36" height="36" rx="6" fill="#dfe7ee"/><rect x="52" y="12" width="36" height="36" rx="6" fill="#ffb41f"/><rect x="12" y="52" width="36" height="36" rx="6" fill="#9a78e8"/><rect x="52" y="52" width="36" height="36" rx="6" fill="#3fbf7f"/><g font-size="26" font-weight="bold" font-family="sans-serif" text-anchor="middle" fill="#0a1016"><text x="30" y="39">2</text><text x="70" y="39">0</text><text x="30" y="79">4</text><text x="70" y="79">8</text></g>',
 basla:function(a){
   var n=5-a.z,N=n*n,hedef=[2048,2048,256][a.z],t=O.dizi(N,0),puan=0,kazandi=false,g=a.izgara(n,n,null,'bosluklu');
@@ -25,7 +25,7 @@ basla:function(a){
     if(!kazandi&&t.indexOf(hedef)>=0){kazandi=true;O.ses('kazan');a.durum(hedef+' yaptın! Devam et.');}
     if([0,1,2,3].every(function(y){return !kaydir(y,t).oldu;}))
       a.bitti(kazandi?hedef+' yaptın!':'Yer kalmadı','Puan: '+puan+'. '+a.rekor(puan),kazandi);
-  });
+  },true);
   function boya(i){
     var v=t[i],e=g.h[i];e.className='h';e.style.background=O.RENK.panel;
     e.innerHTML=v?'<div style="width:100%;height:100%;border-radius:12%;display:flex;align-items:center;justify-content:center;color:'+(v>16&&v!==512?'#fff':'#0a1016')+';background:'+(R[v]||'#f2f5f7')+';font-size:calc(var(--h)*'+(v>999?.32:v>99?.4:.48)+');box-shadow:inset 0 calc(var(--h)*-.06) 0 rgba(0,0,0,.15)">'+v+'</div>':'';
