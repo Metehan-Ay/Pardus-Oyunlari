@@ -1,0 +1,21 @@
+PARDUS OYUNLARI
+
+NASIL AÇILIR
+1. Bu klasörün tamamını USB belleğe kopyala (OYUNLARI-BASLAT.html ile "oyunlar" klasörü yan yana kalmalı).
+2. USB'yi tahtaya tak, klasörü dosya yöneticisinde aç.
+3. OYUNLARI-BASLAT.html dosyasını aç. Oyunlar tarayıcıda (Firefox ya da Chromium) başlar.
+4. Alttaki "Tam ekran" düğmesine dokun.
+
+Kurulum, internet, terminal ve yönetici izni gerekmez.
+
+NASIL OYNANIR
+Her şey tek dokunuşla oynanır; klavye ve sürükleme yoktur.
+2 kişilik oyunlar sırayla oynanır.
+
+KAYITLAR
+Rekorlar ve Şehrini Büyüt kaydı USB'de değil, o tahtanın tarayıcısında durur.
+Tarayıcı verileri silinirse ya da başka tahtaya geçilirse kayıt orada olmaz.
+Şehri taşımak için oyunun içindeki yedek alma ve yükleme düğmelerini kullan.
+
+YAVAŞ TAHTA
+Oyun yavaş kaldığını görürse çizim kalitesini kendiliğinden düşürür.
