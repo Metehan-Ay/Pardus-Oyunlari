@@ -182,7 +182,9 @@ basla:function(a){
     terfi.style.cssText='position:absolute;z-index:8;background:#f2f5f7;border-radius:.5rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.7);left:'+e.offsetLeft+'px;top:'+(as?e.offsetTop-3*b:e.offsetTop)+'px;width:'+b+'px';
     [5,2,4,3].forEach(function(v){var t=O.el('h',terfi,tas(v*w));t.style.borderBottom='1px solid #c9d2da';O.dokun(t,function(q){if(q.stopPropagation)q.stopPropagation();terfi.remove();terfi=null;h.v=v;hamle(h);});});
   }
-  var eski=[];
+  var eski=[],resL={};
+  function tasResim(v){if(!resL[v]){var i=resL[v]=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(tas(v).replace('<svg ','<svg width="160" height="160" '));}return resL[v];}
+  [1,2,3,4,5].forEach(function(v){tasResim(v);tasResim(-v);});
   function ciz(){
     var s=KON[bak],son=bak?HAM[bak-1]:null,ac=bak===KON.length-1,sah=sahta(s,s.sira)?s.t.indexOf(s.sira?-6:6):-1;
     for(var j=0;j<64;j++){
@@ -210,7 +212,7 @@ basla:function(a){
   }
   function yurut(h){ // tahtayı ve kaydı ilerletir, ses ve efekt verir
     var vu=S.t[h.b]||(h.x==='ep'?1:0),vs=S.sira;SAN.push(yazilis(S,h));HAM.push(h);S=K.oyna(S,h);KON.push(S);bak=KON.length-1;sec=-1;hed=[];oklar=[];ciz();kay(h.a,h.b);if(h.x==='rok')kay(h.b>h.a?h.a+3:h.a-4,(h.a+h.b)/2);
-    if(vu){a.patla(kr(h.b),vs?'#f2f5f7':'#39424d',14,150);a.halka(kr(h.b),'#ffd24a',.9,150);O.gurultu(.12,800,.5);O.nota(300,.06);}else O.nota(520,.06);
+    if(vu){var ep=h.x==='ep'?h.b+(vs?-8:8):h.b,A=kr(h.a).getBoundingClientRect(),B=kr(h.b).getBoundingClientRect();a.parcala(kr(ep),tasResim(vu<0||h.x==='ep'&&!vs?-Math.abs(vu):vu),vs?'#ffe9b8':'#ffb347',Math.atan2(B.top-A.top,B.left-A.left),130);a.sure(function(){O.gurultu(.16,700,.6);O.nota(190,.12);},130);}else O.nota(520,.06);
     if(sahta(S,S.sira)){a.halka(kr(S.t.indexOf(S.sira?-6:6)),'#e8503f',1.7,200);O.nota(760,.12,.05);}
   }
   function hamle(h){

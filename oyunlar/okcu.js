@@ -13,7 +13,7 @@ basla:function(a){
   a.kare(function(d){
     if(!ucan&&bek<=0)t+=d;
     if(bek>0){bek-=d;if(bek<=0){
-      if(atis[0]===ADET&&atis[1]===ADET){var k=puan[0]===puan[1]?-1:puan[0]>puan[1]?0:1;a.bitti(k<0?'Berabere!':a.iki?ad(k)+' kazandı!':k?'Bilgisayar kazandı':'Kazandın!',puan[0]+' – '+puan[1],a.iki||k<1);return;}
+      if(atis[0]===ADET&&atis[1]===ADET){var k=puan[0]===puan[1]?-1:puan[0]>puan[1]?0:1;a.bitti(k<0?'Berabere!':a.iki?ad(k)+' kazandı!':k?'Bilgisayar kazandı':'Kazandın!',puan[0]+' – '+puan[1]+'. '+a.rekor(a.iki?Math.max(puan[0],puan[1]):puan[0]),a.iki||k<1);return;}
       sira=1-sira;if(ok.length>=4)ok=[];yz=null;yeniRuz();yaz();
       if(!a.iki&&sira)a.sure(function(){var s=[105,62,30][a.z];at({x:C[0]-ruz+(Math.random()+Math.random()-1)*s*1.6,y:C[1]+(Math.random()+Math.random()-1)*s*1.6});},900);
     }}

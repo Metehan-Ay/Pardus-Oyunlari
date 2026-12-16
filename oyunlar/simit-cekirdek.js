@@ -25,7 +25,10 @@ var AGAC=[
 var TARIF=['Sokak simidi','Ankara simidi','İzmir gevreği','Pekmezli simit','Çıtır simit','Kaşarlı simit','Zeytinli simit','Sucuklu simit','Tereyağlı simit','Ayçekirdekli simit','Haşhaşlı simit','Çörek otlu simit','Kandil simidi','Tahinli çörek','Peynirli açma','Zeytinli açma','Patatesli poğaça','Dereotlu poğaça','Cevizli çörek','Mahlepli çörek','Tam buğday simidi','Çavdar simidi','Mısır unlu simit','Siyez simidi','Yulaflı simit','Pastırmalı simit','Acılı simit','Kekikli simit','Biberiyeli simit','Domatesli simit','Sarımsaklı simit','Ballı simit','Tarçınlı simit','Fındıklı simit','Antep fıstıklı simit','Çikolatalı simit','Kahveli simit','Portakallı simit','Vanilyalı simit','Karamelli simit','Çift kavrulmuş simit','Odun ateşi simidi','Taş devri simidi','Saray simidi','Kervan simidi','İpek Yolu simidi','Boğaz simidi','Kutup simidi','Çöl simidi','Volkan simidi','Bulut simidi','Ay simidi','Mars simidi','Yerçekimsiz simit','Işık hızında simit','Antimadde simidi','Kuantum simidi','Zamansız simit','Paralel simit','Kusursuz simit'];
 var HEDEF=[
   {ad:'Altın Simit',f:8e15},{ad:'Yakut Simit',f:6e17},{ad:'Zümrüt Simit',f:8e19},{ad:'Safir Simit',f:1e22},{ad:'Ametist Simit',f:2.5e23},{ad:'Ay Taşı Simit',f:4e24},{ad:'Kehribar Simit',f:4e25},{ad:'Buz Simit',f:4e26},{ad:'Ateş Simit',f:6e27},{ad:'Gece Simit',f:1e29},{ad:'Elmas Simit',f:1.5e30},{ad:'Meteor Simit',f:1.5e31},{ad:'Kuyruklu Yıldız Simit',f:1e32},{ad:'Galaksi Simit',f:6e32},{ad:'Nova Simit',f:2.5e33}];
+function sayi(v){return typeof v==='number'&&isFinite(v)&&v>=0;}
 function esik(v,l){var n=0;while(n<l.length&&v>=l[n])n++;return n;}
+/* Yapı seviyeleri: gerçek saatle süren inşaat. Devirden sonra da kalır. g: gereken adet, s: saat, d: bedel (dakikalık üretim) */
+var SEVIYE=[{ad:'Bakımlı',g:10,s:1,d:15},{ad:'Bayramlık',g:25,s:4,d:30},{ad:'Fenerli',g:50,s:10,d:60},{ad:'Işıltılı',g:75,s:20,d:90},{ad:'Altın',g:100,s:36,d:120}],SEVK=1.5;
 /* Başarımlar: her biri üretimi kalıcı olarak %1 artırır */
 var BASARIM=[];
 (function(){
@@ -38,24 +41,26 @@ var BASARIM=[];
   dizi('v','Nesilden nesile',[1,3,5,10,20,40],'kez fırını devret',function(s){return s.dev;});
   dizi('m','Söz verdik',[1,5,15,30,60,100,180],'günün siparişlerini bitir',function(s){return s.muh;});
   dizi('h','Koleksiyoncu',[1,3,6,9,12,15],'efsane simit pişir',function(s){return s.hed;});
+  dizi('n','Mimar',[1,5,15,30,50,75,100],'yapı seviyesi yükselt',function(s){return E.sevTop(s);});
+  dizi('c','Ev sahibi',[1,10,30,75,150,300],'ziyaretçi ağırla',function(s){return s.olay.n;});
   dizi('g','Eski dost',[3,7,30,60,100,200,365],'gün fırında ol',function(s){return (s.son-s.bas)/864e5+1;});
 })();
 var GOREV=[{ad:'Simide dokun',n:[150,300]},{ad:'Altın simit yakala',n:[2,4]},{ad:'Yapı al',n:[20,50]},{ad:'Geliştirme al',n:[1,3]},{ad:'Tarif dene',n:[1,1]},{ad:'Akın başlat',n:[1,1]}];
 
 var HEK=['Nebula','Pulsar','Kuasar','Süpernova','Aurora','Obsidyen','Mercan','Safran','Opal','Kozmik','Gök Kuşağı','Şafak','Fırtına','Kutup','Serap'],TEK=['Usta işi','Gizli','Yıldızlı','Padişah usulü','Altın tozlu','Rüya gibi','Bin katlı'];
 var E={
-  YAPI:YAPI,FIYAT:FIYAT,URET:URET,AGAC:AGAC,TARIF:TARIF,HEDEF:HEDEF,BASARIM:BASARIM,GOREV:GOREV,UYANIK:UYANIK,N:Y,
+  YAPI:YAPI,FIYAT:FIYAT,SEVIYE:SEVIYE,SEVK:SEVK,URET:URET,AGAC:AGAC,TARIF:TARIF,HEDEF:HEDEF,BASARIM:BASARIM,GOREV:GOREV,UYANIK:UYANIK,N:Y,
   yeni:function(t){return E.tamamla({para:0,adet:O.dizi(Y,0),yuk:{},son:t,bas:t,top:0,dok:0,altin:0,bitis:0});},
   // Eski kayıtları yeni alanlarla tamamlar, hiçbir şey silmez
   tamamla:function(s){
     while(s.adet.length<Y)s.adet.push(0);
-    var v={omur:s.top,el:s.son,yil:0,sus:0,agac:{},tarif:{},tar:0,tez:[],hed:s.bitis?1:0,bsr:{},bsn:0,muh:0,dev:0,hayat:s.bas,gun:null};for(var k in v)if(s[k]===undefined)s[k]=v[k];return s;},
-  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(function(v){return typeof v==='number'&&isFinite(v)&&v>=0;});},
-  ucuz:function(s){var g=s.agac;return(g.u1?.95:1)*(g.u2?.95:1)*(g.u3?.9:1);},
+    var v={omur:s.top,el:s.son,yil:0,sus:0,agac:{},tarif:{},tar:0,tez:[],hed:s.bitis?1:0,bsr:{},bsn:0,muh:0,dev:0,hayat:s.bas,gun:null,sev:[],ins:null,etk:[],olay:{n:0,son:[]},hat:{},yedi:0};for(var k in v)if(s[k]===undefined)s[k]=v[k];while(s.sev.length<Y)s.sev.push(0);return s;},
+  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(sayi)&&(y.sev===undefined||Array.isArray(y.sev)&&y.sev.length<=Y&&y.sev.every(function(v){return sayi(v)&&v<=5;}))&&(y.etk===undefined||Array.isArray(y.etk)&&y.etk.every(function(e){return e&&sayi(e.c)&&sayi(e.t)&&(e.i===undefined||e.i<Y);}))&&(!y.ins||sayi(y.ins.i)&&y.ins.i<Y&&sayi(y.ins.b)&&sayi(y.ins.s))&&(y.olay===undefined||!!y.olay&&sayi(y.olay.n)&&Array.isArray(y.olay.son));},
+  ucuz:function(s){var g=s.agac;return(g.u1?.95:1)*(g.u2?.95:1)*(g.u3?.9:1)*E.etki(s,'f');},
   bedel:function(s,i,n){var b=0,u=E.ucuz(s);for(var k=0;k<(n||1);k++)b+=M.ceil(FIYAT[i]*u*M.pow(1.15,s.adet[i]+k));return b;},
   // Paranın yettiği en çok adet
   enCok:function(s,i){var n=0,b=0,u=E.ucuz(s);while(n<500){b+=M.ceil(FIYAT[i]*u*M.pow(1.15,s.adet[i]+n));if(b>s.para)break;n++;}return n;},
-  kat:function(s,i){var k=1;for(var e=0;e<12;e++)if(s.yuk['y'+i+'_'+e])k*=2;
+  kat:function(s,i){var k=M.pow(SEVK,s.sev[i]);for(var e=0;e<12;e++)if(s.yuk['y'+i+'_'+e])k*=2;
     if(s.yuk['k'+i])k*=1+s.adet[i+7]*.01;if(i>7&&s.yuk['k'+(i-7)])k*=1+s.adet[i-7]*.003;return k;},
   // Kalıcı çarpan: yıldız, başarım, mühür, tarif, efsane simit, ağaç
   kalici:function(s){
@@ -110,6 +115,17 @@ var E={
     // ikinci tezgâhta sıradaki tarif önce biterse numaralar yer değiştirir, hiçbir tarif atlanmaz
     l.forEach(function(){s.tarif[s.tar]=1;s.tar++;});s.tez.forEach(function(q,n){q.i=s.tar+n;});return l.length;},
 
+  /* ---- Yapı seviyeleri: aynı anda tek inşaat, oyun kapalıyken de sürer ---- */
+  sevTop:function(s){return s.sev.reduce(function(a,b){return a+b;},0);},
+  sevBedel:function(s,i){var q=SEVIYE[s.sev[i]];return q?M.ceil(M.max(FIYAT[i]*M.pow(1.15,q.g)*8,E.gelir(s)*60*q.d)):0;},
+  insBasla:function(s,i,t){var q=SEVIYE[s.sev[i]],b=E.sevBedel(s,i);if(s.ins||!q||s.adet[i]<q.g||b>s.para)return false;s.para-=b;s.ins={i:i,b:t,s:t+q.s*SAAT};return true;},
+  insBak:function(s,t){var q=s.ins;if(!q)return -1;if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return -1;s.ins=null;s.sev[q.i]=M.min(5,s.sev[q.i]+1);return q.i;},
+
+  /* ---- Ziyaretçilerin bıraktığı geçici etkiler. k: u üretim, d dokunuş, y tek yapı, a altın simit sıklığı, f yapı fiyatı. Yalnız fırın uyanıkken sayar. ---- */
+  etki:function(s,k,i){var c=1;s.etk.forEach(function(e){if(e.k===k&&(i===undefined||e.i===i))c*=e.c;});return c;},
+  etkiEkle:function(s,k,c,t,i){s.etk=s.etk.filter(function(e){return e.k!==k;});var e={k:k,c:c,t:t};if(i!==undefined)e.i=i;s.etk.push(e);},
+  etkiAzalt:function(s,d){if(!s.etk.length)return false;var n=s.etk.length;s.etk.forEach(function(e){e.t-=d;});s.etk=s.etk.filter(function(e){return e.t>0;});return s.etk.length<n;},
+
   /* ---- Günlük siparişler: üçünü bitirene mühür ---- */
   gunNo:function(t){var d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();},
   gunBak:function(s,t){
@@ -117,7 +133,9 @@ var E={
     while(o.length<3){r=(r*7561+3571)%99991;var k=l.splice(r%l.length,1)[0],g=GOREV[k].n;r=(r*7561+3571)%99991;o.push({k:k,n:g[0]+M.round((g[1]-g[0])*(r%100)/99),v:0,al:0});}
     s.gun={n:n,l:o,bit:0};return true;},
   say:function(s,k,n){if(s.gun)s.gun.l.forEach(function(g){if(g.k===k)g.v=M.min(g.n,g.v+n);});},
-  odul:function(s){return M.max(100,E.gelir(s)*1800*(s.agac.k1?2:1));},
+  // n dakikalık üretim; oyunun başında toplam pişenin küçük bir payını geçmez ki ilk yapılar atlanmasın
+  dakika:function(s,n,g){return M.max(n,M.min((g===undefined?E.gelir(s):g)*60*n,s.omur*.004*n));},
+  odul:function(s){return E.dakika(s,30)*(s.agac.k1?2:1);},
   gorevAl:function(s,g){if(g.al||g.v<g.n)return 0;g.al=1;var k=E.odul(s);E.kazan(s,k);if(s.gun.l.every(function(q){return q.al;})&&!s.gun.bit){s.gun.bit=1;s.muh++;}return k;},
 
   /* ---- Efsane simitler ve başarımlar ---- */

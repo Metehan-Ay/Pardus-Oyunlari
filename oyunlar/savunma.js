@@ -14,6 +14,8 @@ basla:function(a){
   // "Yeniden" ve zorluk düğmeleri açık bölümü baştan başlatır; menüden gelince harita açılır
   var is=acik&&Date.now()-kapandi<80?acik:null,kp=a.kapat,YI=kayit('yildiz')||{},AR=kayit('arg')||[0,0,0,0,0,0,0,0];
   a.kapat=function(){kapandi=Date.now();kp();};
+  // Önceki sürümün sonsuz savaş rekorları listeye taşınır
+  var es=kayit('sonsuz');if(es){for(var ed in es)if(!O.rekorlar('savunma.s'+ed).length)O.yaz('rekor.savunma.s'+ed,es[ed]);kayit('sonsuz',null);}
   function ben(){return O.oyunlar.filter(function(o){return o.id==='savunma';})[0];}
   function git(n,sonsuz,yarim){acik=n===null?null:{n:n,sonsuz:!!sonsuz,yarim:yarim};O.ac(ben(),yarim?yarim.z:a.z);}
   function yarimOku(){var v=kayit('yarim');return v&&v.n>=0&&v.n<120&&v.v&&Array.isArray(v.v.k)?v:null;}
@@ -40,7 +42,7 @@ basla:function(a){
     function yaz(){
       ust.innerHTML='Toplanan yıldız<br><b style="font-size:2.5rem;color:#ffd24a;line-height:1.2">'+toplam()+'</b> / 1080';
       dt.forEach(function(e,i){e.className='tus'+(i===d?' secili':'');var t=0;for(var j=0;j<15;j++)t+=yil(i*15+j,a.z);e.innerHTML=V.DUNYA[i]+'<span style="font-size:1.05rem;opacity:.75;font-weight:normal">'+t+' / 45 yıldız</span>';});
-      ge.innerHTML='Geliştirmeler<small>'+kalanY()+' yıldız</small>';var ac=tamam(d*15+4),sr=(kayit('sonsuz')||{})[d]||0;sz.kapali=!ac;sz.style.opacity=ac?1:.5;sz.innerHTML='Sonsuz savaş<small>'+(ac?sr?'rekor '+sr+'. dalga':'':'5. bölümü geç')+'</small>';
+      ge.innerHTML='Geliştirmeler<small>'+kalanY()+' yıldız</small>';var ac=tamam(d*15+4),sr=(O.rekorlar('savunma.s'+d)[0]||{p:0}).p;sz.kapali=!ac;sz.style.opacity=ac?1:.5;sz.innerHTML='Sonsuz savaş<small>'+(ac?sr?'rekor '+sr+'. dalga':'':'5. bölümü geç')+'</small>';
       sonraki=-1;for(var j2=0;j2<15;j2++)if(!tamam(d*15+j2)&&acikMi(d*15+j2)){sonraki=j2;break;}O.uyan=window.performance.now();
     }
     yaz();
@@ -93,7 +95,7 @@ basla:function(a){
 
   /* ================= Savaş ================= */
   function savas(n,sonsuz,yarim){
-    var S,b,P=O.parca(),sim=[],sec=0,sk=null,bil='',bs=0,hizli=+O.oku('savunma.hiz')||1,dur=false,hay=null,bh=-1,saat=0,tik=0,kizar=0,sesT={},kurar=false,ilk=!tamam(n)&&!sonsuz&&!yarim,duyur=[],rek=(kayit('sonsuz')||{})[M.floor(n/15)]||0,cikis=-9,satis=null;
+    var S,b,P=O.parca(),sim=[],sec=0,sk=null,bil='',bs=0,hizli=+O.oku('savunma.hiz')||1,dur=false,hay=null,bh=-1,saat=0,tik=0,kizar=0,sesT={},kurar=false,ilk=!tamam(n)&&!sonsuz&&!yarim,duyur=[],cikis=-9,satis=null;
     function ses(k,ar,fn){if((sesT[k]||0)>saat)return;sesT[k]=saat+ar;fn();}
     function de(m,kotu){bil=m;bs=2.4;if(kotu)O.ses('kotu');}
     S=V.kur(n,a.z,AR,sonsuz,olay);b=S.b;if(yarim)S.yukle(yarim.v);
@@ -114,14 +116,13 @@ basla:function(a){
       else if(ad==='kukre'){a.halka(a.nokta(x,v.x,v.Y-30,190),'#ff6a3c',1);O.nota(90,.5,0,'sawtooth');}
       else if(ad==='meteor'){a.salla();P.sac(v.x,v.y,'#ff8a3c',26,260);P.sac(v.x,v.y,'#ffd24a',12,190);a.halka(a.nokta(x,v.x,v.y,70),'#ff8a3c',1);O.gurultu(.35,420,.6);}
       else if(ad==='dalga'){var bo=S.dalgaBak(v).filter(function(g){return g.t===3||D[g.t].boss;}).pop();de(v+'. dalga'+(bo?': '+D[bo.t].ad+' geliyor!':''));O.nota(330,.12);O.nota(bo?220:440,.2,.12);onizle();
-        if(v>1)kayit('yarim',{n:n,sonsuz:sonsuz?1:0,z:a.z,v:S.sakla()});if(sonsuz)rekorYaz();}
+        if(v>1)kayit('yarim',{n:n,sonsuz:sonsuz?1:0,z:a.z,v:S.sakla()});}
       else if(ad==='bitti')bitir(v);
     }
-    function rekorYaz(){var r=kayit('sonsuz')||{};if(S.dalga>(r[b.dunya]||0)){r[b.dunya]=S.dalga;kayit('sonsuz',r);}}
     function bitir(kazandi){
       kayit('yarim',null);
       var harita=['Harita',function(){git(null);}];
-      if(sonsuz){var e=rek;rekorYaz();a.bitti(S.dalga+'. dalgaya dayandın',S.olen+' düşman yendin. '+(S.dalga>e?'Yeni rekor!':'Rekor: '+e+'. dalga'),S.dalga>e,900,[harita]);return;}
+      if(sonsuz){var e=a.rekor(S.dalga,false,'savunma.s'+b.dunya);a.bitti(S.dalga+'. dalgaya dayandın',S.olen+' düşman yendin. '+e,e==='Yeni rekor!',900,[harita]);return;}
       if(!kazandi){a.bitti('Kale düştü',S.dalga+' / '+S.SON+' dalga · '+S.olen+' düşman yenildi.',false,900,[harita]);return;}
       var y=S.yildiz(),l=YI[n]||[0,0,0],art=M.max(0,y-l[a.z]);l[a.z]=M.max(l[a.z],y);YI[n]=l;kayit('yildiz',YI);
       a.bitti(yz(y,5.4)+'<br>'+(n===119?'Bütün diyarı kurtardın!':'Bölüm geçildi!'),'Kalan can '+S.can+' / '+S.canM+' · '+S.olen+' düşman yenildi.'+(art?'<br><b style="color:#ffd24a">+'+art+' yıldız</b>':''),true,1100,(n<119?[['Sonraki bölüm',function(){O.yaz('savunma.dunya',M.floor((n+1)/15));git(n+1);}]]:[]).concat([harita]));

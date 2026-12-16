@@ -6,9 +6,11 @@ function k(x,X,Y,w,h,r,f){O.kutu(x,X,Y,w,h,r);x.fillStyle=f;x.fill();x.stroke();
 function d(x,X,Y,r,f,ry){x.beginPath();x.ellipse(X,Y,r,ry||r,0,0,7);x.fillStyle=f;x.fill();x.stroke();}
 function cg(x,n,w,r){x.beginPath();n.forEach(function(p,i){x[i?'lineTo':'moveTo'](p[0],p[1]);});x.lineWidth=w+3;x.strokeStyle=KN;x.stroke();x.lineWidth=w;x.strokeStyle=r;x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;}
 function mini(x,X,Y,r){x.lineWidth=r*.75+2;x.strokeStyle=KN;x.beginPath();x.arc(X,Y,r,0,7);x.stroke();x.lineWidth=r*.75;x.strokeStyle='#c9772b';x.stroke();x.lineWidth=r*.3;x.strokeStyle='#eeb25c';x.beginPath();x.arc(X,Y-r*.08,r,3.3,6.1);x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;}
+var SV=0,KOL=['#e8503f','#3d9be0','#3fbf7f','#9a78e8','#e9edf2','#ffc83a'];
+function yil5(x,X,Y,r,f){var n=[];for(var i=0;i<10;i++){var q=i%2?r*.45:r,A=i*.6283-1.5708;n.push([X+Math.cos(A)*q,Y+Math.sin(A)*q]);}var l=x.lineWidth;x.lineWidth=1.3;c(x,n,f||'#fff3b0');x.lineWidth=l;}
 var CIZ=[
  function(x){ // El
-  x.beginPath();x.moveTo(-7,-26);x.quadraticCurveTo(0,-31,4,-25);x.lineTo(5,-4);x.quadraticCurveTo(12,-8,14,-1);x.quadraticCurveTo(21,-4,22,4);x.quadraticCurveTo(28,3,27,12);x.quadraticCurveTo(27,24,18,28);x.lineTo(-6,28);x.quadraticCurveTo(-14,20,-23,8);x.quadraticCurveTo(-21,-1,-13,4);x.lineTo(-7,10);x.closePath();x.fillStyle='#ffe0bd';x.fill();x.stroke();x.beginPath();x.moveTo(5,-4);x.lineTo(5,8);x.moveTo(14,-1);x.lineTo(14,9);x.moveTo(22,4);x.lineTo(21,11);x.stroke();k(x,-8,23,28,8,3,'#e8503f');},
+  x.beginPath();x.moveTo(-7,-26);x.quadraticCurveTo(0,-31,4,-25);x.lineTo(5,-4);x.quadraticCurveTo(12,-8,14,-1);x.quadraticCurveTo(21,-4,22,4);x.quadraticCurveTo(28,3,27,12);x.quadraticCurveTo(27,24,18,28);x.lineTo(-6,28);x.quadraticCurveTo(-14,20,-23,8);x.quadraticCurveTo(-21,-1,-13,4);x.lineTo(-7,10);x.closePath();x.fillStyle='#ffe0bd';x.fill();x.stroke();x.beginPath();x.moveTo(5,-4);x.lineTo(5,8);x.moveTo(14,-1);x.lineTo(14,9);x.moveTo(22,4);x.lineTo(21,11);x.stroke();k(x,-8,23,28,8,3,KOL[SV]);if(SV>2)yil5(x,6,27,4);},
  function(x){ // Çırak
   k(x,-19,10,38,20,9,'#f2f5f7');c(x,[[-8,10],[8,10],[0,20]],'#e8503f');d(x,0,-3,15,'#f0c08f',16);x.fillStyle='#4a2c16';x.beginPath();x.arc(0,-5,15.5,3.3,6.12);x.fill();x.beginPath();x.moveTo(-13,-13);x.quadraticCurveTo(-26,-30,-9,-29);x.quadraticCurveTo(0,-38,9,-29);x.quadraticCurveTo(26,-30,13,-13);x.closePath();x.fillStyle='#fff';x.fill();x.stroke();x.fillStyle=KN;x.beginPath();x.arc(-5,-2,2,0,7);x.arc(5,-2,2,0,7);x.fill();x.lineWidth=3;x.strokeStyle='#4a2c16';x.beginPath();x.moveTo(-8,5);x.quadraticCurveTo(-3,2,0,5);x.quadraticCurveTo(3,2,8,5);x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;},
  function(x){ // Simit arabası
@@ -53,7 +55,45 @@ var CIZ=[
 // Efsane simitlerin renkleri: kenar, gövde, parlak, gövde, kenar
 O.SIMITR=[['#8f5c00','#ffd23d','#fff3a6','#ffc21f','#9c6200'],['#5a0614','#d81e3c','#ff9aa8','#c01430','#4a0410'],['#053f22','#17b060','#a6f5c8','#0f9a50','#04331b'],['#0a1f66','#2a5fe0','#a8c8ff','#1f4cc8','#081a55'],['#3a1066','#9a4ae0','#e2c2ff','#8436cc','#300c55'],['#5a6478','#c3d0e2','#ffffff','#aebcd0','#4c566a'],['#6a2c00','#e8861a','#ffdc94','#d9720c','#5c2400'],['#1f6a8a','#8fe0f5','#ffffff','#6fcfe8','#1a5a78'],['#6a0e00','#ff5a1a','#ffe27a','#f03c0a','#5c0a00'],['#05060f','#2a2c5a','#7f88d8','#20224a','#04050c'],['#5f8fa8','#d6f4ff','#ffffff','#bfe8f8','#54829a'],['#3a2a18','#8a8f9c','#f5e9c8','#a8733a','#2e2012'],['#0a3050','#38c0e0','#f0ffff','#b46af0','#28104a'],['#1a0838','#7a3ae0','#ffb0e8','#3a6af0','#0c0828'],['#8f1050','#ff6a3c','#ffffff','#ffd23d','#1a6a8a']];
 O.simitRenk=function(n){if(n<15)return O.SIMITR[n];var h=n*47%360;function r(a,d,l){return 'hsl('+(h+a)%360+','+d+'%,'+l+'%)';}return[r(0,75,16),r(0,75,48),r(50,95,84),r(25,80,46),r(0,75,13)];};
-O.simitYapi=function(x,i){x.lineWidth=2.2;x.strokeStyle=KN;x.lineJoin=x.lineCap='round';CIZ[i](x);};
+// sv: yapı seviyesi. 1 taş kaide, 2 bayrak, 3 fenerler, 4 ışık, 5 altın kaide ve yıldız
+O.simitYapi=function(x,i,sv){
+  sv=sv||0;SV=i?0:sv;x.lineWidth=2.2;x.strokeStyle=KN;x.lineJoin=x.lineCap='round';
+  if(!i||!sv){CIZ[i](x);SV=0;return;}
+  if(sv>3){var g=x.createRadialGradient(0,0,8,0,0,36);g.addColorStop(0,sv>4?'rgba(255,225,110,.95)':'rgba(255,240,190,.75)');g.addColorStop(1,'rgba(255,215,100,0)');x.fillStyle=g;x.fillRect(-36,-36,72,72);}
+  k(x,-33,27,66,9,2.5,sv>4?'#f2b92e':sv>2?'#d9c6a0':'#b5bcc4');x.lineWidth=1.2;x.strokeStyle='rgba(60,35,10,.45)';x.beginPath();[-20,-7,7,20].forEach(function(X){x.moveTo(X,28);x.lineTo(X,35);});x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;
+  x.save();x.translate(0,1);x.scale(.94,.94);CIZ[i](x);x.restore();x.lineWidth=2.2;x.strokeStyle=KN;
+  if(sv>1){cg(x,[[-29,27],[-29,-30]],1.6,'#c08a4e');c(x,[[-28,-31],[-13,-26],[-28,-19]],['','','#e8503f','#3d9be0','#9a78e8','#ffc83a'][sv]);}
+  if(sv>2)[-31,31].forEach(function(X){if(X>0)cg(x,[[X,27],[X,8]],1.4,'#5c6670');k(x,X-4,X>0?-3:12,8,11,2.5,'#ffe27a');});
+  if(sv>4)yil5(x,20,-27,9,'#ffd24a');
+};
+/* Yapı sırasının arka planı. Seviye arttıkça manzara, flamalar, lambalar, ışıklar ve altın çerçeve eklenir. */
+O.simitSokak=function(x,i,sv,w,h,zm,yr){
+  var uz=i>10,j,X,g;
+  x.fillStyle=sv>3?O.gecis(x,0,h*.75,zm,uz?'#5a3a8a':'#ffd79a'):zm;x.fillRect(0,0,w,h);
+  if(uz){x.fillStyle='rgba(255,255,255,'+(sv?.75:.5)+')';for(j=0;j<22+sv*9;j++){var r=sv&&j%7===0?3:2;x.fillRect(j*83%w,j*29%(h-6),r,r);}}
+  if(sv)x.save(),x.beginPath(),x.rect(0,0,w,h*.72),x.clip();
+  if(sv&&uz){ // gezegenler ve bulutsu
+    g=x.createRadialGradient(w*.3,20,4,w*.3,20,150);g.addColorStop(0,'rgba(200,120,255,.4)');g.addColorStop(1,'rgba(90,60,200,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+    [['#e88a5a',.16,24,17],['#7fc4ff',.55,16,10],['#f0d08a',.8,44,22]].forEach(function(q,n){if(n>sv)return;X=(q[1]*w+i*61)%w;x.fillStyle=q[0];x.beginPath();x.arc(X,q[2],q[3],0,7);x.fill();x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(X,q[2],q[3],-.5,2.4);x.fill();if(n===2){x.strokeStyle='rgba(255,235,180,.8)';x.lineWidth=3;x.beginPath();x.ellipse(X,q[2],34,8,-.3,0,7);x.stroke();}});
+  }else if(sv&&i===8){ // deniz, ada ve yelkenli
+    x.fillStyle='#8fd0ec';x.fillRect(0,0,w,h);x.fillStyle='#6aa87a';x.beginPath();x.ellipse(w*.68,60,110,32,0,0,7);x.fill();[90,330,480].forEach(function(X){x.fillStyle='#fff';x.beginPath();x.moveTo(X,18);x.lineTo(X+22,50);x.lineTo(X,50);x.fill();x.fillStyle='#b8452f';x.fillRect(X-14,52,38,6);});
+  }else if(sv&&(i===4||i===5)){ // tepeler ve ağaçlar
+    ['#9cc97a','#7fb364'].forEach(function(q,n){x.fillStyle=q;x.beginPath();x.moveTo(0,h);for(X=0;X<=w;X+=20)x.lineTo(X,34+n*14-Math.sin(X/(70-n*18)+n*2+i)*15);x.lineTo(w,h);x.fill();});
+    for(j=0;j<9;j++){X=j*67%w+18;x.fillStyle='#6b4a2a';x.fillRect(X-2,46,4,16);x.fillStyle=j%2?'#4d8a4a':'#5f9c52';x.beginPath();x.arc(X,40,11,0,7);x.fill();}
+  }else if(sv){ // şehir
+    x.fillStyle=i>5?'rgba(30,45,65,.42)':'rgba(140,85,45,.36)';for(j=0;j<17;j++){X=j*35-6;var b=18+(j*37+i*13)%30;x.fillRect(X,h*.72-b,30,b);if((j+i)%4===1){x.beginPath();x.arc(X+15,h*.72-b,14,3.14,0);x.fill();x.fillRect(X+14,h*.72-b-22,2.5,12);}}
+    x.fillStyle='rgba(255,224,130,'+(sv>2?.95:.5)+')';for(j=0;j<34;j++)x.fillRect(j*17.3%w+4,h*.72-6-j*23%24,4,5);
+  }
+  if(sv)x.restore();
+  x.fillStyle=yr;x.fillRect(0,h*.72,w,h*.28);
+  x.fillStyle='rgba(255,255,255,'+(uz?.4:.16)+')';for(j=0;j<22;j++)x.fillRect(j*83%w,h*.76+j*7%18,uz?2:24,2);
+  if(sv>1){ // döşeli yol ve flamalar
+    for(j=0;j<w/28;j++){x.fillStyle=j%2?'rgba(255,255,255,.17)':'rgba(0,0,0,.14)';x.fillRect(j*28,h*.72,28,h*.28);}x.fillStyle=sv>4?'#f2b92e':'rgba(255,240,205,.6)';x.fillRect(0,h*.72,w,3);
+    x.strokeStyle='rgba(70,40,15,.75)';x.lineWidth=1.5;for(var s=0;s<w;s+=140){x.beginPath();x.moveTo(s,2);x.quadraticCurveTo(s+70,24,s+140,2);x.stroke();for(j=1;j<8;j++){var t=j/8,Y=2*(1-t)*t*22+2;X=s+t*140;if(sv>3){x.fillStyle='rgba(255,230,120,.35)';x.beginPath();x.arc(X,Y+5,8,0,7);x.fill();x.fillStyle=j%2?'#fff3b0':'#ffc24a';x.beginPath();x.arc(X,Y+5,3.6,0,7);x.fill();}else{x.fillStyle=['#e8503f','#ffd24a','#3d9be0','#3fbf7f'][j%4];x.beginPath();x.moveTo(X-6,Y);x.lineTo(X+6,Y);x.lineTo(X,Y+12);x.fill();}}}}
+  if(sv>2)for(X=62;X<w;X+=145){ // sokak lambaları
+    g=x.createRadialGradient(X,32,2,X,32,34);g.addColorStop(0,'rgba(255,236,150,.85)');g.addColorStop(1,'rgba(255,220,110,0)');x.fillStyle=g;x.fillRect(X-34,0,68,68);x.fillStyle='#39424d';x.fillRect(X-2,38,4,h*.72-34);x.fillRect(X-7,h*.72-2,14,5);x.fillStyle='#fff0a8';O.kutu(x,X-6,24,12,15,3);x.fill();x.strokeStyle='#39424d';x.lineWidth=2;x.stroke();}
+  if(sv>4){x.strokeStyle='#f2b92e';x.lineWidth=5;x.strokeRect(3,3,w-6,h-6);x.strokeStyle='#fff2b0';x.lineWidth=1.5;x.strokeRect(4,4,w-8,h-8);}
+};
 // Geliştirme simgesi: yapı resmi ve kademe noktaları; y -1 dokunuş, -2 genel
 O.simitYuk=function(x,u){
   x.lineJoin=x.lineCap='round';x.lineWidth=2.2;x.strokeStyle=KN;
