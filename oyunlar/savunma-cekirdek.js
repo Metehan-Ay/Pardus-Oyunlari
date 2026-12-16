@@ -85,7 +85,12 @@ function kur(n,z,arg,sonsuz,olay){
   S.koy=function(t,c,r){if(!S.bosMu(c,r)||S.alt<K[t].f||S.doldu(t))return null;S.alt-=K[t].f;var k={c:c,r:r,x:(c+.5)*B,y:(r+.5)*B,t:t,s:1,b:0,bek:0,aci:-.6,tep:0,ver:K[t].f,hed:0,top:0,sers:0,isi:0,dog:.25};S.kule.push(k);S.kule.sort(function(p,q){return p.y-q.y;});S.hesapla();return k;};
   S.guclendir=function(k,d){var f=S.fiyat(k);if(k.s>3||S.alt<f)return false;S.alt-=f;k.ver+=f;k.s++;if(k.s>3)k.b=d||0;S.hesapla();return true;};
   S.sat=function(k){S.alt+=M.floor(k.ver*.7);S.kule.splice(S.kule.indexOf(k),1);S.hesapla();};
-  S.baslat=function(){if(S.cik.length||S.dalga>=S.SON)return 0;var p=S.dalga?M.floor(S.ara*1.5):0;S.alt+=p;S.ara=0;return p;};
+  // Yarım kalan savaş: son dalganın başındaki durum saklanır ve oradan sürdürülür
+  S.sakla=function(){return{d:S.dalga-1,a:S.alt0,c:S.can,o:S.olen,s:S.soguk.map(function(v){return M.max(0,v);}),k:S.kule.map(function(k){return[k.t,k.c,k.r,k.s,k.b,k.ver,k.hed,M.round(k.top)];})};};
+  S.yukle=function(v){v.k.forEach(function(q){S.alt=1e9;var k=S.koy(q[0],q[1],q[2]);if(k){k.s=q[3];k.b=q[4];k.ver=q[5];k.hed=q[6];k.top=q[7];}});S.hesapla();S.alt=v.a;S.can=M.min(S.canM,v.c);S.dalga=v.d;S.olen=v.o;S.soguk=v.s;S.ara=1;S.yarim=1;};
+  // Bir sonraki seviyenin değerleri
+  S.sonraki=function(k){var T=k.o,y;k.s++;S.hesapla();y=k.o;k.s--;S.hesapla();return{once:T,sonra:y};};
+  S.baslat=function(){if(S.cik.length||S.dalga>=S.SON)return 0;var p=S.dalga&&!S.yarim?M.floor(S.ara*1.5):0;S.alt+=p;S.erken=p;S.ara=0;return p;};
   function dog(t,y,u,w){var d=D[t],p=d.p*hpk(w),o={t:t,y:y,u:u,w:w,p:p,pm:p,kal:d.kal?p*d.kal:0,kalm:d.kal?p*d.kal:0,kz:9,yav:0,don:0,sers:0,zg:0,zt:0,zk:null,yg:0,yt:0,asit:0,hiz:0,bek:3+t%3,f:M.random()*4,vur:0,ya:d.boss?0:(M.random()-.5)*16,x:-99,Y:-99};S.dus.push(o);return o;}
   function ver(o,g){o.p-=g;}
   function vurul(o,g,k,ek){
@@ -112,8 +117,8 @@ function kur(n,z,arg,sonsuz,olay){
     if(S.bitti)return;S.saat+=d;S.cosku-=d;S.don=M.max(0,S.don-d);var i;for(i=0;i<3;i++)if(S.soguk[i]>0)S.soguk[i]-=d;
     if(!S.cik.length){
       if(S.dalga>=S.SON){if(!S.dus.length){S.bitti=1;olay('bitti',true);return;}}
-      else if(S.dalga||S.ara<=0){S.ara-=d;if(!S.dus.length&&S.dalga&&S.ara>5)S.ara=5;
-        if(S.ara<=0){S.dalga++;S.ara=15;if(S.dalga>1){var gel=12+S.dalga*2;S.kule.forEach(function(k){if(k.o.altin){gel+=k.o.altin;olay('para',{k:k,n:k.o.altin});}});S.alt+=gel;}
+      else if((S.dalga&&!S.yarim)||S.ara<=0){S.ara-=d;if(!S.dus.length&&S.dalga&&S.ara>5)S.ara=5;
+        if(S.ara<=0){S.alt0=S.alt-(S.erken||0);S.erken=S.yarim=0;S.dalga++;S.ara=15;if(S.dalga>1){var gel=12+S.dalga*2;S.kule.forEach(function(k){if(k.o.altin){gel+=k.o.altin;olay('para',{k:k,n:k.o.altin});}});S.alt+=gel;}
           var z0=0,y=0;S.dalgaBak(S.dalga).forEach(function(g){for(var i=0;i<g.n;i++){z0+=g.ar;S.cik.push({b:z0,t:g.t,y:(y++)%b.yollar.length});}z0+=.9;});olay('dalga',S.dalga);}}
     }
     S.cik=S.cik.filter(function(c){c.b-=d;if(c.b>0)return true;dog(c.t,c.y,0,S.dalga);return false;});

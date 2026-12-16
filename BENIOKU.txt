@@ -14,15 +14,17 @@ Her şey parmakla oynanır: dokun ya da sürükle. Klavye gerekmez.
 Tam ekrandan çıkmak için alttaki kırmızı "Tam ekrandan çık" düğmesine dokun.
 Tam ekran F11 tuşuyla açıldıysa tarayıcı bunu sayfaya kapattırmaz; yine F11 gerekir.
 
-ÜÇ BÜYÜK OYUN
-Kule Savunma: 8 dünya, 120 bölüm ve sonsuz savaş. Yıldızlarla kalıcı geliştirme alınır.
+BÜYÜK OYUNLAR
+Simit Fırını: aylarca süren fırın oyunu. Yapılar, tarifler, günlük siparişler, nesiller ve efsane simitler.
+  10 dakika dokunulmazsa ya da oyun kapatılırsa fırın uykuya geçer, daha yavaş pişirir.
+Kule Savunma: 8 dünya, 120 bölüm ve sonsuz savaş. Yıldızlarla kalıcı geliştirme alınır. Yarım kalan savaş saklanır.
 Satranç: saat, ön hamle, geçmiş hamleler, maç sonu analizi ve 128 bulmaca.
 Bilardo: 8 top, 9 top, bant oyunu ve antrenman. Istaka çekilip bırakılınca vurur.
 
 KAYITLAR
 Rekorlar, Simit Fırını, Kule Savunma yıldızları ve satranç Elosu USB'de değil, o tahtanın tarayıcısında durur.
 Tarayıcı verileri silinirse ya da başka tahtaya geçilirse kayıt orada olmaz.
-Simit Fırını'nı taşımak için dükkândaki "Kayıt" düğmesinden yedek al, öbür tahtada yükle.
+Simit Fırını'nı taşımak için Vitrin sayfasındaki "Kayıt" düğmesinden yedek al, öbür tahtada yükle.
 
 YAVAŞ TAHTA
 Oyun yavaş kaldığını görürse çizim kalitesini kendiliğinden düşürür.

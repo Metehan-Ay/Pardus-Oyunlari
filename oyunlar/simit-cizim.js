@@ -34,8 +34,25 @@ var CIZ=[
  function(x){ // Zaman kapısı
   k(x,-26,22,52,8,2,'#6d7985');d(x,0,-3,27,'#8a96a3');var g=x.createRadialGradient(0,-3,1,0,-3,20);g.addColorStop(0,'#fff');g.addColorStop(.35,'#b9a0ff');g.addColorStop(1,'#3c1f8c');d(x,0,-3,20,g);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;for(var i=0;i<3;i++){x.beginPath();x.arc(0,-3,6+i*5,i*2,i*2+2.2);x.stroke();}x.strokeStyle=KN;x.lineWidth=3;x.beginPath();x.moveTo(0,-3);x.lineTo(0,-16);x.moveTo(0,-3);x.lineTo(9,2);x.stroke();x.fillStyle='#ffd24a';for(i=0;i<12;i++){x.beginPath();x.arc(Math.cos(i*.5236)*23.5,-3+Math.sin(i*.5236)*23.5,1.9,0,7);x.fill();}x.lineWidth=2.2;},
  function(x){ // Simit gezegeni
-  var g=x.createRadialGradient(-7,-9,2,0,0,20);g.addColorStop(0,'#ffe3a0');g.addColorStop(.6,'#dd8f3d');g.addColorStop(1,'#8a4617');d(x,0,0,18,g);x.fillStyle='rgba(255,240,200,.75)';[[-8,-6],[2,-11],[8,-3],[-3,4],[6,9],[-11,6]].forEach(function(p){x.beginPath();x.ellipse(p[0],p[1],2.6,1.5,p[0],0,7);x.fill();});x.save();x.rotate(-.35);x.beginPath();x.ellipse(0,0,29,8,0,-.25,3.4);x.lineWidth=7;x.strokeStyle=KN;x.stroke();x.lineWidth=4;x.strokeStyle='#ffd24a';x.stroke();x.restore();x.lineWidth=2.2;x.strokeStyle=KN;}
+  var g=x.createRadialGradient(-7,-9,2,0,0,20);g.addColorStop(0,'#ffe3a0');g.addColorStop(.6,'#dd8f3d');g.addColorStop(1,'#8a4617');d(x,0,0,18,g);x.fillStyle='rgba(255,240,200,.75)';[[-8,-6],[2,-11],[8,-3],[-3,4],[6,9],[-11,6]].forEach(function(p){x.beginPath();x.ellipse(p[0],p[1],2.6,1.5,p[0],0,7);x.fill();});x.save();x.rotate(-.35);x.beginPath();x.ellipse(0,0,29,8,0,-.25,3.4);x.lineWidth=7;x.strokeStyle=KN;x.stroke();x.lineWidth=4;x.strokeStyle='#ffd24a';x.stroke();x.restore();x.lineWidth=2.2;x.strokeStyle=KN;},
+ function(x){ // Yıldız ocağı
+  x.beginPath();x.moveTo(-28,28);x.lineTo(-28,2);x.bezierCurveTo(-28,-30,28,-30,28,2);x.lineTo(28,28);x.closePath();x.fillStyle='#4a3a6b';x.fill();x.stroke();var g=x.createRadialGradient(0,4,2,0,4,21);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffe27a');g.addColorStop(1,'#e8502a');d(x,0,5,19,g);
+  var n=[];for(var i=0;i<10;i++){var r=i%2?6:14,A=i*.6283-1.5708;n.push([Math.cos(A)*r,5+Math.sin(A)*r]);}c(x,n,'#fff6c8');x.fillStyle='#ffd24a';[[-20,-12],[20,-12],[0,-21]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],2.2,0,7);x.fill();});},
+ function(x){ // Kara delik
+  var g=x.createRadialGradient(0,0,10,0,0,30);g.addColorStop(0,'rgba(255,160,60,.9)');g.addColorStop(.5,'rgba(232,80,63,.5)');g.addColorStop(1,'rgba(90,30,120,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,30,0,7);x.fill();
+  x.save();x.rotate(-.35);x.lineWidth=7;x.strokeStyle='#ff9a3c';x.beginPath();x.ellipse(0,0,27,8,0,0,7);x.stroke();x.lineWidth=2.5;x.strokeStyle='#fff0b8';x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;d(x,0,0,14,'#08050d');x.lineWidth=7;x.strokeStyle='#ff9a3c';x.beginPath();x.ellipse(0,0,27,8,0,.25,2.9);x.stroke();x.lineWidth=2.5;x.strokeStyle='#fff0b8';x.stroke();x.restore();x.lineWidth=2.2;x.strokeStyle=KN;mini(x,20,-20,4);},
+ function(x){ // Paralel evren
+  [[-10,-4,'#58d0e0','#1f6f8a'],[11,6,'#ff9ac0','#a03a78']].forEach(function(p){var g=x.createRadialGradient(p[0]-6,p[1]-8,2,p[0],p[1],20);g.addColorStop(0,'#fff');g.addColorStop(.4,p[2]);g.addColorStop(1,p[3]);x.globalAlpha=.88;d(x,p[0],p[1],19,g);x.globalAlpha=1;});mini(x,-13,-6,6);mini(x,14,8,6);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(-3,-19);x.lineTo(3,-25);x.moveTo(4,24);x.lineTo(-2,29);x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;},
+ function(x){ // Kuantum hamuru
+  for(var i=0;i<3;i++){x.save();x.rotate(i*1.0472);x.lineWidth=4.5;x.strokeStyle=KN;x.beginPath();x.ellipse(0,0,29,11,0,0,7);x.stroke();x.lineWidth=2;x.strokeStyle=['#58d0e0','#b48cf2','#8fe05a'][i];x.stroke();x.lineWidth=2.2;x.strokeStyle=KN;d(x,i%2?-29:29,0,4,['#58d0e0','#b48cf2','#8fe05a'][i]);x.restore();}var g=x.createRadialGradient(-4,-5,1,0,0,13);g.addColorStop(0,'#fff6dc');g.addColorStop(1,'#e0b878');d(x,0,0,12,g,11);},
+ function(x){ // Galaksi zinciri
+  d(x,0,0,29,'#12123a');x.save();x.beginPath();x.arc(0,0,28,0,7);x.clip();x.lineWidth=5;for(var k=0;k<2;k++){x.strokeStyle=k?'#b48cf2':'#7fc4ff';x.beginPath();for(var i=0;i<26;i++){var A=i*.22+k*3.14,r=3+i*1.05;x[i?'lineTo':'moveTo'](Math.cos(A)*r,Math.sin(A)*r*.75);}x.stroke();}x.fillStyle='#fff';[[-18,-12],[14,-18],[20,9],[-9,20],[5,22],[-22,6],[8,-8]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],1.3,0,7);x.fill();});x.restore();x.lineWidth=2.2;x.strokeStyle=KN;mini(x,0,0,6);},
+ function(x){ // Büyük Patlama
+  for(var i=0;i<14;i++){var A=i*.4488,r=i%2?22:31;c(x,[[Math.cos(A-.34)*13,Math.sin(A-.34)*13],[Math.cos(A)*r,Math.sin(A)*r],[Math.cos(A+.34)*13,Math.sin(A+.34)*13]],['#ffd24a','#e8503f','#ff9ac0'][i%3]);}var g=x.createRadialGradient(0,0,2,0,0,17);g.addColorStop(0,'#fff');g.addColorStop(.6,'#ffe98a');g.addColorStop(1,'#ff9a3c');d(x,0,0,16,g);mini(x,0,0,8);}
 ];
+// Efsane simitlerin renkleri: kenar, gövde, parlak, gövde, kenar
+O.SIMITR=[['#8f5c00','#ffd23d','#fff3a6','#ffc21f','#9c6200'],['#5a0614','#d81e3c','#ff9aa8','#c01430','#4a0410'],['#053f22','#17b060','#a6f5c8','#0f9a50','#04331b'],['#0a1f66','#2a5fe0','#a8c8ff','#1f4cc8','#081a55'],['#3a1066','#9a4ae0','#e2c2ff','#8436cc','#300c55'],['#5a6478','#c3d0e2','#ffffff','#aebcd0','#4c566a'],['#6a2c00','#e8861a','#ffdc94','#d9720c','#5c2400'],['#1f6a8a','#8fe0f5','#ffffff','#6fcfe8','#1a5a78'],['#6a0e00','#ff5a1a','#ffe27a','#f03c0a','#5c0a00'],['#05060f','#2a2c5a','#7f88d8','#20224a','#04050c'],['#5f8fa8','#d6f4ff','#ffffff','#bfe8f8','#54829a'],['#3a2a18','#8a8f9c','#f5e9c8','#a8733a','#2e2012'],['#0a3050','#38c0e0','#f0ffff','#b46af0','#28104a'],['#1a0838','#7a3ae0','#ffb0e8','#3a6af0','#0c0828'],['#8f1050','#ff6a3c','#ffffff','#ffd23d','#1a6a8a']];
+O.simitRenk=function(n){if(n<15)return O.SIMITR[n];var h=n*47%360;function r(a,d,l){return 'hsl('+(h+a)%360+','+d+'%,'+l+'%)';}return[r(0,75,16),r(0,75,48),r(50,95,84),r(25,80,46),r(0,75,13)];};
 O.simitYapi=function(x,i){x.lineWidth=2.2;x.strokeStyle=KN;x.lineJoin=x.lineCap='round';CIZ[i](x);};
 // Geliştirme simgesi: yapı resmi ve kademe noktaları; y -1 dokunuş, -2 genel
 O.simitYuk=function(x,u){
@@ -44,13 +61,13 @@ O.simitYuk=function(x,u){
   else if(u.y===-1){x.save();x.rotate(-.75);k(x,-18,-8,36,16,5,['#c98d4f','#e0b060','#8a3d1c','#a3afba','#c98d4f','#ffcf3d','#b9a0ff','#58d0e0'][u.e]);k(x,-29,-3.5,11,7,3,'#7a4a26');k(x,18,-3.5,11,7,3,'#7a4a26');x.fillStyle='rgba(255,255,255,.4)';x.fillRect(-14,-5,28,3);x.restore();}
   else{ // ince belli çay
     x.beginPath();x.moveTo(-13,-22);x.quadraticCurveTo(-5,-4,-12,8);x.quadraticCurveTo(-14,20,-7,20);x.lineTo(7,20);x.quadraticCurveTo(14,20,12,8);x.quadraticCurveTo(5,-4,13,-22);x.closePath();x.fillStyle='#e7f2f5';x.fill();x.stroke();x.beginPath();x.moveTo(-10.5,-14);x.quadraticCurveTo(-5,-3,-11,8);x.quadraticCurveTo(-12.5,18.5,-6.5,18.5);x.lineTo(6.5,18.5);x.quadraticCurveTo(12.5,18.5,11,8);x.quadraticCurveTo(5,-3,10.5,-14);x.closePath();x.fillStyle='#b8391a';x.fill();x.fillStyle='rgba(255,255,255,.45)';x.fillRect(-7,2,3,12);x.beginPath();x.ellipse(0,23,22,6,0,0,7);x.fillStyle='#f2f5f7';x.fill();x.stroke();}
-  for(var i=0;i<=u.e&&i<5;i++){x.fillStyle='#ffd24a';x.lineWidth=1.3;x.beginPath();x.arc(-22+i*8,28,3,0,7);x.fill();x.stroke();}
+  for(var i=0;i<=u.e&&i<12;i++){x.fillStyle='#ffd24a';x.lineWidth=1.3;x.beginPath();x.arc(-22+i%6*8,u.e>5&&i<6?20:28,3,0,7);x.fill();x.stroke();}
 };
-// Büyük simit; altin: altın simit
+// Büyük simit; altin: altın simit ya da beş renklik dizi
 O.simitBuyuk=function(x,R,altin){
   var r=R*.36,M=R*.64,i,g,n=R>60;
   x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.arc(R*.04,R*.09,R,0,7);x.arc(R*.04,R*.09,R*.3,0,7,true);x.fill();
-  g=x.createRadialGradient(0,0,M-r,0,0,M+r);(altin?['#8f5c00','#ffd23d','#fff3a6','#ffc21f','#9c6200']:['#6d3210','#c36f27','#eaa851','#c4702a','#6a2f0e']).forEach(function(q,j){g.addColorStop([0,.28,.5,.74,1][j],q);});
+  g=x.createRadialGradient(0,0,M-r,0,0,M+r);(altin?(altin.length?altin:O.SIMITR[0]):['#6d3210','#c36f27','#eaa851','#c4702a','#6a2f0e']).forEach(function(q,j){g.addColorStop([0,.28,.5,.74,1][j],q);});
   x.fillStyle=g;x.beginPath();x.arc(0,0,M+r,0,7);x.moveTo(M-r*.95,0);x.arc(0,0,M-r*.95,0,7,true);x.fill('evenodd');
   x.save();x.beginPath();x.arc(0,0,M+r,0,7);x.moveTo(M-r*.95,0);x.arc(0,0,M-r*.95,0,7,true);x.clip('evenodd');
   for(i=0;i<16;i++){x.save();x.rotate(i*Math.PI/8);x.strokeStyle=altin?'rgba(140,85,0,.5)':'rgba(84,34,6,.55)';x.lineWidth=R*.045;x.beginPath();x.moveTo(M-r,-R*.16);x.quadraticCurveTo(M,-R*.06,M+r,R*.17);x.stroke();x.strokeStyle=altin?'rgba(255,255,220,.6)':'rgba(255,220,150,.4)';x.lineWidth=R*.028;x.beginPath();x.moveTo(M-r,-R*.12);x.quadraticCurveTo(M,-R*.02,M+r,R*.21);x.stroke();x.restore();}

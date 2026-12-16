@@ -21,7 +21,7 @@ basla:function(a){
   function sec(r){
     if(t[0]===r)return;var y0=boya(t,r),by=y0.s-kap;t=y0.t;kap=y0.s;hamle++;if(by>0)a.ucan(g.el,'+'+by,R[r],.1+Math.min(.1,by*.004));O.nota(300+Math.min(by,30)*14,.15);O.ses('tik');ciz();
     if(bit(t))a.bitti('Tek renk oldu!',hamle+' hamlede bitirdin.',true);
-    else if(hamle>=sinir)a.bitti('Hamlen bitti','Bir daha dene.',false);
+    else if(hamle>=sinir)a.bitti('Hamlen bitti','',false);
   }
   function ciz(){g.h.forEach(function(e,i){e.style.background=R[t[i]];});a.durum('Hamle: '+hamle+' / '+sinir);}
   g.h.forEach(function(e,i){e.style.transition='background-color .12s '+(i%W+Math.floor(i/W))*.013+'s';});
