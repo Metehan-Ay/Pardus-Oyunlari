@@ -13,7 +13,7 @@ var UYANIK=10*60e3;
 var AGAC=[
   {id:'m1',ad:'Aile adı',ac:'Bütün üretim %15 artar',f:25},{id:'m2',ad:'Köklü marka',ac:'Bütün üretim %25 artar',f:300,on:'m1'},{id:'m3',ad:'Şehir efsanesi',ac:'Bütün üretim %50 artar',f:3000,on:'m2'},{id:'m4',ad:'Dünya mirası',ac:'Bütün üretim 2 kat',f:3e4,on:'m3'},{id:'m5',ad:'Yıldızlararası marka',ac:'Bütün üretim 2 kat',f:3e5,on:'m4'},{id:'m6',ad:'Evrenin fırını',ac:'Bütün üretim 3 kat',f:4e6,on:'m5'},
   {id:'g1',ad:'Gece bekçisi',ac:'Sen yokken hız %20 yerine %28',f:5},{id:'g2',ad:'Gece ustası',ac:'Sen yokken hız %36',f:60,on:'g1'},{id:'g3',ad:'Gece vardiyası',ac:'Sen yokken hız %44',f:900,on:'g2'},{id:'g4',ad:'Uykusuz fırın',ac:'Sen yokken hız %50',f:2e4,on:'g3'},
-  {id:'a1',ad:'Geniş ambar',ac:'Ambar 16 yerine 24 saatte dolar',f:10},{id:'a2',ad:'Soğuk depo',ac:'Ambar 36 saatte dolar',f:120,on:'a1'},{id:'a3',ad:'Dev silo',ac:'Ambar 72 saatte dolar',f:2500,on:'a2'},
+  {id:'a1',ad:'Geniş ambar',ac:'Ambar 4 yerine 8 saatte dolar',f:10},{id:'a2',ad:'Soğuk depo',ac:'Ambar 12 saatte dolar',f:120,on:'a1'},{id:'a3',ad:'Dev silo',ac:'Ambar 18 saatte dolar',f:2500,on:'a2'},{id:'a4',ad:'Yeraltı deposu',ac:'Ambar 24 saatte dolar',f:3e4,on:'a3'},
   {id:'t1',ad:'Tecrübeli el',ac:'Dokunuş 2 kat',f:8},{id:'t2',ad:'Çelik bilek',ac:'Dokunuş 2 kat daha',f:400,on:'t1'},{id:'t3',ad:'Şimşek parmak',ac:'Dokunuş 2 kat daha',f:1.2e4,on:'t2'},
   {id:'p1',ad:'Uğurlu önlük',ac:'Altın simit %10 sık çıkar',f:15},{id:'p2',ad:'Uğurlu tezgâh',ac:'Altın simit %15 daha sık',f:250,on:'p1'},{id:'p3',ad:'Uğurlu sokak',ac:'Altın simit %20 daha sık',f:8000,on:'p2'},
   {id:'q1',ad:'Susam bereketi',ac:'Altın simit etkileri %20 güçlü',f:40},{id:'q2',ad:'Pekmez bereketi',ac:'Altın simit etkileri %25 daha güçlü',f:1200,on:'q1'},{id:'q3',ad:'Bolluk çağı',ac:'Altın simit etkileri %35 daha güçlü',f:6e4,on:'q2'},
@@ -24,7 +24,7 @@ var AGAC=[
   {id:'k1',ad:'Sadık müşteri',ac:'Günlük sipariş ödülleri 2 kat',f:35}];
 var TARIF=['Sokak simidi','Ankara simidi','İzmir gevreği','Pekmezli simit','Çıtır simit','Kaşarlı simit','Zeytinli simit','Sucuklu simit','Tereyağlı simit','Ayçekirdekli simit','Haşhaşlı simit','Çörek otlu simit','Kandil simidi','Tahinli çörek','Peynirli açma','Zeytinli açma','Patatesli poğaça','Dereotlu poğaça','Cevizli çörek','Mahlepli çörek','Tam buğday simidi','Çavdar simidi','Mısır unlu simit','Siyez simidi','Yulaflı simit','Pastırmalı simit','Acılı simit','Kekikli simit','Biberiyeli simit','Domatesli simit','Sarımsaklı simit','Ballı simit','Tarçınlı simit','Fındıklı simit','Antep fıstıklı simit','Çikolatalı simit','Kahveli simit','Portakallı simit','Vanilyalı simit','Karamelli simit','Çift kavrulmuş simit','Odun ateşi simidi','Taş devri simidi','Saray simidi','Kervan simidi','İpek Yolu simidi','Boğaz simidi','Kutup simidi','Çöl simidi','Volkan simidi','Bulut simidi','Ay simidi','Mars simidi','Yerçekimsiz simit','Işık hızında simit','Antimadde simidi','Kuantum simidi','Zamansız simit','Paralel simit','Kusursuz simit'];
 var HEDEF=[
-  {ad:'Altın Simit',f:8e15},{ad:'Yakut Simit',f:3e18},{ad:'Zümrüt Simit',f:5e21},{ad:'Safir Simit',f:4e23},{ad:'Ametist Simit',f:8e24},{ad:'Ay Taşı Simit',f:3e26},{ad:'Kehribar Simit',f:1e28},{ad:'Buz Simit',f:1e30},{ad:'Ateş Simit',f:1e32},{ad:'Gece Simit',f:2e33},{ad:'Elmas Simit',f:6e34},{ad:'Meteor Simit',f:2e36},{ad:'Kuyruklu Yıldız Simit',f:2e37},{ad:'Galaksi Simit',f:1.5e38},{ad:'Nova Simit',f:1e39}];
+  {ad:'Altın Simit',f:8e15},{ad:'Yakut Simit',f:6e17},{ad:'Zümrüt Simit',f:8e19},{ad:'Safir Simit',f:1e22},{ad:'Ametist Simit',f:2.5e23},{ad:'Ay Taşı Simit',f:4e24},{ad:'Kehribar Simit',f:4e25},{ad:'Buz Simit',f:4e26},{ad:'Ateş Simit',f:6e27},{ad:'Gece Simit',f:1e29},{ad:'Elmas Simit',f:1.5e30},{ad:'Meteor Simit',f:1.5e31},{ad:'Kuyruklu Yıldız Simit',f:1e32},{ad:'Galaksi Simit',f:6e32},{ad:'Nova Simit',f:2.5e33}];
 function esik(v,l){var n=0;while(n<l.length&&v>=l[n])n++;return n;}
 /* Başarımlar: her biri üretimi kalıcı olarak %1 artırır */
 var BASARIM=[];
@@ -83,7 +83,7 @@ var E={
 
   /* ---- Uyku: son dokunuştan 10 dakika sonra fırın yavaşlar, ambar dolunca durur. Kapalıyken de aynı kural geçerlidir. ---- */
   uykuHiz:function(s){var a=s.agac,h=a.g4?.5:a.g3?.44:a.g2?.36:a.g1?.28:.2;for(var i in s.tarif)if(E.tarifTur(+i)===3)h+=.01;return h;},
-  ambar:function(s){var a=s.agac;return a.a3?72:a.a2?36:a.a1?24:16;},
+  ambar:function(s){var a=s.agac;return a.a4?24:a.a3?18:a.a2?12:a.a1?8:4;},
   durum:function(s,t){var g=t-s.el;return g<UYANIK?0:g<UYANIK+E.ambar(s)*SAAT?1:2;}, // 0 uyanık, 1 uykuda, 2 ambar dolu
   ilerle:function(s,t,g){
     if(t<s.son){s.el=M.min(s.el,t);s.son=t;return 0;} // saat geri alınmış
@@ -91,7 +91,7 @@ var E={
     var u=s.el+UYANIK,k=(g===undefined?E.gelir(s):g)*(ort(0,u)+E.uykuHiz(s)*ort(u,u+E.ambar(s)*SAAT));s.son=t;E.kazan(s,k);return k;},
 
   /* ---- Devir ---- */
-  yildiz:function(o){return M.floor(M.pow(o/1e9,.26)+1e-9);},
+  yildiz:function(o){return M.floor(M.pow(o/1e9,.27)+1e-9);},
   devirKaz:function(s){return M.max(0,E.yildiz(s.omur)-s.yil);},
   devret:function(s,t){
     var k=E.devirKaz(s),a=s.agac;if(k<1)return 0;s.yil+=k;s.sus+=k;s.dev++;s.para=0;s.top=0;s.adet=O.dizi(Y,0);s.yuk={};s.hayat=t;
@@ -122,7 +122,7 @@ var E={
 
   /* ---- Efsane simitler ve başarımlar ---- */
   // Yazılı efsaneler bitince yenileri üretilir
-  hedef:function(n){var k=n-HEDEF.length;return HEDEF[n]||{ad:HEK[k%15]+' Simit'+(k>14?' '+(M.floor(k/15)+1):''),f:1e39*M.pow(30,k+1)};},
+  hedef:function(n){var k=n-HEDEF.length;return HEDEF[n]||{ad:HEK[k%15]+' Simit'+(k>14?' '+(M.floor(k/15)+1):''),f:HEDEF[HEDEF.length-1].f*M.pow(30,k+1)};},
   bilgeF:function(s){return M.ceil(1e5*M.pow(2.2,s.agac.sn||0));},
   hedefAl:function(s,t){var h=E.hedef(s.hed);if(s.para<h.f)return null;s.para-=h.f;s.hed++;if(s.hed===1)s.bitis=t;return h;},
   basarimBak:function(s){var l=[];BASARIM.forEach(function(b){if(!s.bsr[b.id]&&b.ok(s)){s.bsr[b.id]=1;s.bsn++;l.push(b);}});return l;}
