@@ -111,16 +111,16 @@
   function sec(s,o){
     var eskiG=(o.gecmis||[]).map(function(g){kur(g);return h1;});
     kur(s,eskiG);dugum=0;enDugum=o.dugum||1e9;bitis=Date.now()+o.ms;
-    var L=uret(false).filter(function(m){if((m>>14&7)===2)return false;var k=yap(m);geri();return k;}),P=L.map(function(){return 0;}),iyi=L[0],der=0,i;
+    var L=uret(false).filter(function(m){if((m>>14&7)===2)return false;var k=yap(m);geri();return k;}),P=L.map(function(){return 0;}),iyi=L[0],der=0,en0=0,i;
     for(i=L.length-1;i>0;i--){var j=Math.random()*(i+1)|0,y=L[i];L[i]=L[j];L[j]=y;}
     sirala(L,0,0);
     try{for(var d=1;d<=o.derinlik;d++){
       var a=-32000,Q=[],bu=null;
       for(i=0;i<L.length;i++){yap(L[i]);var p;try{if(o.sapma||!i)p=-ara(d-1,-32000,o.sapma?32000:-a,1,true);else{p=-ara(d-1,-a-1,-a,1,true);if(p>a)p=-ara(d-1,-32000,-a,1,true);}}finally{while(GR.length)geri();}Q.push(p);if(p>a){a=p;bu=L[i];}}
-      P=Q;iyi=bu;der=d;if(!o.sapma){L.splice(L.indexOf(iyi),1);L.unshift(iyi);}if(a>29000)break;
+      P=Q;iyi=bu;der=d;en0=a;if(!o.sapma){L.splice(L.indexOf(iyi),1);L.unshift(iyi);}if(a>29000)break;
     }}catch(e){if(e!==DUR)throw e;if(bu)iyi=bu;}
     if(o.sapma&&der){var en=-1e9;L.forEach(function(m,i){var u=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random()),q=P[i]+u*o.sapma;if(q>en){en=q;iyi=m;}});}
-    var c=cev(iyi);c.derinlik=der;c.dugum=dugum;return c;
+    var c=cev(iyi);c.puan=en0;c.derinlik=der;c.dugum=dugum;return c;
   }
   function perft(s,d){kur(s);return(function f(d){var n=0,L=uret(false);for(var i=0;i<L.length;i++){if((L[i]>>14&7)===2)continue;if(yap(L[i]))n+=d>1?f(d-1):1;geri();}return n;})(d);}
   return{sec:sec,perft:perft,deger:function(s){kur(s);return deger();}};

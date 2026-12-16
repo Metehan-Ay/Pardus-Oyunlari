@@ -346,15 +346,16 @@ function Api(o,z,iki,durum){
     a.sure(function(){k.style.zIndex='';k.style.overflow='';},(ms||190)+30);
   };
   a.bittiMi=function(){return bittiMi;};
-  a.bitti=function(baslik,alt,iyi,bekle){
+  a.bitti=function(baslik,alt,iyi,bekle,ek){ // ek: Menü yerine konan düğmeler, [[yazı,işlev]]
     if(bittiMi)return;bittiMi=true;
     O.ses(iyi?'kazan':'bitti');if(iyi)konfeti();
     // Beklemeli açılır ki hızlı dokunuşlar yanlışlıkla düğmeye denk gelmesin.
     a.sure(function(){
       var p=O.el('perde',sahne),k=O.el('sonuc',p,'<h2>'+baslik+'</h2><p>'+(alt||'')+'</p>'),d=O.el('',k),hazir=false;
       a.sure(function(){hazir=true;},350);
-      dugme(d,'','Tekrar oyna',function(){if(hazir)O.ac(o,z,iki);},'ana');
-      dugme(d,'','Menü',function(){if(hazir)O.menu();});
+      (ek||[]).forEach(function(q,i){dugme(d,'',q[0],function(){if(hazir)q[1]();},i?'':'ana');});
+      dugme(d,'','Tekrar oyna',function(){if(hazir)O.ac(o,z,iki);},ek?'':'ana');
+      if(!ek)dugme(d,'','Menü',function(){if(hazir)O.menu();});
     },bekle||900);
   };
 

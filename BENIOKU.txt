@@ -14,8 +14,13 @@ Her şey parmakla oynanır: dokun ya da sürükle. Klavye gerekmez.
 Tam ekrandan çıkmak için alttaki kırmızı "Tam ekrandan çık" düğmesine dokun.
 Tam ekran F11 tuşuyla açıldıysa tarayıcı bunu sayfaya kapattırmaz; yine F11 gerekir.
 
+ÜÇ BÜYÜK OYUN
+Kule Savunma: 8 dünya, 120 bölüm ve sonsuz savaş. Yıldızlarla kalıcı geliştirme alınır.
+Satranç: saat, ön hamle, geçmiş hamleler, maç sonu analizi ve 128 bulmaca.
+Bilardo: 8 top, 9 top, bant oyunu ve antrenman. Istaka çekilip bırakılınca vurur.
+
 KAYITLAR
-Rekorlar ve Simit Fırını kaydı USB'de değil, o tahtanın tarayıcısında durur.
+Rekorlar, Simit Fırını, Kule Savunma yıldızları ve satranç Elosu USB'de değil, o tahtanın tarayıcısında durur.
 Tarayıcı verileri silinirse ya da başka tahtaya geçilirse kayıt orada olmaz.
 Simit Fırını'nı taşımak için dükkândaki "Kayıt" düğmesinden yedek al, öbür tahtada yükle.
 

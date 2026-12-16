@@ -11,10 +11,20 @@ var K={
   puan:function(s){var p=0,ben=s.sira+1;L.forEach(function(d){var b=0,o=0;for(var k=0;k<4;k++){var v=s.t[d[k]];if(v===ben)b++;else if(v)o++;}
     if(!o)p+=[0,1,6,30][b];else if(!b)p-=[0,1,6,30][o];});return p;}
 };
-O.ekle({id:'dortlu',ad:'Dörtlü Bağla',tur:'masa',iki:true,renk:'#2d5fa0',nasil:'Bir sütuna dokun, pulun düşsün. Dört pulu yan yana, üst üste ya da çapraz diz.',
+O.ekle({id:'dortlu',ad:'Dörtlü Bağla',tur:'masa',iki:true,renk:'#2d5fa0',nasil:'Pulunu sütunun üstüne sürükleyip bırak ya da sütuna dokun. Dört pulu yan yana, üst üste ya da çapraz diz.',
 ikon:[0,1,2,3,4,5,6,7,8].map(function(i){return '<circle cx="'+(22+i%3*28)+'" cy="'+(22+Math.floor(i/3)*28)+'" r="12" fill="'+['#17365f','#17365f','#ffb41f','#17365f','#ffb41f','#e8503f','#ffb41f','#e8503f','#e8503f'][i]+'"/>';}).join(''),
 basla:function(a){
-  var M,g=a.izgara(7,6,function(i){if(M&&!M.kilitli&&!M.s.t[i%7])M.oyna(i%7);});
+  var M,g=a.izgara(7,6);
+  // Basılı tutarken pul sütunun üstünde parmağı izler ve düşeceği yeri gösterir, bırakınca düşer
+  var pul=O.el('tas',document.body),sut=-1;pul.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:20;display:none;box-shadow:0 .5rem 1rem rgba(0,0,0,.5)';
+  function iz(i){g.h.forEach(function(e,k){e.style.background=i>=0&&k%7===i%7?'rgba(255,255,255,.1)':'';if(k===i)e.style.background='rgba(255,255,255,.3)';});}
+  O.surukle(g.el,function(t,X){
+    if(t===0)sut=M&&!M.kilitli&&!a.bittiMi()?0:-1;if(sut<0)return;
+    var r=g.el.getBoundingClientRect(),b=g.h[0].offsetWidth,c=Math.max(0,Math.min(6,Math.floor((X-r.left)/r.width*7)));
+    if(t===2||M.kilitli){pul.style.display='none';iz(-1);sut=-1;if(t===2&&!M.kilitli&&!M.s.t[c]&&X>r.left-b&&X<r.right+b)M.oyna(c);return;}
+    pul.className='tas p'+M.s.sira;pul.style.display='block';pul.style.width=pul.style.height=b*.8+'px';pul.style.transform='translate('+(Math.max(r.left,Math.min(r.right,X))-b*.4)+'px,'+(r.top-b*.62)+'px)';iz(M.s.t[c]?-1:yer(M.s.t,c));
+  });
+  var kp=a.kapat;a.kapat=function(){pul.remove();kp();};
   g.el.style.background='linear-gradient(#2f6dbd,#1f4d8a)';g.el.style.borderRadius='1rem';
   g.h.forEach(function(e){O.el('tas',e).style.background='#122a47';});
   M=a.masa({K:K,s:{t:O.dizi(42,0),sira:0},adlar:['Kırmızı','Sarı'],d:[2,4,11],ciz:function(M){

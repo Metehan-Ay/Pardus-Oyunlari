@@ -12,7 +12,7 @@ function coz(t,enCok,rasgele){ // çözüm sayısı; rasgele ise ilk çözümü 
   var s=0;for(var k=0;k<en.length;k++){t[yer]=en[k];s+=coz(t,enCok-s,rasgele);if(s>=enCok){if(!rasgele)t[yer]=0;return s;}}
   t[yer]=0;return s;
 }
-O.ekle({id:'sudoku',ad:'Sudoku',tur:'zeka',renk:'#4a6d8c',nasil:'Boş kareye, sonra sayıya dokun. Satır, sütun ve 3×3 kutuda sayılar tekrar etmez.',
+O.ekle({id:'sudoku',ad:'Sudoku',tur:'zeka',renk:'#4a6d8c',nasil:'Sayıyı karenin üstüne sürükle ya da kareye, sonra sayıya dokun. Her satır, sütun ve kalın karede 1-9 birer kez olsun.',
 ikon:'<rect x="12" y="12" width="76" height="76" fill="#f2f5f7"/><path d="M37 12v76M63 12v76M12 37h76M12 63h76" stroke="#0a1016" stroke-width="4"/><g fill="#0a1016" font-size="22" font-weight="bold" font-family="sans-serif" text-anchor="middle"><text x="24" y="33">5</text><text x="50" y="58">3</text><text x="76" y="83">9</text><text x="76" y="33" fill="#e8503f">1</text></g>',
 basla:function(a){
   var c=O.dizi(81,0);coz(c,1,true);
@@ -23,7 +23,15 @@ basla:function(a){
   g.h.forEach(function(e,i){var r=Math.floor(i/9),k=i%9;e.style.borderStyle='solid';e.style.borderColor='#0a1016';
     e.style.borderWidth=(r%3?1:4)+'px '+(k===8?4:0)+'px '+(r===8?4:0)+'px '+(k%3?1:4)+'px';});
   var p=O.el('tuslar',a.panel());p.style.gridTemplateColumns='1fr 1fr 1fr';
-  var tus=[1,2,3,4,5,6,7,8,9].map(function(n){var e=O.el('tus',p,n);O.dokun(e,function(){koy(n);});return e;});
+  var tus=[1,2,3,4,5,6,7,8,9].map(function(n){var e=O.el('tus',p,n);// Dokununca seçili kareye yazar, karenin üstüne sürüklenirse oraya bırakır
+    var h=null,x0,y0;O.surukle(e,function(t,X,Y){
+      if(a.bittiMi())return;if(t===0){x0=X;y0=Y;h=null;return;}
+      function kare(){for(var i=0;i<81;i++){var r=g.h[i].getBoundingClientRect();if(X>=r.left&&X<r.right&&Y>=r.top&&Y<r.bottom)return i;}return -1;}
+      if(!h&&t===1&&Math.hypot(X-x0,Y-y0)>22){h=O.el('',document.body,n);h.style.cssText='position:fixed;left:0;top:0;width:5rem;height:5rem;line-height:5rem;text-align:center;font-size:3.2rem;font-weight:bold;color:#0a1016;background:#ffb41f;border-radius:.8rem;box-shadow:0 .5rem 1.2rem rgba(0,0,0,.5);z-index:20;pointer-events:none';}
+      if(!h){if(t===2)koy(n);return;}
+      h.style.transform='translate('+X+'px,'+Y+'px) translate(-50%,-70%)';var i=kare();if(t===1){if(i>=0&&!sabit[i]&&i!==sec){sec=i;ciz();}return;}
+      h.remove();h=null;if(i>=0&&!sabit[i]){sec=i;koy(n);}
+    });return e;});
   var s=O.el('tus',p,'Sil');s.style.gridColumn='1 / 4';O.dokun(s,function(){koy(0);});
   function koy(n){
     if(a.bittiMi()||sabit[sec]||t[sec]===n)return;
