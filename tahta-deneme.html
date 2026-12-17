@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Tahta denemesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f2f5f7;font-family:Ubuntu,"Noto Sans","DejaVu Sans",sans-serif;padding:3vh 5vw;height:100vh;overflow:hidden}
+h1{font-size:5vh;margin:0 0 1vh}p{font-size:2.4vh;margin:0 0 2vh;color:#93a7b8}
+li{display:flex;align-items:center;font-size:2.9vh;padding:1.1vh 2vh;margin:.8vh 0;background:#1d2b38;border-radius:1vh;border-left:1.6vh solid #5a6b7a}
+ul{list-style:none;margin:0;padding:0}li b{flex:1}li span{color:#93a7b8;font-size:2.3vh}
+li.iyi{border-color:#3fbf7f}li.iyi span{color:#7fe0ab}li.kotu{border-color:#e8503f;background:#3a2226}li.kotu span{color:#ff9a86}
+#son{font-size:3.4vh;font-weight:bold;margin-top:2vh}
+</style></head><body>
+<h1>Tahta denemesi</h1><p>Yazılar yeşil ya da kırmızı olana kadar bekle (en çok 20 saniye), sonra ekranın fotoğrafını çek. Sonra sayfayı kapatıp bir kez daha aç ve yine çek.</p>
+<ul id="l"></ul><div id="son">Deneniyor…</div><p id="b" style="margin-top:1vh;font-size:2vh"></p>
+<script>
+(function(){
+var L=document.getElementById('l'),kalan=0,kotu=0,basla=Date.now();
+function satir(ad,fn){
+  var e=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),bitti=false;b.textContent=ad;s.textContent='bekleniyor';e.appendChild(b);e.appendChild(s);L.appendChild(e);kalan++;
+  function bit(iyi,m){if(bitti)return;bitti=true;e.className=iyi?'iyi':'kotu';s.textContent=(iyi?'Çalışıyor':'Çalışmıyor')+(m?' · '+m:'');if(!iyi)kotu++;if(!--kalan)document.getElementById('son').textContent=kotu?kotu+' satır kırmızı. Fotoğrafını çek, çözümü ona göre seçeriz.':'Hepsi çalışıyor. Fotoğrafını çek.';}
+  setTimeout(function(){bit(false,'cevap gelmedi');},20000);
+  try{fn(bit);}catch(x){bit(false,x.name);}
+}
+function ms(t){return (Date.now()-t)+' ms';}
+// Gerçek içerik okunabiliyor mu: filtre sayfası 200 döndürse de yakalanır
+function metin(url,ara){return function(bit){var t=Date.now();fetch(url,{cache:'no-store'}).then(function(r){return r.text().then(function(m){bit(m.indexOf(ara)>=0,m.indexOf(ara)>=0?ms(t):'kod '+r.status+', başka bir sayfa geldi');});}).catch(function(e){bit(false,'engelli ya da internet yok');});};}
+satir('Güncelleme adresi 1 (GitHub)',metin('https://raw.githubusercontent.com/Metehan-Ay/Pardus-Oyunlari/main/OYUNLARI-BASLAT.html','Pardus'));
+satir('Güncelleme adresi 2 (jsDelivr)',metin('https://cdn.jsdelivr.net/gh/Metehan-Ay/Pardus-Oyunlari@main/OYUNLARI-BASLAT.html','Pardus'));
+// Firebase'de henüz veritabanı yok: "bulunamadı" cevabı bile adresin açık olduğunu gösterir
+function firebase(url){return function(bit){var t=Date.now();fetch(url,{mode:'no-cors',cache:'no-store'}).then(function(){bit(true,ms(t));}).catch(function(){bit(false,'engelli ya da internet yok');});};}
+satir('Skor adresi 1 (Firebase Avrupa)',firebase('https://pardus-deneme-default-rtdb.europe-west1.firebasedatabase.app/.json'));
+satir('Skor adresi 2 (Firebase ABD)',firebase('https://pardus-deneme-default-rtdb.firebaseio.com/.json'));
+satir('Küçük kayıt (localStorage)',function(bit){var k='pardusdeneme',n=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,n);bit(+localStorage.getItem(k)===n,n+'. açılış');});
+satir('Büyük kayıt (IndexedDB)',function(bit){
+  var q=indexedDB.open('pardusdeneme',1);q.onupgradeneeded=function(){q.result.createObjectStore('k');};q.onerror=function(){bit(false,'açılmadı');};
+  q.onsuccess=function(){var d=q.result,o=d.transaction('k').objectStore('k').get('x');o.onsuccess=function(){var v=o.result,once=v?v.n:0,w=d.transaction('k','readwrite');w.objectStore('k').put({n:once+1,m:new Array(1500001).join('a')},'x');w.oncomplete=function(){bit(true,(once+1)+'. açılış'+(v&&v.m.length!==1500000?', eksik':''));};w.onerror=w.onabort=function(){bit(false,'yazılamadı');};};};
+});
+document.getElementById('b').textContent=location.href+' · '+navigator.userAgent+' · '+screen.width+'×'+screen.height+' · '+new Date().toLocaleString('tr');
+})();
+</script></body></html>

@@ -4,6 +4,7 @@
 var E=O.simitE,YAPI=E.YAPI,FIYAT=E.FIYAT;
 // Kısa yazım her yerde aynıdır: 950, 10,5K, 3,2M, 1B, 4,7T …
 var EK=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','UDc','DDc','TDc','QaDc','QiDc','SxDc','SpDc','OcDc','NoDc','Vg','UVg','DVg','TVg'],UZUN=['','bin','milyon','milyar','trilyon','katrilyon','kentilyon','sekstilyon','septilyon','oktilyon','nonilyon','desilyon','undesilyon','dodesilyon','tredesilyon','katordesilyon','kendesilyon','seksdesilyon','septendesilyon','oktodesilyon','novemdesilyon','vigintilyon','unvigintilyon','dovigintilyon','trevigintilyon'];
+O.simitYz=yz;
 function yz(n,sabit){if(n<1000)return(n<10&&n%1?n.toFixed(1):Math.floor(n)+'').replace('.',',');var k=Math.min(EK.length-1,Math.floor(Math.log(n)/Math.log(1000)+1e-9)),v=n/Math.pow(1000,k),d=v<10?2:v<100?1:0,m=(Math.floor(v*Math.pow(10,d)+1e-6)/Math.pow(10,d)).toFixed(d);if(!sabit&&d)m=m.replace(/\.?0+$/,'');return m.replace('.',',')+EK[k];}
 O.ekle({id:'simit',ad:'Simit Fırını',tur:'hareket',zorYok:true,yenidenYok:true,renk:'#8a4d1f',nasil:'Simide dokun, yapı al, tarif dene, fırını yeni nesillere devret. Sen yokken de yavaşça pişer.',
 ikon:'<circle cx="50" cy="50" r="30" fill="none" stroke="#5f2b0c" stroke-width="27"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c9772b" stroke-width="23"/><circle cx="49" cy="48" r="30" fill="none" stroke="#eaa851" stroke-width="10"/><g stroke="#7a3a12" stroke-width="3" opacity=".6"><path d="M50 8l7 24M79 20L68 43M92 50L68 57M80 80L57 68M50 92l-7-24M21 80l11-23M8 50l24-7M20 20l23 12"/></g><g fill="#fff0c8">'+O.dizi(26,function(i){var A=i*2.4,r=30+8*Math.sin(i*5),X=(50+Math.cos(A)*r).toFixed(1),Y=(50+Math.sin(A)*r).toFixed(1);return '<ellipse cx="'+X+'" cy="'+Y+'" rx="2.6" ry="1.5" transform="rotate('+i*50+' '+X+' '+Y+')"/>';}).join('')+'</g>',
@@ -245,7 +246,7 @@ basla:function(a){
     var g=G;if(g>0&&dus.length<26&&Math.random()<(du?.25:1)*d*Math.min(9,1.2+Math.log(g+1)*.45))dus.push({x:O.rast(430),y:-30,u:0,v:90+O.rast(70),d:O.rast(6),r:13+O.rast(7)});
     dus=dus.filter(function(q){if(q.s)q.v+=620*d;q.x+=q.u*d;q.y+=q.v*d;q.d+=d*(q.s?6:1.1);return q.y<H+40;});
     if(alt){alt.t-=d;if(alt.t<=0){alt=null;altS=(90+O.rast(90))*E.altinAra(s);}}else if(!du&&(altS-=d*E.etki(s,'a'))<=0&&s.top>50)alt={x:80+O.rast(780),y:110+O.rast(420),t:13};
-    if((hT-=d)<=0){hT=11;haber=O.simitHaber(s,yz);}
+    if((hT-=d)<=0){hT=11;haber=O.ag&&O.ag.haber()||O.simitHaber(s,yz);}
   },function(){
     var i,q;
     var sa=new Date().getHours(),vakit=sa<6||sa>20?0:sa<10?1:sa<17?2:3;

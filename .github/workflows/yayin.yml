@@ -1,0 +1,32 @@
+# main dalına gönderilen her sürüm denenir; açılıyorsa tahtaların indirdiği "yayin" dalına konur.
+name: Tahtalara yayınla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yayin
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketle
+        run: node .github/yayin.js "$(git log -1 --format=%ct)" "$RUNNER_TEMP/yayin"
+      - name: Menü açılıyor mu
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1920,1080 --virtual-time-budget=8000 --dump-dom "file://$PWD/OYUNLARI-BASLAT.html" > "$RUNNER_TEMP/sayfa.html"
+          n=$(grep -o 'class="karo"' "$RUNNER_TEMP/sayfa.html" | wc -l)
+          echo "Menüdeki oyun: $n"
+          test "$n" -ge 40
+      - name: Yayınla
+        run: |
+          cd "$RUNNER_TEMP/yayin"
+          git init -q -b yayin
+          git config user.name "yayin"
+          git config user.email "yayin@users.noreply.github.com"
+          git add -A
+          git commit -qm "Sürüm $(date -u +%Y-%m-%d\ %H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" yayin
