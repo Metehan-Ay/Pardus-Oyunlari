@@ -57,7 +57,7 @@ basla:function(a){
       devir:'<circle cx="12" cy="12" r="10" fill="#4a357c"/><path d="M12 4l2.300 5 5.400.7-4 3.700 1 5.400-4.700-2.600-4.700 2.600 1-5.400-4-3.700 5.400-.7z" fill="#ffd24a"/>',
       vitrin:'<path d="M6 5H2.500c0 4 1.500 6 4.500 6.500M18 5h3.500c0 4-1.500 6-4.500 6.500" fill="none" stroke="#c98a1c" stroke-width="1.900"/><path d="M6 3h12v6c0 4-2.500 6.500-6 6.500S6 13 6 9z" fill="#ffc83a"/><path d="M8 4.500h2V10c0 1.500.5 2.500 1 3-2-.5-3-2-3-4z" fill="#fff0b0"/><path d="M11 15h2v3h-2z" fill="#c98a1c"/><path d="M7 18h10v3H7z" fill="#8a5a2c"/>'};
   var p=a.panel();p.classList.add('sf');
-  var SAY=[['dukkan','Dükkân'],['ins','İnşaat'],['tarif','Tarif'],['sip','Sipariş'],['devir','Devir'],['vitrin','Vitrin']],say='dukkan',sk=O.el('sf-sek',p),ic=O.el('sf-ic',p),ust=O.el('sf-cok',ic),yk=O.el('sf-yuk',ic),bil=O.el('',ic),li=O.el('sf-li',ic),ky=O.el('sf-li',ic),kb=O.el('sf-kb',ic),gun=[],sec=null,sonH='',imza='',silme=0,emin=0,secB=null;
+  var SAY=[['dukkan','Dükkân'],['ins','İnşaat'],['tarif','Tarif'],['sip','Sipariş'],['devir','Devir'],['vitrin','Vitrin']],say='dukkan',sk=O.el('sf-sek',p),ic=O.el('sf-ic',p),ust=O.el('sf-cok',ic),yk=O.el('sf-yuk',ic),bil=O.el('',ic),li=O.el('sf-li',ic),ky=O.el('sf-li',ic),kb=O.el('sf-kb',ic),gun=[],sec=null,sonH='',imza='',emin=0,secB=null;
   function yaz(e,h){if(e._h!==h){e._h=h;e.innerHTML=h;}}
   function sinif(e,c){if(e.className!==c)e.className=c;}
   function fiyat(n,im){return(im||FS)+'<span><b>'+yz(n)+'</b></span>';}
@@ -157,7 +157,7 @@ basla:function(a){
   function vitrin(){
     var h=E.hedef(s.hed),g=satir(h.ad,simitRes(O.simitRenk(s.hed),5),function(){var q=E.hedefAl(s,Date.now());if(!q){O.ses('kotu');return;}O.ses('kazan');var rn=O.simitRenk(s.hed-1);degisti();O.simitKutla(a,{b:q.ad,m:'Vitrine kondu, üretim +%20',r:[rn[2]==='#ffffff'?rn[1]:rn[2],rn[0]],sure:4.2,resim:function(y){O.simitBuyuk(y,30,rn);}});if(s.hed===E.HEDEF.length)a.sure(function(){O.bilgi(q.ad+' pişti!','Üretimin kalıcı olarak %20 arttı.<br><br>Oyunun dengesi buraya kadar ayarlandı, bundan sonrası ayarlı değil.<br>Fırın yine de çalışır, istediğin kadar devam edebilirsin.','Devam');},4300);},'buyuk altin'),c=cubuk(g.o);
     yaz(g.f,'Üretim +%20');g.y=function(){var k=Math.min(1,s.para/h.f);c.firstChild.style.width=k*100+'%';yaz(c.lastChild,k<.0001?'':'%'+(k*100).toFixed(k<.1?2:0).replace('.',','));dugme(g,fiyat(h.f),k>=1);};
-    var b=baslik('Efsane simitler','<u class="sf-kay">Kayıt</u>');gun.push({e:b.lastChild,y:function(){},al:function(){say='kayit';kur();O.ses('tik');}});
+    var b=baslik('Efsane simitler','<u class="sf-kay">Hikâye</u>');gun.push({e:b.lastChild,y:function(){},al:function(){say='kayit';kur();O.ses('tik');}});
     var iz=izgara(5,'raf'),n=Math.max(10,Math.ceil((s.hed+1)/5)*5);for(var i=0;i<n;i++)if(i<s.hed)kutu(iz,simitRes(O.simitRenk(i),4),'h'+i,' raf',E.hedef(i).ad,'Üretim +%20');else kutu(iz,i===s.hed?simitRes(KARA,4):null,null,' raf');
     baslik('Başarımlar','<b>'+s.bsn+'</b>');metin('Her başarım üretimi %1 artırır.');
     // Kazanılanlar ve her dizinin sıradaki adımı görünür
@@ -183,15 +183,8 @@ basla:function(a){
   function kayitCiz(){
     ky.innerHTML='<div class="sf-b"><span>Fırının hikâyesi</span></div>';
     var iz=O.el('sf-ista',ky);[['Gün',Math.floor((Date.now()-s.bas)/864e5)+1],['Pişen simit',yz(s.omur)],['Dokunuş',yz(s.dok)],['Altın simit',yz(s.altin)],['Tarif',s.tar],['Nesil',s.dev+1],['Ziyaretçi',yz(s.olay.n)],['777 kat',yz(s.yedi)]].forEach(function(q){O.el('',iz,'<b>'+q[1]+'</b><span>'+q[0]+'</span>');});
-    O.el('sf-m',ky,'Kayıt bu tahtada kendiliğinden tutulur. Başka tahtada sürdürmek için yedeği USB\'ye kaydet.');
-    var gz=O.el('sf-ista',ky),b1=O.el('sf-g ol',gz,'Yedeği kaydet'),b2=O.el('sf-g',gz,'Yedekten yükle'),b4=O.el('sf-g',gz,'Vitrine dön'),b3=O.el('sf-g sil',gz,'Baştan başla'),m=document.createElement('input');m.type='file';m.accept='.json';m.style.display='none';ky.appendChild(m);
-    // Dosya pencereleri tarayıcıda 'click' ister
-    b1.addEventListener('click',function(){E.ilerle(s,Date.now());var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));l.download='simit-yedek.json';document.body.appendChild(l);l.click();l.remove();b1.textContent='Kaydedildi';});
-    b2.addEventListener('click',function(){m.click();});O.dokun(b4,function(){say='vitrin';kur();O.ses('tik');});
-    m.addEventListener('change',function(){var f=m.files[0];if(!f)return;var o=new FileReader();o.onload=function(){var y=null;try{y=JSON.parse(o.result);}catch(e){}if(E.gecerli(y)){s=E.tamamla(y);E.ilerle(s,Date.now());s.el=Date.now();E.tarifBak(s,s.el);E.insBak(s,s.el);E.gunBak(s,s.el);yukle();}else b2.textContent='Bu dosya simit yedeği değil';};o.readAsText(f);});
-    O.dokun(b3,function(){if(Date.now()-silme<4000){s=E.yeni(Date.now());E.gunBak(s,s.son);silme=0;yukle();}else{silme=Date.now();b3.textContent='Silmek için bir daha dokun';a.sure(function(){b3.textContent='Baştan başla';},4000);}});
+    var gz=O.el('sf-ista',ky);O.dokun(O.el('sf-g ol',gz,'Vitrine dön'),function(){say='vitrin';kur();O.ses('tik');});
   }
-  function yukle(){akin=ber=cos=kay=kiz=yedi=isi=0;gosP=s.para;esn=esnBul();alt=null;surum++;hesap();kaydet();say='dukkan';kur();}
   function guncelle(){
     if(say==='kayit')return;gun.forEach(function(g){g.y();});if(say!=='dukkan')return;
     var l=E.yuks(s),h=l.slice(0,6).map(function(u){return u.id+(u.f<=s.para);}).join()+sec;if(h!==sonH){sonH=h;yukCiz(l);}
