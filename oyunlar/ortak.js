@@ -236,16 +236,16 @@ function rekorTablo(k,yeni){
   return '<ol class="rekorlar">'+l.map(function(q,i){return '<li'+(i===yeni?' class="yeni"':'')+'><b>'+(i+1)+'</b><span>'+(q.a||'isimsiz')+'</span><i>'+q.p+'</i></li>';}).join('')+'</ol>';
 }
 function isimSor(r,fn){
-  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<h2>'+(r.n?r.n+1+'. sıraya girdin!':'En iyi sonuç!')+'</h2><p>Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz.</p>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
+  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<h2>'+(r.n?r.n+1+'. sıraya girdin!':'En iyi sonuç!')+'</h2><p>Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz (en az 3 harf).</p>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
   setTimeout(function(){hazir=true;},350);
   try{l=JSON.parse(oku('isimler'))||[];}catch(e){}if(!Array.isArray(l))l=[];
-  function goster(){kt.textContent=ad||' ';kt.className='isimkutu'+(ad?'':' bos');kd.className='dugme'+(ad?' ana':'');kd.style.opacity=ad?1:.5;}
+  function goster(){kt.textContent=ad||' ';kt.className='isimkutu'+(ad?'':' bos');var t=ad.length>2;kd.className='dugme'+(t?' ana':'');kd.style.opacity=t?1:.5;}
   function bit(kaydet){
-    if(!hazir)return;if(!kaydet){O.ses('tik');p.remove();fn();return;}if(!ad)return;
+    if(!hazir)return;if(!kaydet){O.ses('tik');p.remove();fn();return;}if(ad.length<3){O.ses('kotu');return;}
     var t=O.rekorlar(r.k);t.splice(r.n,0,{a:ad,p:r.p});yaz('liste.'+r.k,JSON.stringify(t.slice(0,5)));
     l=[ad].concat(l.filter(function(q){return q!==ad;})).slice(0,7);yaz('isimler',JSON.stringify(l));O.ses('iyi');p.remove();fn(r.n);
   }
-  l.forEach(function(q){if(/^[A-ZÇĞİÖŞÜ]{1,10}$/.test(q))dugme(es,'',q,function(){if(!hazir)return;ad=q;bit(true);});});
+  l.forEach(function(q){if(/^[A-ZÇĞİÖŞÜ]{3,10}$/.test(q))dugme(es,'',q,function(){if(!hazir)return;ad=q;bit(true);});});
   ['ERTYUIOPĞÜ','ASDFGHJKLŞİ','ZCVBNMÖÇ'].forEach(function(s,i){
     var e=O.el('',kl);s.split('').forEach(function(h){O.dokun(O.el('harf',e,h),function(){if(!hazir||ad.length>9)return;ad+=h;O.ses('tik');goster();});});
     if(i===2)O.dokun(O.el('harf sil',e,'Sil'),function(){ad=ad.slice(0,-1);O.ses('tik');goster();});
@@ -345,12 +345,12 @@ function Api(o,z,iki,durum){
     });
   };
   // Parmağı ekranda kaydırma: fn(yön). tek: her kaydırmada bir kez
-  a.kaydirma=function(fn,tek){
+  a.kaydirma=function(fn,tek,hassas){
     var x0,y0,ok;
     O.surukle(orta,function(t,x,y){
       if(t===0){x0=x;y0=y;ok=true;return;}
       if(!ok||bittiMi||t===2)return;
-      var dx=x-x0,dy=y-y0,e=Math.max(24,window.innerHeight*.045);
+      var dx=x-x0,dy=y-y0,e=Math.max(hassas?12:24,window.innerHeight*(hassas||.045));
       if(Math.max(Math.abs(dx),Math.abs(dy))<e)return;
       fn(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));x0=x;y0=y;if(tek)ok=false;
     });
@@ -372,8 +372,8 @@ function Api(o,z,iki,durum){
     });
     return x;
   };
-  a.yonler=function(fn,tek){
-    a.kaydirma(function(n){if(!bittiMi)fn(n);},tek);
+  a.yonler=function(fn,tek,hassas){
+    a.kaydirma(function(n){if(!bittiMi)fn(n);},tek,hassas);
     var y=O.el('tuslar yonler',a.panel());
     [null,0,null,3,null,1,null,2,null].forEach(function(n){
       var t=O.el('tus'+(n===null?' bos':''),y,n===null?'':O.ok(n*90));
