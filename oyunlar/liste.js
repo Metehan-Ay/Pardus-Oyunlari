@@ -1,6 +1,6 @@
 /* Paketin dosyaları. Menü sırası buradaki sıradır: yeni oyun eklemek için dosyasının adını buraya yaz.
    PARDUS_SURUM her değişiklikte büyür (saniye cinsinden tarih); tahta elindekilerin en yenisini açar. */
-window.PARDUS_SURUM=1797519464;
+window.PARDUS_SURUM=1797519538;
 window.PARDUS_LISTE=[
 'ortak','kayit','ortak-ag','guncelle','simit-cizim','simit-cekirdek','simit-haber','simit-kisi',
 'simit-olay','simit','meyve','bicak','toptugla','araba','savunma-veri','savunma-birlik',

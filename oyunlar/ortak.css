@@ -401,10 +401,18 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .konum span{font-size:1rem;color:var(--soluk)}
 /* Tahtalar arası: sınıf seçimi, ortak liste, kapışma */
 .sinifim{flex:none;font-size:1.7rem;font-weight:bold;color:var(--koyu);background:var(--amber);border-radius:.6rem;padding:0 1.2rem;margin-left:.5rem;height:3.7rem;display:flex;align-items:center}
-.sonuc.sinifsec{width:62rem;padding:2rem}
-.sinifsec .dugme{min-width:9rem;min-height:7rem;font-size:2.6rem;margin:.4rem}
-.sinifsec .subeler{flex-wrap:wrap;margin-top:1.2rem}
-.sinifsec .subeler .dugme{min-width:6rem;min-height:5.2rem;font-size:2.2rem;padding:0}
+.sonuc.sinifsec{width:52rem;padding:1.8rem 2rem}
+.sinifsec .dugme{min-width:12rem;min-height:5rem;font-size:1.9rem;margin:.4rem}
+.sonuc .acilirlar{align-items:flex-start;height:25rem}
+.sonuc .acilir{flex-direction:column;justify-content:flex-start;width:20rem;margin:0 .8rem}
+.sonuc .acilir-bas{align-items:center;justify-content:space-between;height:5rem;padding:0 1.5rem;border-radius:.5rem;background:#34465a;font-size:1.9rem;color:#c9d6e0}
+.secilmis .acilir-bas{color:var(--amber);font-weight:bold;font-size:2.4rem}
+.acilir-bas svg{width:2rem;height:2rem;transition:transform .15s}
+.acik .acilir-bas svg{transform:rotate(180deg)}
+.sonuc .acilir-liste{display:none;height:19rem;margin-top:.4rem;border-radius:.5rem;background:#5b6874;overflow-y:auto;scrollbar-color:#a9b8c5 #46525e}
+.sonuc .acik .acilir-liste{display:block}
+.sonuc .acilir-oge{justify-content:flex-start;align-items:center;height:4.2rem;padding:0 1.5rem;font-size:1.9rem;font-weight:bold;border-bottom:1px solid rgba(0,0,0,.18)}
+.sonuc .acilir-oge.secili{background:var(--amber);color:var(--koyu)}
 .rekorlar u,.lider u{text-decoration:none;font-size:.82em;font-weight:bold;color:var(--soluk);margin:0 .8rem}
 .rekorlar li.biz{background:#2c4a44}
 .rekorlar li.biz u,.lider u.biz{color:#7fe0ab}

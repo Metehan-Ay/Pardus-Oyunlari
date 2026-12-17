@@ -100,13 +100,31 @@ function sinifSor(){
   if(!var_||SN||acikSec||O.acikOyun||document.querySelector('.perde'))return;acikSec=true;
   iste('sinif').then(function(v){ // bağlantı yoksa sorulmaz, oyunlar yine açılır
     if(O.acikOyun||document.querySelector('.perde')){acikSec=false;return;}
-    var dolu=siniflar(v),sv='',p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc sinifsec',p);
-    function dug(a,m,fn,s){O.dokun(O.el('dugme '+(s||''),a,m),function(){O.ses('tik');fn();});}
-    function bir(){k.innerHTML='<h2>Bu tahta hangi sınıfın?</h2><p>Bir kez sorulur, sonra değişmez.</p>';var d=O.el('',k);['9','10','11','12'].forEach(function(n){dug(d,n,function(){sv=n;iki();});});}
-    function iki(){k.innerHTML='<h2>'+sv+' – şubesi?</h2>';var d=O.el('subeler',k);'ABCDEFGHIJKLMNOPRSTUVYZ'.split('').forEach(function(h){dug(d,h,function(){uc(sv+'-'+h);});});dug(O.el('',k),'Geri',bir);}
-    function uc(s){
+    var dolu=siniflar(v),sec=['',''],acik=-1,p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc sinifsec',p);
+    var AD=['Sınıf seç','Şube seç'],LS=[['9','10','11','12'],'ABCDEFGHIJKLMNOPRSTUVYZ'.split('')],OKU='<svg viewBox="0 0 100 100"><path d="M18 34l32 32 32-32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function dug(a,m,fn,s){var e=O.el('dugme '+(s||''),a,m);O.dokun(e,function(){O.ses('tik');fn();});return e;}
+    function bir(){
+      k.innerHTML='<h2>Bu tahta hangi sınıfın?</h2><p>Bir kez sorulur, sonra değişmez.</p>';acik=-1;
+      var s=O.el('acilirlar',k),al2=O.el('',k),kutu=LS.map(function(l,n){
+        var a=O.el('acilir',s),b=O.el('acilir-bas',a),g=O.el('acilir-liste',a),y0=0,s0=0,k0=false,hed=null;
+        l.forEach(function(x){O.el('acilir-oge',g,x).v=x;});
+        O.dokun(b,function(){O.ses('tik');acik=acik===n?-1:n;goster();});
+        O.surukle(g,function(t,X,Y){ // parmakla kayar; kaymadan bırakılan satır seçilir
+          if(t===0){y0=Y;s0=g.scrollTop;k0=false;hed=null;[].forEach.call(g.children,function(e){var r=e.getBoundingClientRect();if(Y>=r.top&&Y<r.bottom&&X<r.right)hed=e;});return;}
+          if(M.abs(Y-y0)>12)k0=true;if(k0)g.scrollTop=s0+y0-Y;
+          if(t===2&&!k0&&hed){sec[n]=hed.v;O.ses('tik');acik=-1;goster();}
+        });
+        return{a:a,b:b,g:g};
+      }),de=dug(al2,'Devam',function(){if(sec[0]&&sec[1])iki(sec.join('-'));},'ana');
+      function goster(){
+        kutu.forEach(function(q,n){q.a.className='acilir'+(acik===n?' acik':'')+(sec[n]?' secilmis':'');q.b.innerHTML='<span>'+(sec[n]||AD[n])+'</span>'+OKU;[].forEach.call(q.g.children,function(e){e.className='acilir-oge'+(e.v===sec[n]?' secili':'');});});
+        de.style.opacity=sec[0]&&sec[1]?1:.35;
+      }
+      goster();
+    }
+    function iki(s){
       k.innerHTML='<h2>Bu tahta '+s+'</h2><p>'+(dolu[s]?'<b style="color:#ff9a86">'+s+' başka bir tahtada seçilmiş.</b><br>İki tahta aynı sınıfı kullanırsa ilerlemeleri karışır.':'Doğru mu? Sonra değiştirilemez.')+'</p>';var d=O.el('',k);
-      dug(d,'Geri',iki);dug(d,dolu[s]?'Yine de '+s:'Evet, '+s,function(){SN=s;koy('sinif',s);koy('bas',olc());p.remove();acikSec=false;O.ses('iyi');O.menu();esitle(true);},'ana');
+      dug(d,'Geri',bir);dug(d,dolu[s]?'Yine de '+s:'Evet, '+s,function(){SN=s;koy('sinif',s);koy('bas',olc());p.remove();acikSec=false;O.ses('iyi');O.menu();esitle(true);},'ana');
     }
     bir();
   },function(){acikSec=false;});
