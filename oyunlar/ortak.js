@@ -249,7 +249,7 @@ function rekorPencere(){
   function kapat(){var d=O.el('rekoralt',sag);if(ag)O.el('bagli',d,buTahta?'Yalnız bu tahtada yapılanlar':O.ag.durum());dugme(d,'','Kapat',function(){O.ses('tik');p.remove();},'ana');}
   function genel(){
     acik=null;isaret('genel');var l=liderler(buTahta).slice(0,8),b=ag&&O.ag.sinif();
-    sag.innerHTML='<h2>Liderlik tablosu</h2>'+(l.length?'<ol class="lider">'+l.map(function(q,i){return '<li class="l'+i+'">'+madalya(i)+'<span>'+q.a+'<small>'+Object.keys(q.o).length+' oyun'+(q.b?' · '+q.b+' birincilik':'')+'</small></span>'+(q.s?'<u class="'+(q.s===b?'biz':'')+'">'+q.s+'</u>':'')+'<i>'+q.p+' puan</i></li>';}).join('')+'</ol>':'<p>Henüz kimse adını yazdırmadı.<br>Bir oyunda listeye girince adın sorulur.</p>');kapat();
+    sag.innerHTML='<h2>Liderlik tablosu</h2>'+(l.length?'<ol class="lider">'+l.map(function(q,i){return '<li class="l'+i+'">'+madalya(i)+'<span>'+q.a+'</span>'+(q.s?'<u class="'+(q.s===b?'biz':'')+'">'+q.s+'</u>':'')+'<i>'+q.p+' puan</i></li>';}).join('')+'</ol>':'<p>Henüz kimse adını yazdırmadı.<br>Bir oyunda listeye girince adın sorulur.</p>');kapat();
   }
   function sec(o){
     acik=o;isaret(o.id);
