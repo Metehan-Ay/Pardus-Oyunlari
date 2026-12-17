@@ -105,6 +105,9 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sat .hedef.on::after{background:rgba(25,45,110,.5)}
 .sat .hedef.al::after{left:0;top:0;width:100%;height:100%;border-radius:0;background:none;box-sizing:border-box;border:calc(var(--h)*.075) solid #e0301e;box-shadow:inset 0 0 calc(var(--h)*.16) rgba(224,48,30,.75)}
 .sat .hedef.on.al::after{border-color:#b0407a;box-shadow:inset 0 0 calc(var(--h)*.14) rgba(176,64,122,.6)}
+.terfi{position:absolute;z-index:8;background:#f2f5f7;border-radius:.5rem;overflow:hidden;box-shadow:0 0 0 .2rem #ffb41f,0 .6rem 1.8rem .2rem rgba(0,0,0,.7)}
+.terfi div{box-sizing:border-box;padding:4%;border-bottom:1px solid #c9d2da}
+.terfi svg{display:block;width:100%;height:100%}
 .sat-bar{position:absolute;right:calc(100% + 1rem);top:0;bottom:0;width:1.5rem;background:#39424d;border-radius:.3rem;overflow:hidden}
 .sat-bar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#f2f5f7;transition:height .3s}
 .sat-bar.ters i{bottom:auto;top:0}

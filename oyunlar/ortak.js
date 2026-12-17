@@ -85,36 +85,9 @@ O.gurultu=function(sure,f,guc){
     k.connect(s);s.connect(g);g.connect(ses.destination);k.start();
   }catch(e){}
 };
-/* Parlak hamle sesi: tahtaya vuran taş, hızla tizleşen çanlar, üstte titreşen ışıltı ve oda yankısı.
-   Bir kez hesaplanıp saklanır, sonra yalnız çalınır; ses dosyası kullanılmaz. */
-var parlakB=null,parlakD=null;
-O.parlakHazir=function(){if(!parlakD)parlakD=O.parlakUret(44100);}; // oyun açılırken hesaplanır ki ilk taş alışta takılmasın
-O.parlakUret=function(H){
-  var n=Math.floor(H*1.75),L=new Float32Array(n),R=new Float32Array(n),i,k,tau=6.28318;
-  function nota(f,bas,sure,guc,yon){
-    [[1,1,1],[2.001,.5,.62],[2.997,.2,.4],[4.02,.12,.28],[5.43,.06,.16]].forEach(function(u){
-      var w=tau*f*u[0]/H,i0=Math.floor(bas*H),s=sure*u[2]/4.6,g=guc*u[1];if(f*u[0]>H*.45)return;
-      for(var i=i0;i<n;i++){var t=(i-i0)/H,z=Math.min(1,t/.003)*Math.exp(-t/s);if(z<.0004&&t>.01)break;var q=Math.sin(w*(i-i0))*z*g;L[i]+=q*(1-yon*.5);R[i]+=q*(1+yon*.5);}});
-  }
-  // Re majör parıltı: kısa merdiven, tepede uzun kalan akor
-  [[1174.7,.03,.3,.2,-.6],[1480,.075,.3,.21,.5],[1760,.12,.35,.23,-.4],[2349.3,.165,.95,.3,.3],[2960,.215,1.05,.2,-.5],[3520,.265,1.1,.13,.6],[1174.7,.165,.9,.1,0]].forEach(function(q){nota.apply(null,q);});
-  for(i=0;i<H*.05;i++){var t=i/H,v=(Math.sin(tau*210*t)*.5+(Math.random()-.5)*.8*Math.exp(-t*260))*Math.exp(-t*75);L[i]+=v*.8;R[i]+=v*.8;} // taşın tahtaya vuruşu
-  var y=0;for(i=Math.floor(H*.15);i<n;i++){t=i/H-.15;var a=(Math.random()-.5),h=a-y;y=a;v=h*.045*Math.exp(-t*4.5)*(.6+.4*Math.sin(tau*17*t))*Math.min(1,t*20);L[i]+=v;R[i]-=v*.7;}
-  [[.031,.3],[.047,.26],[.071,.22],[.103,.18],[.149,.14]].forEach(function(q,j){var g=Math.floor(q[0]*H);for(i=n-1;i>=g;i--){var a=j%2?L:R,b=j%2?R:L;a[i]+=b[i-g]*q[1];}});
-  var en=0;for(i=0;i<n;i++)en=Math.max(en,Math.abs(L[i]),Math.abs(R[i]));for(i=0;i<n;i++){k=.62/en*Math.min(1,(n-i)/(H*.2));L[i]*=k;R[i]*=k;}
-  return[L,R];
-};
-function parlak(){
-  if(!sesli||!ses||ses.state!=='running')return;
-  try{
-    if(!parlakB){O.parlakHazir();var d=parlakD;parlakB=ses.createBuffer(2,d[0].length,44100);parlakB.getChannelData(0).set(d[0]);parlakB.getChannelData(1).set(d[1]);}
-    var k=ses.createBufferSource(),g=ses.createGain();k.buffer=parlakB;g.gain.value=.6;k.connect(g);g.connect(ses.destination);k.start();
-  }catch(e){}
-}
 O.ses=function(ad){
   var n=O.nota;
-  if(ad==='parlak')parlak();
-  else if(ad==='tik')n(520,.07);
+  if(ad==='tik')n(520,.07);
   else if(ad==='iyi'){n(660,.1);n(880,.14,.08);}
   else if(ad==='kotu')n(160,.22,0,'sawtooth');
   else if(ad==='kazan'){n(523,.15);n(659,.15,.12);n(784,.15,.24);n(1047,.35,.36);}
