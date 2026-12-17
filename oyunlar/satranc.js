@@ -240,21 +240,21 @@ basla:function(a){
   /* ---- Yan panel ---- */
   var pn=O.el('',a.panel()),P={};pn.style.cssText='width:100%;height:100%;display:flex;flex-direction:column;justify-content:center';
   function tus(ata,yazi,fn,css){var e=O.el('tus',ata,yazi);e.style.cssText='min-height:3.7rem;font-size:1.35rem;'+(css||'');O.dokun(e,fn);return e;}
-  function baslik(m){O.el('',pn,m).style.cssText='font-size:1.15rem;color:#93a7b8;margin:.7rem .3rem .1rem';}
+  function baslik(m){O.el('',pn,m).style.cssText='font-size:1.1rem;color:#93a7b8;margin:.35rem .3rem 0';}
   function sutun(n){var e=O.el('tuslar',pn);e.style.gridTemplateColumns='repeat('+n+',1fr)';return e;}
   function giris(){
     mod='giris';sure=null;sifirla();cevir=false;bar.style.display='none';ciz();pn.innerHTML='';P={};a.durum('');
     if(!a.iki){
-      O.el('',pn,'Senin Elon<br><b style="font-size:2.9rem;color:#ffb41f;line-height:1.15">'+benim+'</b> &nbsp; '+(mac?mac+' maç':'ilk maçın')).style.cssText='background:#1d2b38;border-radius:.8rem;padding:.7rem;text-align:center;margin:0 .25rem;font-size:1.2rem;color:#93a7b8';
+      O.el('',pn,'Senin Elon<br><b style="font-size:2.4rem;color:#ffb41f;line-height:1.1">'+benim+'</b> &nbsp; '+(mac?mac+' maç':'ilk maçın')).style.cssText='background:#1d2b38;border-radius:.8rem;padding:.35rem .7rem;text-align:center;margin:0 .25rem;font-size:1.1rem;color:#93a7b8';
       baslik('Rakibin gücü');var q=O.el('tuslar',pn);q.style.gridTemplateColumns='1fr 1.5fr 1fr';
       var eksi=tus(q,'−',function(){el(-200);},'font-size:2rem'),orta=O.el('',q);tus(q,'+',function(){el(200);},'font-size:2rem');orta.style.cssText='display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:bold';
       function el(d){elo=Math.max(400,Math.min(2200,elo+d));O.yaz('satranc.elo',elo);O.ses('tik');orta.innerHTML=elo;}orta.innerHTML=elo;tus(pn,'Bana denk rakip',function(){elo=Math.max(400,Math.min(2200,Math.round(benim/200)*200));el(0);});
       baslik('Rengin');secenek(['Beyaz','Rastgele','Siyah'],['0','r','1'],function(){return renk;},function(v){renk=v;O.yaz('satranc.renk',v);},3);
     }
     baslik('Süre (dakika + hamle başı saniye)');secenek(SURE.map(function(s){return s[0]?s[0]+'+'+s[1]:'Süresiz';}),[0,1,2,3,4,5],function(){return sureNo;},function(v){sureNo=v;O.yaz('satranc.sure',v);},3);
-    tus(pn,'Maça başla',function(){baslat();},'background:#3fbf7f;color:#0a1016;min-height:5.2rem;font-size:1.9rem;margin-top:.8rem');
+    tus(pn,'Maça başla',function(){baslat();},'background:#3fbf7f;color:#0a1016;min-height:4.6rem;font-size:1.8rem;margin-top:.5rem');
     var y=yarim();if(y)tus(pn,'Yarım kalan maça dön<small>'+Math.ceil(y.h.length/2)+'. hamle</small>',function(){baslat(y);},'background:#ffb41f;color:#0a1016');
-    if(!a.iki&&O.satrancBul)tus(pn,'Bulmacalar<small>'+Math.min(O.satrancBul.length,+O.oku('satranc.bul')||0)+' / '+O.satrancBul.length+' çözüldü</small>',function(){bulmaca(Math.min(O.satrancBul.length-1,+O.oku('satranc.bul')||0));},'min-height:4.4rem');
+    if(!a.iki&&O.satrancBul)tus(pn,'Bulmacalar<small>'+Math.min(O.satrancBul.length,+O.oku('satranc.bul')||0)+' çözüldü</small>',function(){bulmaca(Math.min(O.satrancBul.length-1,+O.oku('satranc.bul')||0));},'min-height:3.7rem');
   }
   function secenek(ad,deg,oku,yaz,n){var q=sutun(n),l=ad.map(function(m,i){return tus(q,m,function(){yaz(deg[i]);O.ses('tik');boya();});});function boya(){l.forEach(function(e,i){e.className='tus'+(String(oku())===String(deg[i])?' secili':'');});}boya();}
   function anaht(){return 'satranc.yarim'+(a.iki?2:1);}
@@ -352,18 +352,28 @@ basla:function(a){
   }
 
   /* ---- Bulmacalar: tek çözümlü matlar ---- */
+  // Kolaydan zora giden diziliş üçerli karıştırılır ki kaç hamle gerektiği sıradan anlaşılmasın
+  function sirasi(n){var U=O.satrancBul.length,s=sirasi.l;if(!s){s=sirasi.l=O.dizi(U,function(i){return i;}).sort(function(p,q){return p+(p*37%U)*.45-q-(q*37%U)*.45;});}return s[n];}
+  function bulNot(t,m){P.not.className='bulnot '+(t==='v'?'iyi':t==='x'?'kotu':'');P.not.innerHTML=(t?O.svg(t==='v'?'<path d="M14 54l24 24 48-54" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M22 22l56 56M78 22L22 78" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>'):'')+'<span>'+m+'</span>';}
+  function rozet(i,iyi){var e=kr(i),r=O.el('satroz '+(iyi?'iyi':'kotu'),g.el,O.svg(iyi?'<path d="M20 52l22 22 38-44" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M28 28l44 44M72 28L28 72" stroke="#fff" stroke-width="14" stroke-linecap="round"/>')),b=e.offsetWidth;r.style.left=e.offsetLeft+b*.64+'px';r.style.top=e.offsetTop-b*.14+'px';r.style.width=r.style.height=b*.5+'px';a.sure(function(){r.remove();},iyi?900:600);}
   function bulmaca(n){
-    mod='bulmaca';bulNo=n;bul=O.satrancBul[n];sifirla(bulKonum(bul));sure=null;ben=S.sira;cevir=ben===1;eski=[];bulAdim=0;dene=0;pn.innerHTML='';P={};
-    var N=(bul[4].length+1)/2;O.el('',pn,'Bulmaca '+(n+1)+' / '+O.satrancBul.length+'<br><b style="font-size:2rem;color:#f2f5f7;line-height:1.35">'+(ben?'Siyah':'Beyaz')+' oynar</b><br><b style="font-size:1.6rem;color:#ffb41f">'+(N===1?'Tek hamlede mat et':N+' hamlede mat et')+'</b>').style.cssText='background:#1d2b38;border-radius:.8rem;padding:1.2rem;text-align:center;margin:0 .25rem .6rem;font-size:1.25rem;color:#93a7b8';
-    P.not=O.el('not',pn,'Her hamlede tek doğru var.');P.not.style.minHeight='3.6rem';tus(pn,'İpucu',function(){if(!bul||dusunuyor)return;dene++;var h=bul[4][bulAdim];if(dene<2){P.not.innerHTML='Oynaması gereken taş işaretlendi.';a.halka(kr(h[0]),'#ffd24a',1.6);sec=h[0];hedefler();ciz();}else{oklar=[{a:h[0],b:h[1],c:'#3d9be0'}];okCiz();}});
-    tus(pn,'Baştan',function(){bulmaca(bulNo);});var q=sutun(2);tus(q,'Önceki',function(){if(bulNo)bulmaca(bulNo-1);},bulNo?'':'opacity:.4');tus(q,'Sonraki',function(){if(bulNo<Math.min(O.satrancBul.length-1,(+O.oku('satranc.bul')||0)))bulmaca(bulNo+1);else O.ses('kotu');},bulNo<(+O.oku('satranc.bul')||0)?'':'opacity:.4');tus(pn,'Maça dön',giris);
+    mod='bulmaca';bulNo=n;bul=O.satrancBul[sirasi(n)];sifirla(bulKonum(bul));sure=null;ben=S.sira;cevir=ben===1;eski=[];bulAdim=0;dene=0;pn.innerHTML='';P={};
+    var cz=+O.oku('satranc.bul')||0;
+    O.el('bulmaca',pn,tas(ben?-6:6)+'<div><b>'+(ben?'Siyah':'Beyaz')+' oynar</b><span>En iyi hamleyi bul</span></div>');
+    P.not=O.el('bulnot',pn);bulNot('','Bulmaca '+(n+1));
+    var q=sutun(3);tus(q,'Önceki',function(){if(bulNo)bulmaca(bulNo-1);},'min-height:4.6rem;'+(bulNo?'':'opacity:.4'));tus(q,'Baştan',function(){bulmaca(bulNo);},'min-height:4.6rem');tus(q,'Sonraki',function(){if(bulNo<Math.min(O.satrancBul.length-1,cz))bulmaca(bulNo+1);else O.ses('kotu');},'min-height:4.6rem;'+(bulNo<cz?'':'opacity:.4'));
+    (P.coz=O.el('not',pn,cz+' bulmaca çözüldü')).style.cssText='margin:1rem 0 .4rem';tus(pn,'Maça dön',giris);
     a.durum('Bulmaca '+(n+1));ciz();
   }
   function bulHamle(h){
     var c=bul[4][bulAdim],y=K.oyna(S,h),mat=!K.hamleler(y).length&&sahta(y,y.sira);
-    if(!mat&&(h.a!==c[0]||h.b!==c[1]||(h.v&&h.v!==5))){P.not.innerHTML='Bu değil, rakip kurtulur. Yeniden dene.';O.ses('kotu');a.halka(kr(h.b),'#e8503f',1.4);a.salla();ciz();return;}
-    yurut(h);bulAdim++;P.not.innerHTML='Doğru!';a.ucan(kr(h.b),'Doğru','#8fe05a',.5);
-    if(mat||bulAdim>=bul[4].length){var en=+O.oku('satranc.bul')||0;bul=null;if(bulNo>=en)O.yaz('satranc.bul',bulNo+1);O.ses('kazan');a.kutla();a.sure(function(){if(mod!=='bulmaca')return;pencere('Mat!',bulNo+1>=O.satrancBul.length?'Bütün bulmacaları çözdün.':'Bulmaca '+(bulNo+1)+' çözüldü.',(bulNo+1<O.satrancBul.length?[['Sonraki bulmaca',function(){bulmaca(bulNo+1);}]]:[]).concat([['Maça dön',giris]]));},900);return;}
+    if(!mat&&(h.a!==c[0]||h.b!==c[1]||(h.v&&h.v!==5))){ // yanlış hamle görünür, sonra geri alınır
+      var es=S;dene++;dusunuyor=true;yurut(h);rozet(h.b,false);bulNot('x','Bu hamle değil');O.ses('kotu');
+      a.sure(function(){if(mod!=='bulmaca'||KON[KON.length-2]!==es)return;KON.pop();HAM.pop();SAN.pop();S=es;bak=KON.length-1;sec=-1;hed=[];dusunuyor=false;ciz();kay(h.b,h.a);},650);return;
+    }
+    yurut(h);bulAdim++;rozet(h.b,true);
+    if(mat||bulAdim>=bul[4].length){var en=+O.oku('satranc.bul')||0;bul=null;bulNot('v',dene?'Çözüldü':'İlk denemede çözüldü');if(bulNo>=en){O.yaz('satranc.bul',bulNo+1);P.coz.textContent=bulNo+1+' bulmaca çözüldü';}O.ses('kazan');a.kutla();a.sure(function(){if(mod!=='bulmaca')return;pencere('Çözüldü!',bulNo+1>=O.satrancBul.length?'Bütün bulmacaları çözdün.':'Bulmaca '+(bulNo+1)+' tamam.',(bulNo+1<O.satrancBul.length?[['Sonraki bulmaca',function(){bulmaca(bulNo+1);}]]:[]).concat([['Maça dön',giris]]));},900);return;}
+    bulNot('v','Doğru, devam et');O.ses('iyi');
     dusunuyor=true;var d=bul[4][bulAdim],s=S;a.sure(function(){if(S!==s)return;dusunuyor=false;bulAdim++;yurut(K.hamleler(S).filter(function(x){return x.a===d[0]&&x.b===d[1];})[0]);},550);
   }
   giris();

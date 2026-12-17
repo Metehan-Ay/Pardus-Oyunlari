@@ -16,7 +16,7 @@ basla:function(a){
   function yuzde(k){return '%'+Math.round(k*100);}
   if(yeniS)O.bilgi('Fırın büyüdü!','Yeni yapılar, tarifler, günlük siparişler, devir ve efsane simitler geldi. Kaydın olduğu gibi duruyor.<br><br>Artık 10 dakika dokunmazsan fırın uykuya geçer ve '+yuzde(E.uykuHiz(s))+' hızla pişirir. Ambar '+E.ambar(s)+' saatte dolar.'+(gec>3e5&&kaz>0?'<br><br>Sen yokken <b>'+yz(kaz)+'</b> simit pişti.':''),'Başla');
   else if(gec>3e5&&kaz>0)O.bilgi('Fırın çalışmaya devam etti','Sen yokken <b>'+yz(kaz)+'</b> simit pişti ('+yuzde(E.uykuHiz(s))+' hızla).'+(bit0?'<br>Yeni tarif hazır: <b>'+E.tarifAd(s.tar-1)+'</b>':'')+(insB>=0?'<br>İnşaat bitti: <b>'+E.SEVIYE[s.sev[insB]-1].ad+' '+YAPI[insB]+'</b>':'')+(dolu?'<br>Ambar doldu.':''),'Harika');
-  var W=1000,H=640,SX=215,SY=335,SR=142,bas=0,t=0,art=[],dus=[],alt=null,altS=45+O.rast(50),akin=0,ber=0,cos=0,cosI=0,kay=0,enKay=0,sy=0,gosP=s.para,isi=0,isiS=0,kiz=0,yedi=0,yagS=0,yagA=0,yag=[],yagm=0,sim=0,olS=100+O.rast(80),olKap=null,esn=0,haber='',hT=0,surum=0,don=0,cok=1,G=0,uyku=0;
+  var W=1000,H=640,SX=215,SY=335,SR=142,bas=0,t=0,art=[],dus=[],alt=null,altS=45+O.rast(50),akin=0,ber=0,cos=0,cosI=0,kay=0,enKay=0,sy=0,gosP=s.para,isi=0,isiS=0,kiz=0,yedi=0,yagS=0,yagA=0,yag=[],yagm=0,sim=0,olS=0,olKap=null,esn=0,haber='',hT=0,surum=0,don=0,cok=1,G=0,uyku=0;
   function gel(){var y=null,c=1;s.etk.forEach(function(e){if(e.k==='y')y=e;else if(e.k==='u')c*=e.c;});return((G+(y?s.adet[y.i]*E.biri(s,y.i,GN)*(y.c-1):0))*(akin>0?7:1)*c+(cos>0&&s.adet[cosI]?s.adet[cosI]*E.biri(s,cosI,GN)*9:0))*(yedi>0?777:1);}
   function dokunus(){return E.tik(s,G)*(akin>0?7:1)*(ber>0?25:1)*(kiz>0?5:1)*E.etki(s,'d')*(yedi>0?77:1);}
   function nk(X,Y,b){return a.nokta(x,X,Y,b);}
@@ -63,7 +63,7 @@ basla:function(a){
   function fiyat(n,im){return(im||FS)+'<span><b>'+yz(n)+'</b></span>';}
   var sek=SAY.map(function(q){var e=O.el('sf-t',sk,'<svg viewBox="0 0 24 24">'+SIM[q[0]]+'</svg><span>'+q[1]+'</span><i></i>');O.dokun(e,function(){say=q[0];secB=null;emin=0;li.scrollTop=0;kur();O.ses('tik');});return e;});
   var ck=[1,10,100,0].map(function(n){var e=O.el('sf-c',ust,n?'×'+n:'En çok');O.dokun(e,function(){cok=n;kur();O.ses('tik');});return e;});
-  function resim(fn,b){var c=document.createElement('canvas'),y=c.getContext('2d');c.width=c.height=112;y.setTransform(1.65,0,0,1.65,56,56);fn(y);c.style.cssText='width:'+b+'rem;height:'+b+'rem;flex:none;display:block';return c;}
+  function resim(fn,b){var c=document.createElement('canvas'),y=c.getContext('2d');c.width=c.height=176;y.setTransform(2.593,0,0,2.593,88,88);fn(y);c.style.cssText='width:'+b+'rem;height:'+b+'rem;flex:none;display:block';return c;}
   function simitRes(r,b){return resim(function(y){O.simitBuyuk(y,27,r);},b);}
   // Liste parmakla kayar; kaydırmadan bırakılan dokunuş seçer
   var by=0,sc=0,kaydi=false,hed=null;
@@ -204,16 +204,16 @@ basla:function(a){
   // Ziyaretçiler
   function sureAd(n){return n<60?n+' saniye':((n/60)+'').replace('.',',').slice(0,3)+' dakika';}
   var h={l:[],sans:function(p){return Math.random()<p;},dk:function(n){return E.dakika(s,n,G);},
-    ver:function(n){var k=h.dk(n);E.kazan(s,k);h.l.push(['+'+yz(k)+' simit',1]);},
+    ver:function(n){var k=h.dk(n*2);E.kazan(s,k);h.l.push(['+'+yz(k)+' simit',1]);},
     al:function(n){var k=Math.floor(Math.min(s.para*.25,h.dk(n)));if(k<1)return;s.para-=k;h.l.push(['−'+yz(k)+' simit',0]);},
-    et:function(k,c,t,i){E.etkiEkle(s,k,c,t,i);h.l.push([O.simitEtkiAd({k:k,c:c,i:i})+', '+sureAd(t),c>=1||k==='f']);},
+    et:function(k,c,t,i){if(c>=1||k==='f')t*=1.5;E.etkiEkle(s,k,c,t,i);h.l.push([O.simitEtkiAd({k:k,c:c,i:i})+', '+sureAd(t),c>=1||k==='f']);},
     hat:function(k){if(s.hat[k])return;s.hat[k]=1;h.l.push(['Yeni hatıra',1]);},
     tarif:function(p){if(!s.tez.length)return false;var n=Date.now();s.tez.forEach(function(q){var z=q.s-n;q.s=n+z*p;q.b=Math.min(q.b,n);});h.l.push(['Tarif hızlandı',1]);return true;},
     insaat:function(p){if(!s.ins)return false;var n=Date.now();s.ins.s=n+(s.ins.s-n)*p;h.l.push(['İnşaat hızlandı',1]);return true;},
     yildiz:function(){var n=Math.max(1,Math.floor(s.yil*.003));s.sus+=n;h.l.push(['+'+yz(n)+' yıldız susam',1]);},
     yagmur:function(n){yagm=n;},yagdir:function(){yagS=14;h.l.push(['Altın yağmuru',1]);},
     oldu:function(){surum++;hesap();kaydet();if(say!=='kayit')kur();}};
-  function ziyaret(id){if(olKap)return;var o=id?O.simitOlaylar.filter(function(q){return q.id===id;})[0]:O.simitOlaySec(s);O.nota(1200,.15);O.nota(1500,.25,.12);olKap=O.simitKonus(a,s,o,h,resim,function(){olKap=null;olS=420+O.rast(300);});}
+  function ziyaret(id){if(olKap)return;var o=id?O.simitOlaylar.filter(function(q){return q.id===id;})[0]:O.simitOlaySec(s);O.nota(1200,.15);O.nota(1500,.25,.12);olKap=O.simitKonus(a,s,o,h,resim,function(){olKap=null;s.olay.z=olS=2100+O.rast(1500);});}
   a.simitDene={ziyaret:ziyaret,yedi:yediGel,s:function(){return s;},yag:function(){yagS=11;}};
   hesap();esn=esnBul();kur();noktalar();var sayac=0;
   a.tekrar(function(){
@@ -246,7 +246,7 @@ basla:function(a){
     t+=d;don+=d*.1;bas=Math.max(0,bas-d*7);var du=E.durum(s,Date.now()),k=E.ilerle(s,Date.now(),G);if(du)uyku+=k;else if(G>0)E.kazan(s,(gel()-G)*d);if(akin>0)akin-=d;if(ber>0)ber-=d;if(cos>0)cos-=d;if(kiz>0)kiz-=d;if(yedi>0)yedi-=d;if(sim>0)sim-=d;
     if((isiS-=d)<0)isi=Math.max(0,isi-d*.14);gosP+=(s.para-gosP)*Math.min(1,d*9);
     if(!du&&!olKap){if(E.etkiAzalt(s,d))guncelle();if(yagm>0)yagm-=d;if(yagS>0){yagS-=d;if((yagA-=d)<=0){yagA=.28;yag.push({x:70+O.rast(860),y:-40,v:150+O.rast(130),d:O.rast(6),u:O.rast(60)-30});}}
-      if(s.omur>400&&(olS-=d)<=0&&yedi<=0&&!document.querySelector('.perde,.kutla777'))ziyaret();}
+      if(s.omur>400&&(s.olay.z=olS=(s.olay.z==null?480+O.rast(240):s.olay.z)-d)<=0&&yedi<=0&&!document.querySelector('.perde,.kutla777'))ziyaret();}
     yag=yag.filter(function(q){q.y+=q.v*d;q.x+=q.u*d;q.d+=d*3;return q.y<H+50;});
     art=art.filter(function(q){q.t-=d;q.y-=62*d;return q.t>0;});
     var g=G;if(g>0&&dus.length<26&&Math.random()<(du?.25:1)*d*Math.min(9,1.2+Math.log(g+1)*.45))dus.push({x:O.rast(430),y:-30,u:0,v:90+O.rast(70),d:O.rast(6),r:13+O.rast(7)});

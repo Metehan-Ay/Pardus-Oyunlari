@@ -159,8 +159,7 @@ function zemin(x,b){
   x.strokeStyle='rgba(0,0,0,.09)';x.lineWidth=3;b.yol.forEach(function(Y){[-11,11].forEach(function(o){x.beginPath();Y.forEach(function(p,i){x[i?'lineTo':'moveTo']((p[0]+.5)*B+o,(p[1]+.5)*B+o);});x.stroke();});});
   for(k in b.dolu){c=+k.split(',')[0];r=+k.split(',')[1];if(b.dolu[k]===1)for(i=0;i<4;i++){x.fillStyle=i%2?'rgba(0,0,0,.1)':'rgba(255,255,255,.16)';x.beginPath();x.ellipse(c*B+12+h(c*9+r,i)*36,r*B+12+h(r*13+c,i+4)*36,3+i,2+i*.5,0,0,7);x.fill();}}
   // Tepeler: kuleye menzil kazandıran yükseltiler
-  b.tepe.forEach(function(q){var X=q[0]*B,Y=q[1]*B;x.fillStyle='rgba(0,0,0,.25)';O.kutu(x,X+3,Y+9,58,52,12);x.fill();x.fillStyle=T.e[0];O.kutu(x,X+2,Y+4,56,53,12);x.fill();x.strokeStyle='#1d232b';x.lineWidth=2;x.stroke();x.fillStyle=T.z[0];O.kutu(x,X+2,Y,56,47,12);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.22)';O.kutu(x,X+5,Y+3,50,41,10);x.fill();x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=3;x.beginPath();x.moveTo(X+21,Y+27);x.lineTo(X+30,Y+18);x.lineTo(X+39,Y+27);x.moveTo(X+21,Y+34);x.lineTo(X+30,Y+25);x.lineTo(X+39,Y+34);x.stroke();});
-  for(i=0;i<KW*KH;i++){c=i%KW;r=M.floor(i/KW);if(b.dolu[k=c+','+r]||b.tep[k]||h(i,9)>.24)continue;var s=.75+h(i,6)*.35;x.save();x.translate(c*B+30+(h(i,7)-.5)*16,r*B+34);x.scale(s,s);sus(x,T,h(i,5));x.restore();}
+  for(i=0;i<KW*KH;i++){c=i%KW;r=M.floor(i/KW);if(b.dolu[k=c+','+r]||h(i,9)>.24)continue;var s=.75+h(i,6)*.35;x.save();x.translate(c*B+30+(h(i,7)-.5)*16,r*B+34);x.scale(s,s);sus(x,T,h(i,5));x.restore();}
   g=x.createRadialGradient(W/2,H/2,200,W/2,H/2,620);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.3)');x.fillStyle=g;x.fillRect(0,0,W,H);
 }
 // Hava: kar, yaprak, kor... konum zamandan hesaplanır, bellek tutmaz

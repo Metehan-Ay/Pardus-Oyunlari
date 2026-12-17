@@ -66,6 +66,8 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sonuc p{font-size:1.5rem;margin:.6rem 0 1.5rem;line-height:1.35;color:#c9d6e0}
 .sonuc div{display:flex;justify-content:center}
 .sonuc .dugme{min-height:5rem;font-size:1.7rem;padding:0 2rem}
+.ucan{position:absolute;z-index:11;pointer-events:none;font-weight:900;font-family:Ubuntu,"DejaVu Sans",sans-serif;opacity:0;animation:ucan .95s linear both}
+@keyframes ucan{0%{opacity:0;transform:translateY(0) scale(.45)}12%{opacity:1;transform:translateY(calc(var(--r)*-.3)) scale(1.22)}24%{transform:translateY(calc(var(--r)*-.55)) scale(1)}70%{opacity:1;transform:translateY(calc(var(--r)*-1.15)) scale(1)}100%{opacity:0;transform:translateY(calc(var(--r)*-1.3)) scale(1)}}
 .konfeti{position:absolute;left:0;top:0;width:100%;height:100%;z-index:10;pointer-events:none}
 @keyframes bel{from{transform:scale(.4)}to{transform:scale(1)}}
 @keyframes gel{from{transform:translate(calc(var(--h)*var(--x)),calc(var(--h)*var(--y)))}to{transform:none}}
@@ -91,8 +93,12 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .kor{position:absolute;font-size:calc(var(--h)*.17);line-height:1;text-decoration:none}
 /* Bilardo */
 .bil-cek{position:relative;width:8.4rem;flex:none;background:#101820;border:2px solid #2c3d4d;border-radius:.9rem;overflow:hidden;box-shadow:inset 0 0 1.2rem rgba(0,0,0,.6)}
-.bil-cek i{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(#3fbf7f,#ffb41f 55%,#e8503f);background-size:100% 25rem;opacity:.55}
-.bil-cek svg{position:absolute;left:1.6rem;top:1.2rem;width:5.2rem;height:auto;pointer-events:none}
+.bil-cek i{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(#3fbf7f,#ffb41f 55%,#e8503f);opacity:.7;-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0)}
+.bil-cek u{display:none;position:absolute;left:0;right:0;bottom:1.2rem;z-index:3;text-decoration:none;color:#ffb41f;flex-direction:column;align-items:center}
+.bil-cek.bekle u{display:flex;animation:cekok 1.3s ease-in-out infinite}
+.bil-cek u svg{position:static;width:2.4rem;margin:-.35rem 0}
+@keyframes cekok{0%{transform:translateY(-1.6rem);opacity:0}45%{opacity:1}100%{transform:translateY(1.2rem);opacity:0}}
+.bil-cek svg{position:absolute;left:2.2rem;top:.8rem;width:4rem;height:auto;pointer-events:none}
 .bil-cek b{position:absolute;left:0;right:0;bottom:.5rem;text-align:center;font-size:1.25rem;z-index:2;text-shadow:0 0 .4rem #000,0 0 .2rem #000}
 /* Satranç */
 .sat .hedef::after{background:rgba(20,85,30,.5);box-shadow:none}
@@ -284,3 +290,94 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sf-yy i.v{background:radial-gradient(circle at 40% 35%,#fff3b0,#f0a81f 70%);box-shadow:0 0 0 .1rem #a86c10}
 .sf-k.yp{min-height:7.4rem;padding:.35rem 0 .5rem}
 .sf-k.yp.is{box-shadow:inset 0 0 0 .22rem #f0a020}
+.rekoroyun #rk-genel{grid-column:span 2;min-height:3.8rem;font-size:1.4rem}
+.lider{list-style:none;padding:0;margin:.8rem 0;width:100%}
+.lider li{display:flex;align-items:center;background:#26384a;border-radius:.7rem;margin:.35rem 0;padding:.4rem 1.1rem .4rem .7rem;font-size:1.6rem;font-weight:bold;text-align:left;min-height:4rem}
+.lider svg{width:3.2rem;height:3.2rem;flex:none}
+.lider li>b{width:3.2rem;text-align:center;color:var(--soluk)}
+.lider span{flex:1 1 0;margin-left:1rem}
+.lider small{display:block;font-size:1.05rem;color:var(--soluk);font-weight:normal}
+.lider i{font-style:normal;color:var(--amber)}
+.lider .l0{background:linear-gradient(90deg,#6b5214,#26384a 65%);font-size:1.9rem}
+.lider .l1{background:linear-gradient(90deg,#4b5a67,#26384a 65%)}
+.lider .l2{background:linear-gradient(90deg,#5d4028,#26384a 65%)}
+.kayitp{width:74rem}
+.sonuc .kayitn{background:#26384a;border-radius:.8rem;padding:1rem 1.4rem;margin:0 0 1.4rem;font-size:1.4rem;line-height:1.45}
+/* ---- Bilardo paneli ---- */
+.bil-oy{background:var(--panel);border-radius:.8rem;padding:.35rem .7rem;margin:.15rem .25rem;border:.2rem solid transparent;opacity:.62}
+.bil-oy.sirada{border-color:var(--amber);background:var(--panel2);opacity:1}
+.bil-oy header{display:flex;align-items:center;min-height:2.6rem}
+.bil-oy header b{flex:1 1 0;font-size:1.6rem}
+.bil-oy header strong{font-size:2.3rem;color:var(--amber);line-height:1}
+.bil-oy .yuz{width:2.6rem;height:2.6rem;flex:none;margin-right:.8rem;border-radius:50%;background:#101820;display:flex;align-items:center;justify-content:center;color:var(--soluk);overflow:hidden}
+.bil-oy.sirada .yuz{color:var(--amber)}
+.bil-oy .yuz svg{width:2.1rem;height:2.1rem}
+.bil-oy .faul{color:#ff7a66;font-size:1.6rem;font-weight:bold;letter-spacing:.2rem;margin-right:.6rem}
+.bil-oy>div{display:flex;flex-wrap:wrap;margin-top:.35rem}
+.bil-oy>div svg{max-width:2.6rem;width:11.2%;height:auto;margin:0 .6%}
+.bil-oy svg.yok{opacity:.16;filter:grayscale(1)}
+.bil-oy em{width:2.3rem;height:2.3rem;margin:0 .25rem;border-radius:50%;border:.2rem dashed #4d6579}
+.bil-oy em.nk{width:1.7rem;height:1.7rem;border:0;background:#101820;margin:.2rem}
+.bil-oy em.dolu{background:var(--amber)}
+.bil-oy.tek>div svg{width:9.6%}
+.bil-alt{display:flex;margin:.4rem .25rem 0;height:18.6rem}
+.bil-sag{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;padding-left:.6rem}
+.bil-kutu{background:var(--panel);border-radius:.8rem;padding:.5rem .6rem;text-align:center}
+.bil-kutu h4{font-size:1.2rem;color:var(--soluk);margin-bottom:.3rem}
+.bil-fa{width:8.8rem;height:8.8rem;margin:0 auto .2rem}
+.bil-fa svg{width:100%;height:100%}
+/* ---- Satranç bulmacası ---- */
+.bulmaca{display:flex;align-items:center;background:var(--panel);border-radius:.9rem;padding:1.1rem 1.3rem;margin:0 .25rem .6rem}
+.bulmaca svg{width:5.6rem;height:5.6rem;flex:none;margin-right:1.2rem;background:#b58863;border-radius:.6rem}
+.bulmaca b{display:block;font-size:2.1rem}
+.bulmaca span{font-size:1.3rem;color:var(--soluk)}
+.bulnot{display:flex;align-items:center;justify-content:center;min-height:5rem;margin:0 .25rem 1rem;border-radius:.9rem;background:#16212b;font-size:1.6rem;font-weight:bold}
+.bulnot svg{width:2.6rem;height:2.6rem;margin-right:.9rem}
+.bulnot.iyi{background:#1f6b45;color:#c9ffdf}
+.bulnot.kotu{background:#7a2b26;color:#ffd9d3}
+.satroz{position:absolute;z-index:9;border-radius:50%;pointer-events:none;box-shadow:0 .2rem .6rem rgba(0,0,0,.5);animation:bel .16s ease-out}
+.satroz.iyi{background:#3fa85f}
+.satroz.kotu{background:#d8412f}
+.satroz svg{width:100%;height:100%}
+/* ---- Kule Savunma paneli ve öğreticisi ---- */
+.pr{width:1.35em;height:1.35em;display:inline-block;vertical-align:-.28em;margin-right:.3em}
+.tus .pr{width:1.2em;height:1.2em}
+.prs{white-space:nowrap;color:#ffe08a}
+.kp-bas{display:flex;align-items:center;margin:0 .25rem .5rem}
+.kp-res{width:7rem;height:7rem;flex:none;border-radius:1rem;margin-right:1rem;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 .18rem rgba(255,255,255,.18)}
+.kp-res img{width:6.6rem;height:6.6rem}
+.kp-bas b{font-size:2rem;display:block;line-height:1.15}
+.kp-bas em{font-style:normal;font-size:1.2rem;color:var(--soluk);line-height:1.3;display:block}
+.kp-yil{display:flex;margin:.15rem 0}
+.kp-yil i{width:1.8rem;height:1.8rem;opacity:.22;filter:grayscale(1)}
+.kp-yil i.dolu{opacity:1;filter:none}
+.kp-sat{display:flex;align-items:center;background:var(--panel);border-radius:.7rem;margin:.2rem .25rem;padding:.1rem .8rem .1rem .5rem;min-height:3.2rem}
+.kp-sat svg{width:2.3rem;height:2.3rem;flex:none;margin:0 .8rem 0 0}
+.kp-sat span{flex:1 1 0}
+.kp-sat small{font-size:1.1rem;color:var(--soluk);display:block;margin-bottom:.1rem;line-height:1.2}
+.kp-sat u{display:block;position:relative;height:.85rem;border-radius:.5rem;background:#101820;overflow:hidden}
+.kp-sat u i{position:absolute;left:0;top:0;bottom:0;border-radius:.5rem;background:linear-gradient(#ffd66b,#f0a21c)}
+.kp-sat u .ek{background:#3fd07f}
+.kp-sat b{min-width:5.6rem;text-align:right;font-size:1.5rem;line-height:1.05}
+.kp-sat b em{display:block;font-style:normal;font-size:1.15rem;color:#5fe09a}
+.kp-yuk{min-height:5.2rem;background:#2f9e5b;color:#fff;font-size:1.8rem;margin-top:.5rem}
+.kp-yuk svg:first-child{width:2.6rem;height:2.6rem;margin-right:.8rem}
+.kp-yuk .prs{margin-left:1.2rem;font-size:1.9rem}
+.kp-tam{display:flex;align-items:center;justify-content:center;min-height:4.6rem;margin:.5rem .25rem .25rem;border-radius:.7rem;background:linear-gradient(90deg,#4a3b12,#6b5214,#4a3b12);color:#ffd24a;font-size:1.6rem;font-weight:bold}
+.kp-tam svg{width:2.2rem;height:2.2rem;margin:0 .8rem}
+.kp-alt{min-height:3.8rem;font-size:1.45rem}
+.kp-alt .prs{margin-left:.7rem}
+.kp-alt svg{width:1.7rem;height:1.7rem;margin-right:.7rem}
+.kp-alt .pr{margin-right:.3em}
+.ogretici{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:8}
+.og-kutu{position:absolute;left:1.2rem;top:1rem;max-width:58%;display:flex;align-items:center;background:rgba(12,20,28,.94);border:.22rem solid var(--amber);border-radius:1rem;padding:.8rem 1rem .8rem 1.4rem;box-shadow:0 .5rem 1.6rem rgba(0,0,0,.5);pointer-events:auto}
+.og-kutu b{font-size:1.7rem;line-height:1.3}
+.og-kutu .dugme{margin-left:1.4rem;min-height:3.2rem}
+.og-nok{display:flex;flex-direction:column;margin-right:1.1rem}
+.og-nok i{width:.7rem;height:.45rem;border-radius:.2rem;background:#33465a;margin:.1rem 0}
+.og-nok i.dolu{background:var(--amber)}
+.og-el{position:absolute;left:-1.6rem;top:-.4rem;width:6rem;height:6rem;filter:drop-shadow(0 .3rem .4rem rgba(0,0,0,.6))}
+.og-el svg{width:100%;height:100%}
+.tus.secili .prs{color:#3a2500}
+.bilsoru{position:relative}
+.bilsoru i{position:absolute;left:1.4rem;top:-1.3rem;font-style:normal;font-size:1.35rem;color:#0a1016;border-radius:.6rem;padding:.35rem 1.1rem;box-shadow:0 .2rem .5rem rgba(0,0,0,.4)}

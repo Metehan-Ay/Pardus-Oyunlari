@@ -1,15 +1,11 @@
 (function(){
-var L={
-'Hayvan':'ASLAN KAPLAN ZÜRAFA KARTAL PENGUEN TİMSAH KAPLUMBAĞA TAVŞAN KELEBEK YUNUS BALİNA KÖPEKBALIĞI LEYLEK SİNCAP KİRPİ TİLKİ GEYİK FİL GERGEDAN KANGURU PAPAĞAN BAYKUŞ KARINCA ÖRÜMCEK AHTAPOT PARS DEVEKUŞU KURBAĞA YENGEÇ BUKALEMUN',
-'Şehir':'ANKARA İSTANBUL İZMİR ANTALYA TRABZON ERZURUM GAZİANTEP DİYARBAKIR ESKİŞEHİR ÇANAKKALE KONYA KAYSERİ SAMSUN ADANA MERSİN MALATYA VAN KARS RİZE ARTVİN MUĞLA EDİRNE BURSA SİVAS MARDİN ŞANLIURFA BALIKESİR NEVŞEHİR SİNOP KASTAMONU',
-'Yiyecek':'ÇİLEK KARPUZ KAYISI PORTAKAL MANDALİNA ŞEFTALİ ÜZÜM ARMUT PATLICAN DOMATES SALATALIK HAVUÇ ISPANAK MERCİMEK BÖREK MANTI BAKLAVA SİMİT PEYNİR YOĞURT KURABİYE FINDIK CEVİZ İNCİR NAR KİRAZ BROKOLİ MAKARNA PEKMEZ GÖZLEME',
-'Okul':'DEFTER KALEM SİLGİ CETVEL KİTAP SÖZLÜK ATLAS HARİTA MİKROSKOP LABORATUVAR KÜTÜPHANE TENEFFÜS ÖĞRETMEN BİLGİSAYAR MATEMATİK COĞRAFYA TARİH EDEBİYAT MÜZİK RESİM DENEY PERGEL ÇANTA KARNE SINIF BAYRAK PROJE TAHTA DERGİ ŞİİR'};
-var ALF='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
-O.kelimeListe=L;O.kelimeAlf=ALF;
+var L=O.kelimeListe,ALF=O.kelimeAlf;
 O.ekle({id:'kelime',ad:'Kelime Tahmini',tur:'kart',renk:'#3c7d8c',nasil:'Harflere dokunup gizli kelimeyi bul. Her yanlışta bir hak gider.',
 ikon:'<g font-size="34" font-weight="bold" font-family="sans-serif" text-anchor="middle"><rect x="8" y="30" width="26" height="40" rx="4" fill="#f2f5f7"/><rect x="37" y="30" width="26" height="40" rx="4" fill="#1d2b38"/><rect x="66" y="30" width="26" height="40" rx="4" fill="#ffb41f"/><g fill="#0a1016"><text x="21" y="62">K</text><text x="79" y="62">Ş</text></g><text x="50" y="62" fill="#f2f5f7">?</text></g>',
 basla:function(a){
-  var HAK=[8,6,5][a.z],tur=O.sec(Object.keys(L)),k=O.sec(L[tur].split(' ').filter(function(w){return a.z===0?w.length<8:a.z===1?w.length>4:w.length>6;})),acik={},yanlis=0;
+  var HAK=[8,6,5][a.z],hep=[],se,tur,k,acik={},yanlis=0;
+  Object.keys(L).forEach(function(t){L[t].split(' ').forEach(function(w){if(a.z===0?w.length>3&&w.length<7:a.z===1?w.length>4&&w.length<10:w.length>6)hep.push([t,w]);});});
+  se=O.taze('kelime.'+a.z,hep.length)[0];O.goruldu('kelime.'+a.z,se,hep.length);tur=hep[se][0];k=hep[se][1]; // bitene kadar aynı kelime gelmez
   if(!a.z)acik[k[0]]=true; // kolayda ilk harf açık başlar
   var kok=O.el('',a.orta);kok.style.cssText='width:100%;text-align:center';
   var b=O.el('',kok),w=O.el('',kok),t=O.el('tuslar',kok);
@@ -20,7 +16,7 @@ basla:function(a){
     b.innerHTML=O.dizi(HAK,function(i){return '<div style="width:4.5rem;height:4.5rem">'+O.svg('<path d="M50 88C8 56 10 18 32 18c10 0 16 8 18 14 2-6 8-14 18-14 22 0 24 38-18 70z" fill="'+(i<HAK-yanlis?'#e8503f':'#26384a')+'"/>')+'</div>';}).join('');
     var g=Math.min(a.orta.clientWidth*.95/k.length,window.innerHeight*.17);
     w.innerHTML=k.split('').map(function(h){var g1=acik[h]||a.bittiMi()||yanlis>=HAK;return '<div style="width:'+g*.86+'px;height:'+g+'px;margin:0 '+g*.06+'px;border-bottom:'+g*.07+'px solid #ffb41f;font-size:'+g*.72+'px;font-weight:bold;line-height:'+g+'px;color:'+(acik[h]?'#f2f5f7':'#e8503f')+'">'+(g1?h:'')+'</div>';}).join('');
-    a.durum('İpucu: '+tur);
+    a.durum('Konu: '+tur);
   }
   ALF.split('').forEach(function(h){
     var e=O.el('tus',t,h),basildi=false;
