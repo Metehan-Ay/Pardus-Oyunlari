@@ -391,6 +391,9 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sonuc .konumlar{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:min-content;height:31rem;margin:.5rem 0}
 .sonuc .konumlar>p{grid-column:span 5;margin-top:11rem}
 .sonuc .konum{flex-direction:column;align-items:center;justify-content:flex-start;padding:.35rem;border-radius:.6rem}
+.konum.kayitli canvas{width:9.3rem;height:9.3rem}
+.sonuc .konum .konumsil{min-width:9.3rem;min-height:2.3rem;margin-top:.3rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:.3rem;background:#8e3a33;color:#fff;font-size:1.1rem;font-weight:700}
+.sonuc .konum .konumsil.emin{background:#e8503f;outline:.15rem solid #fff}
 .konum:active{background:var(--panel2)}
 .konum canvas{width:11.6rem;height:11.6rem;border-radius:.3rem}
 .sonuc .konum div{flex-direction:column;line-height:1.2;margin-top:.25rem}
