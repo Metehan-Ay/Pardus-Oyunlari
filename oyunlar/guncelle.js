@@ -3,7 +3,15 @@
 (function(){
 var LS='pardusyayin.',ADRES=window.PARDUS_YAYIN||['https://raw.githubusercontent.com/Metehan-Ay/Pardus-Oyunlari/yayin/','https://cdn.jsdelivr.net/gh/Metehan-Ay/Pardus-Oyunlari@yayin/'];
 var calisan=window.PARDUS_CALISAN||0,hazir=0,mesgul=false;
-if(!calisan||!window.fetch||!window.indexedDB)return;
+// İnternet sitesi: yeni sürüm yayınlanınca açık sayfa da menüdeyken kendiliğinden yenilenir, kimseye sorulmaz
+if(window.fetch&&/^http/.test(location.protocol)){
+  var sh=0;
+  var sbak=function(){fetch('oyunlar/liste.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(m){var v=+((m.match(/PARDUS_SURUM=(\d+)/)||[])[1]);if(v>window.PARDUS_SURUM)sh=v;}).catch(function(){});};
+  var sgec=function(){if(!sh||document.querySelector('.perde')||O.acikOyun)return;if((performance.now()-O.uyan)/1000>8)location.reload();};
+  setTimeout(sbak,5000);setInterval(sbak,6e5);setInterval(sgec,4000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sbak();});
+  return;
+}
+if(!calisan||!window.fetch||!window.indexedDB||!/^file/.test(location.protocol))return;
 function al(k){try{return JSON.parse(localStorage.getItem(LS+k));}catch(e){return null;}}
 // Aynı işlev yayin.js içinde de vardır, ikisi birlikte değişmeli
 function ozet(m){var a=2166136261,b=5381;for(var i=0;i<m.length;i++){var c=m.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}return (a>>>0).toString(16)+'-'+(b>>>0).toString(16);}

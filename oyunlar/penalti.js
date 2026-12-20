@@ -81,8 +81,10 @@ basla:function(a){
   var x=a.tuval(W,H,function(X,Y){if(hal!=='nisan')return;if(!kaleci()&&Y>400){nis={x:500,y:500,o:false};return;}vur(X,Y);});
   x.sur=function(q,X,Y){if(!nis||hal!=='nisan')return;if(q===1){nis=sureHedef(X,Y);nis.o=M.hypot(X-500,Y-500)>45&&Y<480;}else if(nis.o)vur(nis.x,nis.y);else nis=null;};
   function sonuc(){
-    var disari=hedef.x<K.x+12||hedef.x>K.x+K.w-12||hedef.y<K.y+10,u=M.hypot((hedef.x-kal.hx)/(kaleci()?[125,105,92][a.z]:[78,90,100][a.z]),(hedef.y-kal.hy)/95);
-    var direk=disari&&hedef.x>K.x-16&&hedef.x<K.x+K.w+16&&hedef.y>K.y-16,iyi=!disari&&u>1;
+    // Kalecinin uzandığı son duruş ekranda nasıl çiziliyorsa öyle ölçülür: eller ve gövdeden ayaklara uzanan çizgi
+    var g=govde(),el=kaleci()?[64,56,48][a.z]:[40,47,54][a.z],dk=M.hypot(hedef.x-g.ex,hedef.y-g.ey),dg=uzak(hedef.x,hedef.y,g.ex,g.ey,g.ax,g.ay);
+    var disari=hedef.x<K.x+12||hedef.x>K.x+K.w-12||hedef.y<K.y+10,tuttu=dk<el||dg<30;
+    var direk=disari&&hedef.x>K.x-16&&hedef.x<K.x+K.w+16&&hedef.y>K.y-16,iyi=!disari&&!tuttu;
     gol[sira].push(iyi);yz=iyi?'GOL!':disari?(direk?'Direk!':'Dışarı!'):'Kurtardı!';
     top.u=(hedef.x-500)/80/.55;top.v=((YER-hedef.y)/80-BR)/.55-2.2;top.w=19;
     if(iyi){O.ses('kazan');parla(hedef.x,hedef.y,'#ffb41f',30,260);parla(hedef.x,hedef.y,'#fff',14,200);}
@@ -183,6 +185,13 @@ basla:function(a){
     // Yuvarlak direk: kenarı koyu, ortası parlak
     function boru(X,Y,w,h,yatay){var g=yatay?x.createLinearGradient(0,Y,0,Y+h):x.createLinearGradient(X,0,X+w,0);g.addColorStop(0,'#b9c4cd');g.addColorStop(.32,'#ffffff');g.addColorStop(.6,'#eef2f5');g.addColorStop(1,'#76848f');x.fillStyle=g;O.kutu(x,X,Y,w,h,yatay?6:3);x.fill();}
     [K.x,K.x+K.w].forEach(function(X){x.fillStyle='rgba(0,20,8,.4)';x.beginPath();x.ellipse(X+5,YER+3,14,4.5,0,0,7);x.fill();boru(X-7,K.y-4,14,YER-K.y+8);});boru(K.x-8,K.y-8,K.w+16,15,true);
+  }
+  function uzak(X,Y,x0,y0,x1,y1){var dx=x1-x0,dy=y1-y0,L=dx*dx+dy*dy,t=L?M.max(0,M.min(1,((X-x0)*dx+(Y-y0)*dy)/L)):0;return M.hypot(X-x0-dx*t,Y-y0-dy*t);}
+  // Uzanış bitince ellerin ve ayakların yeri (kaleciCiz ile aynı hesap)
+  function govde(){
+    var s=1.12,dx=kal.hx-500,alt=kal.hy>235,ac=M.max(-1.42,M.min(1.42,dx/170)),R=132*s;if(alt&&M.abs(ac)<.6)ac=ac<0?-.9:.9;if(M.abs(dx)<45)ac=0;
+    var rx=kal.hx-M.sin(ac)*R*.93,ry=kal.hy+M.cos(ac)*R*.93,y0=YER-62*s;ry=M.min(y0+6,M.max(ry,K.y+70));if(M.abs(ac)>.8)ry=M.min(YER-18*s,ry);
+    return{ex:rx+M.sin(ac)*R*.93,ey:ry-M.cos(ac)*R*.93,ax:rx-M.sin(ac)*70*s,ay:ry+M.cos(ac)*70*s};
   }
   function kaleciCiz(){
     var m=kal.k,k=1-(1-m)*(1-m),s=1.12,dx=kal.hx-500,alt=kal.hy>235,ac=M.max(-1.42,M.min(1.42,dx/170)),R=132*s;

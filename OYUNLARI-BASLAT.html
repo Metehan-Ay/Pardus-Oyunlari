@@ -44,7 +44,8 @@ function calistir(p){
 }
 function uygun(p){return p&&p.v>YEREL&&p.css&&p.js&&p.js.length&&!kotuMu(p.v);}
 setTimeout(yerel,2500);
-try{
+if(!/^file/.test(location.protocol))yerel(); // internet sitesinde her zaman en yeni dosyalar gelir
+else try{
   var q=indexedDB.open('pardusoyunlari',1);
   q.onupgradeneeded=function(){q.result.createObjectStore('paket');};
   q.onerror=yerel;
