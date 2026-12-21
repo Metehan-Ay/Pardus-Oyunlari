@@ -147,7 +147,7 @@ function genelDugmeler(ata){
   });
 }
 
-function birim(){var w=window.innerWidth,h=window.innerHeight;document.documentElement.style.fontSize=2*Math.min(h/100,w/(w>h?150:62))+'px';}
+function birim(){var w=window.innerWidth,h=window.innerHeight;var k=navigator.maxTouchPoints>0||'ontouchstart' in window?1:.8;document.documentElement.style.fontSize=2*k*Math.min(h/100,w/(w>h?150:62))+'px';}
 birim();
 // Alt çubuk sığmazsa düğmeler orantılı küçülür; en küçükte bile sığmazsa iki satıra iner
 function cubukSigdir(){

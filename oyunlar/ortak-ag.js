@@ -95,9 +95,9 @@ function esitle(hemen){
 function bildir(){dinle=dinle.filter(function(f){return f()!==false;});}
 
 /* ---- Sınıf seçimi: tahta başına bir kez ---- */
-var acikSec=false;
+var acikSec=false,atlandi=false; // atlanırsa bu açılışta bir daha sorulmaz, oyunlar sınıfsız açılır
 function sinifSor(){
-  if(!var_||SN||acikSec||O.acikOyun||document.querySelector('.perde'))return;acikSec=true;
+  if(!var_||SN||acikSec||atlandi||O.acikOyun||document.querySelector('.perde'))return;acikSec=true;
   iste('sinif').then(function(v){ // bağlantı yoksa sorulmaz, oyunlar yine açılır
     if(O.acikOyun||document.querySelector('.perde')){acikSec=false;return;}
     var dolu=siniflar(v),sec=['',''],acik=-1,p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc sinifsec',p);
@@ -115,7 +115,7 @@ function sinifSor(){
           if(t===2&&!k0&&hed){sec[n]=hed.v;O.ses('tik');acik=-1;goster();}
         });
         return{a:a,b:b,g:g};
-      }),de=dug(al2,'Devam',function(){if(sec[0]&&sec[1])iki(sec.join('-'));},'ana');
+      }),at=dug(al2,'Şimdilik atla',function(){atlandi=true;acikSec=false;p.remove();}),de=dug(al2,'Devam',function(){if(sec[0]&&sec[1])iki(sec.join('-'));},'ana');
       function goster(){
         kutu.forEach(function(q,n){q.a.className='acilir'+(acik===n?' acik':'')+(sec[n]?' secilmis':'');q.b.innerHTML='<span>'+(sec[n]||AD[n])+'</span>'+OKU;[].forEach.call(q.g.children,function(e){e.className='acilir-oge'+(e.v===sec[n]?' secili':'');});});
         de.style.opacity=sec[0]&&sec[1]?1:.35;

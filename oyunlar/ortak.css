@@ -401,15 +401,16 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .konum span{font-size:1rem;color:var(--soluk)}
 /* Tahtalar arası: sınıf seçimi, ortak liste, kapışma */
 .sinifim{flex:none;font-size:1.7rem;font-weight:bold;color:var(--koyu);background:var(--amber);border-radius:.6rem;padding:0 1.2rem;margin-left:.5rem;height:3.7rem;display:flex;align-items:center}
-.sonuc.sinifsec{width:52rem;padding:1.8rem 2rem}
+.sonuc.sinifsec{width:52rem;max-width:94vw;padding:1.8rem 2rem;overflow:visible;max-height:none}
+.sinifsec h2{font-size:2.6rem}
 .sinifsec .dugme{min-width:12rem;min-height:5rem;font-size:1.9rem;margin:.4rem}
-.sonuc .acilirlar{align-items:flex-start;height:25rem}
-.sonuc .acilir{flex-direction:column;justify-content:flex-start;width:20rem;margin:0 .8rem}
+.sonuc .acilirlar{align-items:flex-start;margin:.6rem 0 1.2rem}
+.sonuc .acilir{position:relative;flex-direction:column;justify-content:flex-start;width:20rem;max-width:42%;margin:0 .8rem}
 .sonuc .acilir-bas{align-items:center;justify-content:space-between;height:5rem;padding:0 1.5rem;border-radius:.5rem;background:#34465a;font-size:1.9rem;color:#c9d6e0}
 .secilmis .acilir-bas{color:var(--amber);font-weight:bold;font-size:2.4rem}
 .acilir-bas svg{width:2rem;height:2rem;transition:transform .15s}
 .acik .acilir-bas svg{transform:rotate(180deg)}
-.sonuc .acilir-liste{display:none;height:19rem;margin-top:.4rem;border-radius:.5rem;background:#5b6874;overflow-y:auto;scrollbar-color:#a9b8c5 #46525e}
+.sonuc .acilir-liste{display:none;position:absolute;z-index:5;left:0;right:0;top:5.4rem;height:19rem;max-height:52vh;box-shadow:0 .8rem 2rem rgba(0,0,0,.5);border-radius:.5rem;background:#5b6874;overflow-y:auto;scrollbar-color:#a9b8c5 #46525e}
 .sonuc .acik .acilir-liste{display:block}
 .sonuc .acilir-oge{justify-content:flex-start;align-items:center;height:4.2rem;padding:0 1.5rem;font-size:1.9rem;font-weight:bold;border-bottom:1px solid rgba(0,0,0,.18)}
 .sonuc .acilir-oge.secili{background:var(--amber);color:var(--koyu)}
