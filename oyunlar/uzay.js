@@ -2,7 +2,7 @@ O.ekle({id:'uzay',ad:'Uzay Savaşı',tur:'hareket',renk:'#2c2a63',nasil:'Gemiyi 
 ikon:'<path d="M50 34l14 34 18 12-18 2-14 10-14-10-18-2 18-12z" fill="#dfe7ee"/><path d="M50 48l6 16H44z" fill="#3d9be0"/><path d="M48 12h4v16h-4z" fill="#ffb41f"/><path d="M14 18l16 4-4 12-12 2zM86 18l-16 4 4 12 12 2z" fill="#e8503f"/><circle cx="30" cy="60" r="1.6" fill="#fff"/><circle cx="76" cy="52" r="1.6" fill="#fff"/>',
 basla:function(a){
   var W=960,H=560,g={x:480,y:490,h:480,hy:490},can=[5,4,3][a.z],mer=[],dm=[],dus=[],kut=[],ates=0,t=0,dalga=0,puan=0,silah=1,ds=0,ara=1,kal=false,lz=0,hzl=0,kombo=0,kz=0,met=[],olay=null,P=O.parca(),yl=O.dizi(40,function(){return{x:O.rast(W),y:O.rast(H),v:30+O.rast(120)};});
-  var x=a.tuval(W,H,function(X,Y){g.h=X;g.hy=Math.max(330,Math.min(520,Y-40));});x.sur=function(t,X,Y){if(t===1){g.h=X;g.hy=Math.max(250,Math.min(520,Y-50));}};
+  var x=a.tuval(W,H,function(X,Y){g.h=X;g.hy=Math.max(40,Math.min(520,Y-40));});x.sur=function(t,X,Y){if(t===1){g.h=X;g.hy=Math.max(40,Math.min(520,Y-50));}};
   function yeniDalga(){
     dalga++;var patron=dalga%5===0,n=patron?1:Math.min(16,5+dalga+a.z*2),s=O.rast(5);
     // Ara olay: altın filo ya da göktaşı yağmuru
@@ -99,5 +99,5 @@ basla:function(a){
       if(kal){x.strokeStyle='rgba(110,190,255,'+(.45+Math.sin(t*6)*.2)+')';x.lineWidth=3;x.beginPath();x.arc(0,0,44,0,7);x.stroke();x.fillStyle='rgba(110,190,255,.08)';x.fill();}x.restore();}
     P.ciz(x,d);a.durum('Dalga '+dalga+' &nbsp; Puan: '+puan+' &nbsp; '+'♥'.repeat(can));
   });
-  function vur(){if(kal){kal=false;ds=1;O.gurultu(.3,1400,.4);P.sac(g.x,g.y,'#6ebeff',22,240);return;}can--;ds=1.6;silah=Math.max(1,silah-1);O.gurultu(.4,600,.7);a.salla();P.sac(g.x,g.y,'#3d9be0',26,260);if(can<=0)a.bitti('Gemin düştü','Dalga: '+dalga+', puan: '+puan+'. '+a.rekor(puan),dalga>5);}
+  function vur(){if(kal){kal=false;ds=1.6;O.gurultu(.3,1400,.4);P.sac(g.x,g.y,'#6ebeff',22,240);return;}can--;ds=2.4;O.gurultu(.4,600,.7);a.salla();P.sac(g.x,g.y,'#3d9be0',26,260);if(can<=0)a.bitti('Gemin düştü','Dalga: '+dalga+', puan: '+puan+'. '+a.rekor(puan),dalga>5);}
 }});

@@ -2,7 +2,7 @@
 (function(){
 var M=Math;
 // [yarıçap, açık, ana, koyu, adı]
-var MY=[[15,'#ff8a8a','#d8202c','#7d0c18','Kiraz'],[21,'#ff9a84','#f0402e','#971a14','Çilek'],[28,'#c9a0ff','#8448c8','#43207a','Üzüm'],[36,'#ffd27a','#ff9a1f','#b45a05','Mandalina'],[45,'#ffb27a','#f2701c','#9a3a06','Portakal'],[55,'#ff9a8a','#dc2a2a','#821015','Elma'],[66,'#ffe58a','#e8c23a','#957212','Armut'],[79,'#ffc9b0','#f78f72','#b04a3c','Şeftali'],[93,'#e8f2a0','#a9c64a','#5f7a1c','Kavun'],[110,'#8fdc7a','#3a9a44','#12501f','Karpuz']];
+var MY=[[15,'#ff8a8a','#d8202c','#7d0c18','Kiraz'],[21,'#ff9a84','#f0402e','#971a14','Çilek'],[28,'#c9a0ff','#8448c8','#43207a','Üzüm'],[36,'#a9c4ff','#3d62d4','#16246e','Erik'],[45,'#ffb27a','#f2701c','#9a3a06','Portakal'],[55,'#ff9a8a','#dc2a2a','#821015','Elma'],[66,'#ffe58a','#e8c23a','#957212','Armut'],[79,'#ffc9b0','#f78f72','#b04a3c','Şeftali'],[93,'#e8f2a0','#a9c64a','#5f7a1c','Kavun'],[110,'#8fdc7a','#3a9a44','#12501f','Karpuz']];
 function yaprak(x,X,Y,b,a,c){x.save();x.translate(X,Y);x.rotate(a);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(b*.5,-b*.55,b,0);x.quadraticCurveTo(b*.5,b*.4,0,0);x.fillStyle=c||'#4fae4a';x.fill();x.strokeStyle='rgba(10,50,15,.55)';x.lineWidth=b*.06;x.stroke();x.beginPath();x.moveTo(b*.1,0);x.lineTo(b*.8,-b*.03);x.stroke();x.restore();}
 function sap(x,r,b){x.strokeStyle='#5c3a1c';x.lineCap='round';x.lineWidth=r*.1;x.beginPath();x.moveTo(0,-r*.86);x.quadraticCurveTo(r*.04,-r*(.95+b*.5),r*.16,-r*(1+b));x.stroke();}
 // Meyve 100 birim yarıçapla çizilir
@@ -11,7 +11,8 @@ function ciz(x,k){
   g=x.createRadialGradient(-r*.35,-r*.4,r*.08,0,0,r*1.05);g.addColorStop(0,m[1]);g.addColorStop(.55,m[2]);g.addColorStop(1,m[3]);x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);
   if(k===1){x.fillStyle='#ffe08a';for(i=0;i<22;i++){var A=i*2.4,q=r*.92*M.sqrt((i+.6)/22);x.save();x.translate(M.cos(A)*q,M.sin(A)*q);x.rotate(A);x.beginPath();x.ellipse(0,0,5,3,0,0,7);x.fill();x.restore();}}
   if(k===2)[[-.45,-.45],[.1,-.55],[.6,-.3],[-.65,.1],[-.1,0],[.45,.2],[-.35,.55],[.2,.65]].forEach(function(p){g=x.createRadialGradient(p[0]*r-12,p[1]*r-14,3,p[0]*r,p[1]*r,36);g.addColorStop(0,'#e2c8ff');g.addColorStop(.5,'#8f55d6');g.addColorStop(1,'#4a2488');x.fillStyle=g;x.beginPath();x.arc(p[0]*r,p[1]*r,35,0,7);x.fill();});
-  if(k===3||k===4){x.fillStyle='rgba(140,60,0,.22)';for(i=0;i<60;i++){x.beginPath();x.arc(M.cos(i*2.4)*r*M.sqrt(i/60),M.sin(i*2.4)*r*M.sqrt(i/60),2.4,0,7);x.fill();}}
+  if(k===3){x.strokeStyle='rgba(10,15,60,.45)';x.lineWidth=5;x.beginPath();x.moveTo(r*.1,-r*.9);x.quadraticCurveTo(r*.45,0,r*.05,r*.95);x.stroke();g=x.createRadialGradient(0,0,r*.2,0,0,r);g.addColorStop(0,'rgba(200,215,255,.0)');g.addColorStop(1,'rgba(200,215,255,.22)');x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);}
+  if(k===4){x.fillStyle='rgba(140,60,0,.22)';for(i=0;i<60;i++){x.beginPath();x.arc(M.cos(i*2.4)*r*M.sqrt(i/60),M.sin(i*2.4)*r*M.sqrt(i/60),2.4,0,7);x.fill();}}
   if(k===5){x.strokeStyle='rgba(255,215,120,.1)';x.lineWidth=7;for(i=-3;i<4;i++){x.beginPath();x.moveTo(i*8,-r);x.quadraticCurveTo(i*44,0,i*12,r);x.stroke();}}
   if(k===6){x.fillStyle='rgba(120,90,20,.3)';for(i=0;i<40;i++){x.beginPath();x.arc(M.cos(i*2.4)*r*M.sqrt(i/40),M.sin(i*2.4)*r*M.sqrt(i/40),2,0,7);x.fill();}g=x.createRadialGradient(r*.5,r*.35,5,r*.5,r*.35,r*.7);g.addColorStop(0,'rgba(230,100,50,.45)');g.addColorStop(1,'rgba(230,100,50,0)');x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);}
   if(k===7){g=x.createRadialGradient(r*.45,r*.2,5,r*.45,r*.2,r*.9);g.addColorStop(0,'rgba(214,40,60,.5)');g.addColorStop(1,'rgba(214,40,60,0)');x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.strokeStyle='rgba(130,30,30,.45)';x.lineWidth=5;x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(-34,0,-6,r);x.stroke();}
@@ -22,7 +23,7 @@ function ciz(x,k){
   x.restore();x.strokeStyle='rgba(25,8,12,.6)';x.lineWidth=4;x.beginPath();x.arc(0,0,r-2,0,7);x.stroke();
   g=x.createRadialGradient(-r*.42,-r*.5,2,-r*.42,-r*.5,r*.36);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.ellipse(-r*.42,-r*.5,r*.34,r*.2,-.7,0,7);x.fill();
   if(k===1){for(i=0;i<5;i++)yaprak(x,0,-r*.9,r*.55,-.2+i*.85,'#3f9c40');}
-  else if(k===0){sap(x,r,.55);}else if(k===2){sap(x,r,.1);yaprak(x,0,-r*.82,r*.62,.15);}else if(k===3||k===4)yaprak(x,0,-r*.88,r*.5,.25);else if(k===5||k===7){sap(x,r,.12);yaprak(x,r*.08,-r*.95,r*.45,.3);}else if(k>=6)sap(x,r,.06);
+  else if(k===0){sap(x,r,.55);}else if(k===2){sap(x,r,.1);yaprak(x,0,-r*.82,r*.62,.15);}else if(k===3){sap(x,r,.18);yaprak(x,r*.06,-r*.95,r*.42,.4,'#3f8a3c');}else if(k===4)yaprak(x,0,-r*.88,r*.5,.25);else if(k===5||k===7){sap(x,r,.12);yaprak(x,r*.08,-r*.95,r*.45,.3);}else if(k>=6)sap(x,r,.06);
   x.restore();
 }
 O.ekle({id:'meyve',ad:'Meyve Birleştir',tur:'hareket',renk:'#a8551f',nasil:'Parmağını kaydırıp bırak, meyve oradan düşer. Aynı iki meyve değince büyüğüne dönüşür. Kasayı taşırma.',

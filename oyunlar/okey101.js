@@ -66,9 +66,9 @@ function ciftler(el,ok){var hav={},jk=[],l=[],tek=[];el.forEach(function(t){if(K
 function toplam(el,ok){var t=0,j=0;el.forEach(function(q){if(K().joker(q,ok))j++;else t+=deger(q,ok).n;});return t+j*101;}
 O.okey101K={setMi:setMi,ciftMi:ciftMi,islenir:islenir,enIyi:enIyi,ciftler:ciftler,toplam:toplam};
 
-O.ekle({id:'okey101',ad:'101 Okey',tur:'kart',renk:'#6b3f8a',
+// Okey oyununun içinden seçilir; ayrı oyun olarak listede yok
+O.okey101={
 nasil:'Ortadan çek ya da soldakinin attığını al. Setleri ıstakada yan yana diz, aralarında boşluk bırak; Seri aç ya da Çift aç ile yere indir. Açtıktan sonra taşı masadaki sete sürükleyip işle, sonra sağına bir taş at.',
-ikon:'<rect x="6" y="56" width="88" height="30" rx="4" fill="#7a4a24"/><g><rect x="8" y="18" width="20" height="30" rx="3" fill="#f6efdf"/><rect x="30" y="18" width="20" height="30" rx="3" fill="#f6efdf"/><rect x="52" y="18" width="20" height="30" rx="3" fill="#f6efdf"/><rect x="74" y="18" width="20" height="30" rx="3" fill="#f6efdf"/></g><g font-family="sans-serif" font-weight="bold" font-size="15" text-anchor="middle"><text x="18" y="39" fill="#1f6fc0">10</text><text x="40" y="39" fill="#1f6fc0">11</text><text x="62" y="39" fill="#1f6fc0">12</text><text x="84" y="39" fill="#1f6fc0">13</text></g>',
 basla:function(a){
   var W=1280,H=800,TW=56,TH=78,SX=(W-15*(TW+4))/2,SY=[H-186,H-96],AD=['Sen','Sağ','Karşı','Sol'],KK=K();
   var acildiBuTur=[0,0,0,0],CEZ=[0,0,0,0],elNo=0,dagitan=O.rast(4),el,yer,ort,atik,gos,ok,sira,hal,masa,acti,acTur,tur,yandan,ilkAt,mesaj='',msure=0,tut=null,anim=[],saat=0,sonuc=null,DUG=[],SETK=[];
@@ -274,5 +274,5 @@ basla:function(a){
     if(yz){x.font='600 20px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='center';var w=x.measureText(yz).width+44;x.fillStyle='rgba(8,22,14,.82)';O.kutu(x,W/2-w/2,470,w,40,20);x.fill();x.fillStyle='#fff6e0';x.fillText(yz,W/2,497);}
   });
   yeniEl();
-}});
+}};
 })();

@@ -62,6 +62,18 @@ O.ekle({id:'okey',ad:'Okey',tur:'kart',renk:'#2f6b4f',
 nasil:'Ortadaki desteden ya da soldakinin attığı taştan birini al, ıstakandan bir taşı sağa at. Taşları sürükleyerek diz. Eli bitirmek için son taşı ortadaki desteye bırak.',
 ikon:'<rect x="6" y="54" width="88" height="30" rx="4" fill="#7a4a24"/><g><rect x="14" y="20" width="20" height="30" rx="3" fill="#f6efdf"/><rect x="40" y="20" width="20" height="30" rx="3" fill="#f6efdf"/><rect x="66" y="20" width="20" height="30" rx="3" fill="#f6efdf"/></g><g font-family="sans-serif" font-weight="bold" font-size="17" text-anchor="middle"><text x="24" y="41" fill="#c7322a">7</text><text x="50" y="41" fill="#c7322a">8</text><text x="76" y="41" fill="#c7322a">9</text></g>',
 basla:function(a){
+  // Başta oyun türü seçilir: solda normal Okey, sağda 101 Okey
+  var p=O.el('perde',a.kok),k=O.el('sonuc',p,'<h2 style="font-size:2.2rem">Hangi okeyi oynayalım?</h2><p style="margin:.2rem 0 1rem">Üç bilgisayara karşı oynarsın.</p>'),g=O.el('',k);
+  k.style.cssText='padding:1.4rem 1.8rem;width:66rem;max-width:96%';g.style.cssText='display:grid;grid-template-columns:1fr 1fr;width:100%';
+  function tas(n,r){return '<rect x="'+(4+n*24)+'" y="8" width="22" height="32" rx="3" fill="#f6efdf"/><text x="'+(15+n*24)+'" y="31" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle" fill="'+r+'">'+(['7','8','9','10','11','12','13'][n+(r==='#1f6fc0'?3:0)])+'</text>';}
+  [['Okey','14 taşı seri ve çiftlerle diz, son taşı ortaya bırakıp bitir. 20 puandan düşülerek oynanır.','#2f6b4f','#c7322a',function(){okey(a);}],
+   ['101 Okey','Setlerinle en az 101 sayı ya da 5 çift açıp yere indir, taş işle. 5 el sonunda en az cezası olan kazanır.','#6b3f8a','#1f6fc0',function(){var y=document.querySelector('#ust .ad p')||document.querySelector('.ad p');if(y)y.textContent=O.okey101.nasil;O.okey101.basla(a);}]].forEach(function(q){
+    var c=O.el('',g,'<svg viewBox="0 0 100 48" style="width:13rem;height:auto;display:block;margin:0 auto .6rem">'+tas(0,q[3])+tas(1,q[3])+tas(2,q[3])+tas(3,q[3])+'</svg><b style="display:block;font-size:2.1rem;color:#ffd24a;margin-bottom:.4rem">'+q[0]+'</b><span style="display:block;font-size:1.3rem;color:#c5d2dc;line-height:1.4;min-height:5.6rem">'+q[1]+'</span>');
+    c.style.cssText='display:flex;flex-direction:column;align-items:center;margin:.4rem;padding:1.2rem 1rem 1.4rem;border-radius:1rem;background:#1c2a36;border:.2rem solid '+q[2]+';text-align:center;cursor:pointer';
+    var d=O.el('dugme ana',c,'<span>Oyna</span>');d.style.cssText='margin:.8rem auto 0;display:inline-flex';
+    O.dokun(c,function(){O.ses('tik');p.remove();q[4]();});});
+}});
+function okey(a){
   var W=1280,H=780,TW=62,TH=86,SX=(W-15*(TW+5))/2,SY=[H-196,H-100],AD=['Sen','Sağ','Karşı','Sol'];
   var P=[20,20,20,20],dagitan=O.rast(4),el,yer,ort,atik,gos,ok,sira,hal,ilkTur,mesaj='',msure=0,tut=null,son=null,anim=[],saat=0,bitti=false,acikEl=null;
   function msj(t,s){mesaj=t;msure=s||2.2;}
@@ -235,5 +247,5 @@ basla:function(a){
     if(yz){x.font='600 21px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='center';var w=x.measureText(yz).width+44;x.fillStyle='rgba(8,22,14,.75)';O.kutu(x,W/2-w/2,186,w,42,21);x.fill();x.fillStyle='#fff6e0';x.fillText(yz,W/2,214);}
   });
   yeniEl();
-}});
+}
 })();

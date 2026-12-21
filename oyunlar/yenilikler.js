@@ -1,6 +1,17 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. Her güncellemede başa bir madde eklenir; "g" görülen tarihtir. */
 window.PARDUS_YENILIK=[
 {g:'21 Aralık 2026',l:[
+  'Okey ve 101 Okey tek oyunda; başta hangisini oynayacağını seçersin.',
+  'Tank Düellosu\'nda çok daha geniş arazi, tanka kayan kamera ve küçük harita; paraşütle can ve silah kutuları düşer, ağır, üçlü ve misket mermi.',
+  'Mini Golf\'te daha büyük parkurlar; kamera sıradaki topa kayar, köşede küçük harita var. Hızlı gelen top da deliğe girer.',
+  'Araba Yarışı yenilendi: arkadan bakışla düz yol, daha sade ve göz yormayan görünüm.',
+  'Hafıza Kartları ve Reversi\'deki görünmeme hatası düzeldi.',
+  'Uzay Savaşı\'nda hasar alınca atış gücü düşmüyor, gemi yukarı da çıkabiliyor.',
+  'Renk Seli\'nde yeni renkler, ele geçen bölge daha belirgin. Meyve Birleştir\'de erik geldi.',
+  'Yılan daha sakin; zorlaştıkça tahtaya kayalar konur. Park Kurtarma ve Mücevher\'de zorluk tahta boyutuyla değişir.',
+  'Bilardoda düzen sadeleşti, en sert vuruş biraz yumuşadı. Tuğla Kırma\'da top raketten ayna gibi seker.'
+]},
+{g:'21 Aralık 2026',l:[
   'Yeni oyun: 101 Okey. Üç bilgisayara karşı, 101 ile ya da çiftle el açma, işleme ve cezalar.',
   'Pencereler yine eski boyutlarında; ekrana sığmazsa kaydırmak yerine küçülür.',
   'Düğmeler biraz küçüldü.',

@@ -87,7 +87,7 @@ basla:function(a){
       var h=hiz(),s=Math.hypot(t.u,t.v)||1;t.u*=h/s;t.v*=h/s;if(Math.abs(t.v)<h*.16)t.v=(t.v<0?-1:1)*h*.18; // yatayda takılmasın
       t.x+=t.u*d;t.y+=t.v*d;O.donM(t.m,-t.v/14*d,t.u/14*d,0);
       if(t.x<9){t.x=9;t.u=Math.abs(t.u);O.nota(300,.03);}if(t.x>W-9){t.x=W-9;t.u=-Math.abs(t.u);O.nota(300,.03);}if(t.y<9){t.y=9;t.v=Math.abs(t.v);}
-      if(t.v>0&&t.y>RY-9&&t.y<RY+16&&Math.abs(t.x-r.x)<r.g/2+12){var k=(t.x-r.x)/(r.g/2)*1.05;t.u=Math.sin(k)*h;t.v=-Math.cos(k)*h;t.y=RY-9;O.nota(380,.06);}
+      if(t.v>0&&t.y>RY-9&&t.y<RY+16&&Math.abs(t.x-r.x)<r.g/2+12){var k=Math.atan2(t.u,Math.abs(t.v))+(Math.random()-.5)*.05;if(Math.abs(k)<.14)k=(k<0||k===0&&Math.random()<.5?-1:1)*.14;k=Math.max(-1.15,Math.min(1.15,k));t.u=Math.sin(k)*h;t.v=-Math.cos(k)*h;t.y=RY-9;O.nota(380,.06);}
       for(var i=0;i<tg.length;i++){var b=tg[i];
         if(t.x>b.x-8&&t.x<b.x+74&&t.y>b.y-8&&t.y<b.y+34){
           if(ates>0&&b.t!=='#'){vur(b,true);break;}

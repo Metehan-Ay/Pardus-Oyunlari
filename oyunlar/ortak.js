@@ -379,7 +379,7 @@ function Api(o,z,iki,durum){
   };
   a.tuval=function(w,h,fn,ciz){
     var c=document.createElement('canvas'),x=c.getContext('2d');orta.appendChild(c);
-    if(w/h>1.15&&!kok.querySelector('.cevir')){var cv=O.el('cevir',kok,O.svg('<rect x="34" y="14" width="32" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="58" width="56" height="32" rx="6" fill="currentColor" opacity=".9"/><path d="M80 30a26 26 0 0 0-14-14" fill="none" stroke="#ffb41f" stroke-width="6" stroke-linecap="round"/><path d="M84 22l-3 12-10-6z" fill="#ffb41f"/>')+'<b>Telefonu yan çevir</b><span>Bu oyun yatay ekranda daha büyük görünür. Kapatmak için dokun.</span>');O.dokun(cv,function(){cv.remove();});} // dikey telefonda geniş oyunc.style.borderRadius='.7rem';c.style.boxShadow='0 .5rem 1.6rem rgba(0,0,0,.5)';
+    if(w/h>1.15&&!kok.querySelector('.yatir')){var cv=O.el('yatir',kok,O.svg('<rect x="34" y="14" width="32" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="58" width="56" height="32" rx="6" fill="currentColor" opacity=".9"/><path d="M80 30a26 26 0 0 0-14-14" fill="none" stroke="#ffb41f" stroke-width="6" stroke-linecap="round"/><path d="M84 22l-3 12-10-6z" fill="#ffb41f"/>')+'<b>Telefonu yan çevir</b><span>Bu oyun yatay ekranda daha büyük görünür. Kapatmak için dokun.</span>');O.dokun(cv,function(){cv.remove();});} // dikey telefonda geniş oyunc.style.borderRadius='.7rem';c.style.boxShadow='0 .5rem 1.6rem rgba(0,0,0,.5)';
     x.en=w;
     a.boyut(function(){
       var b=Math.min(orta.clientWidth/w,orta.clientHeight/h),gw=Math.floor(w*b),gh=Math.floor(h*b),r=Math.min(window.devicePixelRatio||1,2100/gw)*Math.max(.6,O.kalite);
