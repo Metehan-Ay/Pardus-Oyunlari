@@ -103,7 +103,7 @@ function parkur(z,no){
   return{cam:cam,sabit:sabit,kutu:[x0,y0,x1,y1],yol:yol,hucre:hucre,duvar:duvar,takoz:takoz,ozel:ozel,tee:bas,delik:delik,par:par,sus:sus,tema:tema,son:yol.length-1,gor:[gx0,gy0,gx1,gy1]};
 }
 O.ekle({id:'golf',ad:'Mini Golf',tur:'hareket',iki:true,ikiZor:true,kisi:6,renk:'#2f7a43',
-nasil:'Parmağını topun ters yönüne çek ve bırak: ne kadar çekersen o kadar sert vurur. Dokuz deliği en az vuruşla bitir.',
+nasil:'Topu tut, ters yöne çek ve bırak: ne kadar çekersen o kadar sert vurur. Boş yeri sürükleyince kamera kayar. Dokuz deliği en az vuruşla bitir.',
 ikon:'<defs><radialGradient id="gfb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c2c9"/></radialGradient></defs><ellipse cx="50" cy="74" rx="40" ry="15" fill="#2f8a4a"/><ellipse cx="60" cy="74" rx="9" ry="4" fill="#0c140e"/><path d="M60 74V16" stroke="#e9edf0" stroke-width="2.6"/><path d="M61 16l22 7-22 8z" fill="#d94a3a"/><circle cx="31" cy="67" r="8" fill="url(#gfb)"/>',
 basla:function(a){
   var KISI=a.kisi,no=0,P=null,toplar=[],sira=0,kart=O.dizi(KISI,function(){return[];}),pars=[],hal='bekle',cek=null,saat=0,mesaj='',mt=0,pc=O.parca(),onur=O.dizi(KISI,function(i){return i;});
@@ -111,19 +111,24 @@ basla:function(a){
   function np(X,Y,b){var c=P.cam;return a.nokta(x,X*c.s+c.x,Y*c.s+c.y,(b||50)*c.s);}
   function rgb(c,t,al){return 'rgba('+M.round(M.min(255,c[0]*t))+','+M.round(M.min(255,c[1]*t))+','+M.round(M.min(255,c[2]*t))+','+(al===undefined?1:al)+')';}
   // Kamera: büyük parkurda sıradaki topa yumuşakça kayar, kayarken vuruş alınmaz; köşedeki küçük haritaya dokununca oraya bakılır
-  var pan=null,panTut=false,kayiyor=false,mini=null;
+  var pan=null,panTut=false,kayiyor=false,mini=null,kay=null;
   function icMini(X,Y){return mini&&X>mini.x-8&&X<mini.x+mini.w+8&&Y>mini.y-8&&Y<mini.y+mini.h+8;}
   function panaGit(X,Y){var k=P.kutu;pan=[k[0]+M.max(0,M.min(mini.w,X-mini.x))/mini.s,k[1]+M.max(0,M.min(mini.h,Y-mini.y))/mini.s];}
   function odak(){if(pan)return pan;var b=toplar[sira];return b.yer||b.goster?[b.x,b.y]:P.tee;}
   function kamera(d){
     if(P.sabit){kayiyor=false;return;}var c=P.cam,f=odak(),G=P.gor,s=c.s,vw=W/s,vh=H/s;
     var fx=M.max(G[0]+vw/2,M.min(G[2]-vw/2,f[0])),fy=M.max(G[1]+vh/2,M.min(G[3]-vh/2,f[1])),tx=W/2-fx*s,ty=H/2-fy*s,k=1-M.exp(-d*(hal==='gidiyor'?5:3.2));
-    kayiyor=!pan&&M.hypot(tx-c.x,ty-c.y)>18;c.x+=(tx-c.x)*k;c.y+=(ty-c.y)*k;
+    if(kay&&pan)k=1;kayiyor=!pan&&M.hypot(tx-c.x,ty-c.y)>18;c.x+=(tx-c.x)*k;c.y+=(ty-c.y)*k;
   }
   var x=a.tuval(W,H,function(X,Y){
     if(icMini(X,Y)){panTut=true;panaGit(X,Y);O.ses('tik');return;}
-    if(hal!=='nisan'||kayiyor)return;cek={x:X,y:Y,X:X,Y:Y};}); // kamera başka yere bakarken de vurulabilir
-  x.sur=function(t,X,Y){if(panTut){panaGit(X,Y);if(t===2)panTut=false;return;}if(!cek)return;cek.X=X;cek.Y=Y;if(t===2){var g=guc();cek=null;if(g.g<.04)return;vur(g);}};
+    // Topu tutup çekince vuruş; başka bir yeri sürükleyince kamera kayar
+    var b=toplar[sira],c=P.cam,bx=b.x*c.s+c.x,by=b.y*c.s+c.y;
+    if(hal==='nisan'&&!kayiyor&&M.hypot(X-bx,Y-by)<70){cek={x:X,y:Y,X:X,Y:Y};return;}
+    if(!P.sabit)kay={X:X,Y:Y,cx:(W/2-c.x)/c.s,cy:(H/2-c.y)/c.s};});
+  x.sur=function(t,X,Y){if(panTut){panaGit(X,Y);if(t===2)panTut=false;return;}
+    if(kay){var G=P.gor,s=P.cam.s,vw=W/s/2,vh=H/s/2;pan=[M.max(G[0]+vw,M.min(G[2]-vw,kay.cx-(X-kay.X)/s)),M.max(G[1]+vh,M.min(G[3]-vh,kay.cy-(Y-kay.Y)/s))];if(t===2)kay=null;return;}
+    if(!cek)return;cek.X=X;cek.Y=Y;if(t===2){var g=guc();cek=null;if(g.g<.04)return;vur(g);}};
   function guc(){var dx=cek.x-cek.X,dy=cek.y-cek.Y,l=M.hypot(dx,dy),g=M.min(1,l/180);return{g:g,a:M.atan2(dy,dx),v:25+M.pow(g,1.3)*(MAXV-25)};}
   function vur(g){
     pan=null;var b=toplar[sira];b.u=M.cos(g.a)*g.v;b.v=M.sin(g.a)*g.v;b.yer=true;
