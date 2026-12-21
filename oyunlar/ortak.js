@@ -107,12 +107,28 @@ var S={
   tam:'<path d="M10 36V10h26M64 10h26v26M90 64v26H64M36 90H10V64" fill="none" stroke="currentColor" stroke-width="11"/>',
   kucul:'<path d="M36 8v28H8M92 36H64V8M64 92V64h28M8 64h28v28" fill="none" stroke="currentColor" stroke-width="11"/>'
 };
+// Son sürüm açılır; eskiler düğmeyle sırayla gösterilir
 function yenilikPencere(){
-  var p=O.el('perde',document.body),k=O.el('sonuc yenilik',p),h='<h2>Yenilikler</h2><div class="yliste">';
-  window.PARDUS_YENILIK.forEach(function(s){h+='<h3>'+s.g+'</h3><ul>'+s.l.map(function(m){return '<li>'+m+'</li>';}).join('')+'</ul>';});
-  k.innerHTML=h+'</div>';var d=O.el('dugme ana',k,'<span>Kapat</span>');O.dokun(d,function(){O.ses('tik');p.remove();});
-  O.dokun(p,function(e){if(e&&e.target===p)p.remove();});
+  var p=O.el('perde',document.body),k=O.el('sonuc yenilik',p),Y=window.PARDUS_YENILIK,i=0;
+  function goster(){
+    var s=Y[i];k.innerHTML='<h2>Yenilikler</h2><div class="yliste"><h3>'+s.g+(i?'':' · son sürüm')+'</h3><ul>'+s.l.map(function(m){return '<li>'+m+'</li>';}).join('')+'</ul></div>';
+    var d=O.el('ysayfa',k);
+    if(i>0){var y=O.el('dugme',d,'<span>Daha yeni</span>');O.dokun(y,function(){O.ses('tik');i--;goster();});}
+    if(i<Y.length-1){var e=O.el('dugme',d,'<span>Eski sürümler</span>');O.dokun(e,function(){O.ses('tik');i++;goster();});}
+    var c=O.el('dugme ana',d,'<span>Kapat</span>');O.dokun(c,function(){O.ses('tik');p.remove();});
+  }
+  goster();O.dokun(p,function(e){if(e&&e.target===p)p.remove();});
 }
+/* Pencere ekrana sığmazsa kaydırma çubuğu yerine bütün olarak küçülür; büyük ekranda olduğu gibi kalır */
+function sonucSigdir(){
+  // Pencere ortalandığı alandan taşabilir (ilk sürümdeki gibi); yalnız ekranın kendisine sığmazsa küçülür
+  [].forEach.call(document.querySelectorAll('.sonuc'),function(k){var p=k.parentNode;if(!p||!p.clientHeight)return;k.style.scale='';
+    var r=p.getBoundingClientRect(),cy=r.top+r.height/2,cx=r.left+r.width/2,yh=2*Math.min(cy,innerHeight-cy)*.97,yw=2*Math.min(cx,innerWidth-cx)*.97;
+    var s=Math.min(1,yh/k.offsetHeight,yw/k.offsetWidth);if(s<.999)k.style.scale=s;});
+}
+var sonucBek=0;function sonucSonra(){if(sonucBek)return;sonucBek=requestAnimationFrame(function(){sonucBek=0;sonucSigdir();});}
+if(window.MutationObserver)new MutationObserver(function(l){for(var i=0;i<l.length;i++){var t=l[i].target;if(t.closest?t.closest('.perde'):1){sonucSonra();return;}if(l[i].addedNodes.length)for(var j=0;j<l[i].addedNodes.length;j++){var n=l[i].addedNodes[j];if(n.classList&&n.classList.contains('perde')){sonucSonra();return;}}}}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',sonucSonra);
 O.ok=function(aci){return O.svg('<path d="M50 12L90 58H64V88H36V58H10z" fill="currentColor" transform="rotate('+aci+' 50 50)"/>');};
 
 function dugme(ata,simge,yazi,fn,sinif){
@@ -147,11 +163,11 @@ function genelDugmeler(ata){
   });
 }
 
-function birim(){var w=window.innerWidth,h=window.innerHeight;var k=navigator.maxTouchPoints>0||'ontouchstart' in window?1:.8;document.documentElement.style.fontSize=2*k*Math.min(h/100,w/(w>h?150:62))+'px';}
+function birim(){var w=window.innerWidth,h=window.innerHeight;document.documentElement.style.fontSize=2*Math.min(h/100,w/(w>h?150:62))+'px';}
 birim();
 // Alt çubuk sığmazsa düğmeler orantılı küçülür; en küçükte bile sığmazsa iki satıra iner
 function cubukSigdir(){
-  var c=cubuk,ic=c.children,f=1;if(!ic.length)return;c.classList.remove('sigmaz');
+  var c=cubuk,ic=c.children,f=.9;if(!ic.length)return;c.classList.remove('sigmaz');
   function tasar(){var g=0;for(var i=0;i<ic.length;i++)g+=ic[i].offsetWidth;return g>c.clientWidth-c.offsetHeight*.15;}
   c.style.fontSize='';var en=Math.max(.3,(innerWidth<600?8:11)/(parseFloat(document.documentElement.style.fontSize)||16));while(tasar()&&f>en){f-=.04;c.style.fontSize=f+'rem';}
   if(tasar())c.classList.add('sigmaz');
@@ -232,10 +248,10 @@ function rekorTablo(k,yeni,yerel,en){
   return '<ol class="rekorlar">'+l.map(function(q,i){return i<en||i===yeni?'<li class="'+(i===yeni?'yeni':q.s&&q.s===b?'biz':'')+'"><b>'+(i+1)+'</b><span>'+(q.a||'isimsiz')+'</span>'+(q.s?'<u>'+q.s+'</u>':'')+'<i>'+q.p+'</i></li>':'';}).join('')+'</ol>';
 }
 function isimSor(r,fn){
-  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<h2>'+(r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'En iyi sonuç!')+'</h2><p>Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz (en az 3 harf).</p>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
+  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<h2>'+(r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'Sonucunu kaydet')+'</h2><p>Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz.</p>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
   setTimeout(function(){hazir=true;},350);
   try{l=JSON.parse(oku('isimler'))||[];}catch(e){}if(!Array.isArray(l))l=[];
-  function goster(){kt.textContent=ad||' ';kt.className='isimkutu'+(ad?'':' bos');var t=ad.length>2;kd.className='dugme'+(t?' ana':'');kd.style.opacity=t?1:.5;}
+  function goster(){kt.textContent=ad||'En az 3 harf';kt.className='isimkutu'+(ad?'':' bos');var t=ad.length>2;kd.className='dugme'+(t?' ana':'');kd.style.opacity=t?1:.5;}
   function bit(kaydet){
     if(!hazir)return;if(!kaydet){O.ses('tik');p.remove();fn();return;}if(ad.length<3){O.ses('kotu');return;}
     if(O.kotuAd&&O.kotuAd(ad)){O.ses('kotu');ad='';goster();kt.textContent='Başka ad yaz';return;}
@@ -393,7 +409,7 @@ function Api(o,z,iki,durum){
     var k=anahtar||o.id+'.'+z,l=O.rekorlar(k),n,g=99;puan=+puan;
     function yer(l){var n=0;while(n<l.length&&(kucukIyi?l[n].p<=puan:l[n].p>=puan))n++;return n;}
     n=yer(l);if(ortak()){l=O.ag.liste(k);g=yer(l);}
-    rek={k:k,p:puan,n:n,g:g,y:!!kucukIyi,girer:(n<5||g<10)&&(kucukIyi||puan>0)};
+    rek={k:k,p:puan,n:n,g:g,y:!!kucukIyi,girer:!!(kucukIyi||puan>0)};
     return (g<99?g:n)===0&&l.length&&rek.girer?'Yeni rekor!':l.length?'Rekor: '+l[0].p+(l[0].a?' ('+l[0].a+(l[0].s?', '+l[0].s:'')+')':''):'';
   };
   function konfeti(){
@@ -486,7 +502,7 @@ function Api(o,z,iki,durum){
   a.bittiMi=function(){return bittiMi;};
   a.bitti=function(baslik,alt,iyi,bekle,ek){ // ek: Menü yerine konan düğmeler, [[yazı,işlev]]
     if(bittiMi)return;bittiMi=true;
-    O.ses(iyi?'kazan':'bitti');if(iyi)konfeti();
+    O.ses(iyi?'kazan':'bitti');
     // Beklemeli açılır ki hızlı dokunuşlar yanlışlıkla düğmeye denk gelmesin.
     a.sure(function(){if(rek&&rek.girer)isimSor(rek,sonuc);else sonuc();},bekle||900);
     function sonuc(yeni){

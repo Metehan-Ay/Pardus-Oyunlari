@@ -1,6 +1,14 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. Her güncellemede başa bir madde eklenir; "g" görülen tarihtir. */
 window.PARDUS_YENILIK=[
 {g:'21 Aralık 2026',l:[
+  'Yeni oyun: 101 Okey. Üç bilgisayara karşı, 101 ile ya da çiftle el açma, işleme ve cezalar.',
+  'Pencereler yine eski boyutlarında; ekrana sığmazsa kaydırmak yerine küçülür.',
+  'Düğmeler biraz küçüldü.',
+  'Yenilikler artık son sürümü gösteriyor, eskiler düğmeyle açılıyor.',
+  'Oyun bitince her oyuncu adını yazıp sonucunu kaydedebilir.',
+  'Mini Golf\'te dönen değirmen duran topu itiyor, dik eğimde top kayıyor.'
+]},
+{g:'21 Aralık 2026',l:[
   'Yeni oyun: Mini Golf. Her delik yeniden kurulur; 1-6 kişi sırayla oynar, toplar birbirine çarpar.',
   'Yeni oyun: Resimli Bulmaca. Çözülen resim kendi renkleriyle ortaya çıkar.',
   'Yeni oyunlar: Tavla ve Okey.',
