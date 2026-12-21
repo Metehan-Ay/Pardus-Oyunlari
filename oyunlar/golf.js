@@ -122,11 +122,11 @@ basla:function(a){
   }
   var x=a.tuval(W,H,function(X,Y){
     if(icMini(X,Y)){panTut=true;panaGit(X,Y);O.ses('tik');return;}
-    if(hal!=='nisan')return;if(pan){pan=null;return;}if(kayiyor)return;cek={x:X,y:Y,X:X,Y:Y};});
+    if(hal!=='nisan'||kayiyor)return;cek={x:X,y:Y,X:X,Y:Y};}); // kamera başka yere bakarken de vurulabilir
   x.sur=function(t,X,Y){if(panTut){panaGit(X,Y);if(t===2)panTut=false;return;}if(!cek)return;cek.X=X;cek.Y=Y;if(t===2){var g=guc();cek=null;if(g.g<.04)return;vur(g);}};
   function guc(){var dx=cek.x-cek.X,dy=cek.y-cek.Y,l=M.hypot(dx,dy),g=M.min(1,l/180);return{g:g,a:M.atan2(dy,dx),v:25+M.pow(g,1.3)*(MAXV-25)};}
   function vur(g){
-    var b=toplar[sira];b.u=M.cos(g.a)*g.v;b.v=M.sin(g.a)*g.v;b.yer=true;
+    pan=null;var b=toplar[sira];b.u=M.cos(g.a)*g.v;b.v=M.sin(g.a)*g.v;b.yer=true;
     toplar.forEach(function(o){o.once={x:o.x,y:o.y};o.dur=false;o.itik=false;});b.vurus++;hal='gidiyor';
     O.nota(1900,.018);O.gurultu(.035,2600,.18+g.g*.35);yaz();
   }
