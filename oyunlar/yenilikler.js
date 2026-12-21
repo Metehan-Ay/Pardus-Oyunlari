@@ -3,6 +3,9 @@ window.PARDUS_YENILIK=[
 {g:'21 Aralık 2026',l:[
   'Yeni oyun: Mini Golf. Her delik yeniden kurulur; 1-6 kişi sırayla oynar, toplar birbirine çarpar.',
   'Yeni oyun: Resimli Bulmaca. Çözülen resim kendi renkleriyle ortaya çıkar.',
+  'Yeni oyunlar: Tavla ve Okey.',
+  'Uzay Savaşı\'nda yeni düşmanlar, ana gemiler, göktaşı yağmuru ve yeni ödüller.',
+  'Top Yağmuru\'nda ışın halkaları ve altın tuğlalar; Tuğla Kırma\'da yeni bölümler.',
   'Penaltıda kaleci daha gerçekçi kurtarıyor.'
 ]},
 {g:'17 Aralık 2026',l:[
