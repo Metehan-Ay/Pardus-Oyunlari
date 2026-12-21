@@ -7,7 +7,7 @@ window.PARDUS_LISTE=[
 'savunma-cekirdek','savunma-cizim','savunma','uzay','bilardo','golf','tank','penalti','okcu',
 'madenci','pars','karsiya','tugla','blok','yilan','kus','kule',
 'satranc-motor','satranc-bulmaca','satranc','dama','tavla','mangala','kizma','dortlu','reversi',
-'noktakutu','xox','pisti','solitaire','kelime-liste','kelime','kelimeavi','bilgi-soru',
+'noktakutu','xox','pisti','okey','solitaire','kelime-liste','kelime','kelimeavi','bilgi-soru',
 'bilgi','park','mucevher','tup','boru','labirent','sudoku','resim','mayin',
 '2048','hafiza','renksirasi','kaydirma','renkseli','isik','patlat'
 ];
