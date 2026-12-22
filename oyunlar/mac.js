@@ -6,10 +6,10 @@
 (function(){
 if(!O.ag)return;
 var M=Math,I=O.ag.ic,DAVET=3e5,GUNU=864e5;
-var OYUN='satranc dama tavla okey mangala dortlu reversi noktakutu xox'.split(' '),COK={okey:4}; // sıra değişmez, sona eklenir: sonuç kaydında sıra numarası durur
+var OYUN='satranc dama tavla okey mangala dortlu reversi noktakutu xox okey101'.split(' '),COK={okey:4,okey101:4}; // sıra değişmez, sona eklenir: sonuç kaydında sıra numarası durur
 var K={},AC={},izin=null,canliT=0,es=null,acik=null,gordum={},gecici=null,ilk=true,secO='satranc',secS=[];
 function ben(){return O.ag.sinif();}
-function oyunu(id){return O.oyunlar.filter(function(o){return o.id===id;})[0];}
+function oyunu(id){if(id==='okey101')return O.okey101.oyun;return O.oyunlar.filter(function(o){return o.id===id;})[0];}
 function sinifMi(s){return /^(9|10|11|12)-[A-Z]$/.test(s);}
 function coz(id,q){ // başka tahtadan gelen kayıt: biçimi tutmayan alınmaz
   if(!q||OYUN.indexOf(q.o)<0||!sinifMi(q.a)||!sinifMi(q.b))return null;var h;try{h=JSON.parse(q.h);}catch(e){return null;}
@@ -255,7 +255,7 @@ function pencere(){
     var cok=COK[secO],SI=I.siniflar(),l=[],s;for(s in SI)if(s!==ben())l.push(s);for(s in AC)if(s!==ben()&&sinifMi(s)&&l.indexOf(s)<0)l.push(s);
     l.sort(function(x,y){return (durumu(y)?1:0)-(durumu(x)?1:0)||(x<y?-1:1);});l=l.slice(0,8);secS=secS.filter(durumu);if(!cok)secS=secS.slice(0,1);
     sol.innerHTML='<h2>Başka sınıfla oyna</h2>';var g=O.el('macoyun',sol);
-    OYUN.forEach(function(id){var o=oyunu(id),e=O.el(id===secO?'sec':'',g,'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><span>'+o.ad+'</span>');O.dokun(e,function(){O.ses('tik');secO=id;ciz();});});
+    OYUN.slice().sort(function(x,y){return (x==='okey101'?3.5:OYUN.indexOf(x))-(y==='okey101'?3.5:OYUN.indexOf(y));}).forEach(function(id){var o=oyunu(id),e=O.el(id===secO?'sec':'',g,'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><span>'+o.ad+'</span>');O.dokun(e,function(){O.ses('tik');secO=id;ciz();});});
     O.el('macbas',sol,cok?'En çok 3 sınıf seç, boş yerlere bilgisayar oturur':'Hangi sınıfla?');var c=O.el('macsinif',sol);
     if(!l.length)c.innerHTML='<p>Henüz başka sınıf yok.</p>';
     l.forEach(function(s){var d=durumu(s),e=O.el((secS.indexOf(s)>=0?'sec':'')+(d?'':' kapali'),c,'<div class="arma">'+O.profil.arma(s)+'</div><span>'+s+'<small>'+(d?'Açık':'Kapalı')+'</small></span>'+skor(s));

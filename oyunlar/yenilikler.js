@@ -3,7 +3,7 @@
 window.PARDUS_YENILIK=[
 {g:'23 Aralık 2026',b:'Sınıflar arası maç',l:[
   'Başka sınıfla canlı maç yapabilirsin. Alttaki zile dokun, oyunu ve sınıfı seç, daveti gönder.',
-  'Satranç, dama, tavla, okey, mangala, dörtlü bağla, reversi, nokta kutu ve XOX oynanır. Okeye en çok dört sınıf oturur, boş yerlere bilgisayar geçer.',
+  'Satranç, dama, tavla, okey, 101 Okey, mangala, dörtlü bağla, reversi, nokta kutu ve XOX oynanır. İki okeye de en çok dört sınıf oturur, boş yerlere bilgisayar geçer.',
   'Çıkan ya da bağlantısı kopan sınıfın yerine 20 saniye sonra bilgisayar oynar. Dönünce maç kaldığı yerden sürer.',
   'Sonuçlar sınıf profiline işlenir.'
 ]},
