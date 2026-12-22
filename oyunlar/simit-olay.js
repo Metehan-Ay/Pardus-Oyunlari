@@ -124,7 +124,7 @@ function kese(s,h){var r=Math.random();
 var AD={u:'Üretim',d:'Dokunuş',a:'Altın simit'};
 function sayi(c){return (Math.round(c*10)/10+'').replace('.',',');}
 // Etkinin ekranda görünen kısa adı
-O.simitEtkiAd=function(e){return e.k==='f'?'Yapılar %'+Math.round((1-e.c)*100)+' ucuz':(e.k==='y'?E.YAPI[e.i]:AD[e.k])+(e.c<1?' yavaş':' ×'+sayi(e.c));};
+O.simitEtkiAd=function(e){return e.k==='b'?'Yetişme Bonusu ×'+e.c:e.k==='f'?'Yapılar %'+Math.round((1-e.c)*100)+' ucuz':(e.k==='y'?E.YAPI[e.i]:AD[e.k])+(e.c<1?' yavaş':' ×'+sayi(e.c));};
 
 /* Seçenek simgeleri, 64×64 */
 function cz(x,n,f,w){x.beginPath();n.forEach(function(p,i){x[i?'lineTo':'moveTo'](p[0],p[1]);});if(f){x.closePath();x.fillStyle=f;x.fill();}x.lineWidth=w||2.6;x.stroke();}

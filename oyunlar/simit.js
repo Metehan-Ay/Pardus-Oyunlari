@@ -12,14 +12,16 @@ basla:function(a){
   var s=null,yeniS=false;try{s=JSON.parse(O.oku('simit'));}catch(e){}
   if(!E.gecerli(s))s=E.yeni(Date.now());else if(s.omur===undefined)yeniS=true;
   s=E.tamamla(s);
+  // Yetişme Bonusu: 11-E tahtasına bir kez. Süre kayıtta durur, yalnız fırın açık ve uyanıkken azalır.
+  if(!s.yetis&&O.ag&&O.ag.sinif()==='11-E'){s.yetis=1;s.etk.push({k:'b',c:2,t:1500});}
   function kaydet(){O.yaz('simit',JSON.stringify(s));}
   var gec=Date.now()-s.son,kaz=E.ilerle(s,Date.now()),bit0=E.tarifBak(s,Date.now()),dolu=E.durum(s,Date.now())===2,insB=E.insBak(s,Date.now());s.el=Date.now();E.gunBak(s,s.el);E.basarimBak(s);
   function yuzde(k){return '%'+Math.round(k*100);}
   if(yeniS)O.bilgi('Fırın büyüdü!','Yeni yapılar, tarifler, günlük siparişler, devir ve efsane simitler geldi. Kaydın olduğu gibi duruyor.<br><br>Artık 10 dakika dokunmazsan fırın uykuya geçer ve '+yuzde(E.uykuHiz(s))+' hızla pişirir. Ambar '+E.ambar(s)+' saatte dolar.'+(gec>3e5&&kaz>0?'<br><br>Sen yokken <b>'+yz(kaz)+'</b> simit pişti.':''),'Başla');
   else if(gec>3e5&&kaz>0)O.bilgi('Fırın çalışmaya devam etti','Sen yokken <b>'+yz(kaz)+'</b> simit pişti ('+yuzde(E.uykuHiz(s))+' hızla).'+(bit0?'<br>Yeni tarif hazır: <b>'+E.tarifAd(s.tar-1)+'</b>':'')+(insB>=0?'<br>İnşaat bitti: <b>'+E.SEVIYE[s.sev[insB]-1].ad+' '+YAPI[insB]+'</b>':'')+(dolu?'<br>Ambar doldu.':''),'Harika');
   var W=1000,H=640,SX=215,SY=335,SR=142,bas=0,t=0,art=[],dus=[],alt=null,altS=45+O.rast(50),akin=0,ber=0,cos=0,cosI=0,kay=0,enKay=0,sy=0,gosP=s.para,isi=0,isiS=0,kiz=0,yedi=0,yagS=0,yagA=0,yag=[],yagm=0,sim=0,olS=0,olKap=null,esn=0,haber='',hT=0,surum=0,don=0,cok=1,G=0,uyku=0;
-  function gel(){var y=null,c=1;s.etk.forEach(function(e){if(e.k==='y')y=e;else if(e.k==='u')c*=e.c;});return((G+(y?s.adet[y.i]*E.biri(s,y.i,GN)*(y.c-1):0))*(akin>0?7:1)*c+(cos>0&&s.adet[cosI]?s.adet[cosI]*E.biri(s,cosI,GN)*9:0))*(yedi>0?777:1);}
-  function dokunus(){return E.tik(s,G)*(akin>0?7:1)*(ber>0?25:1)*(kiz>0?5:1)*E.etki(s,'d')*(yedi>0?77:1);}
+  function gel(){var y=null,c=1;s.etk.forEach(function(e){if(e.k==='y')y=e;else if(e.k==='u'||e.k==='b')c*=e.c;});return((G+(y?s.adet[y.i]*E.biri(s,y.i,GN)*(y.c-1):0))*(akin>0?7:1)*c+(cos>0&&s.adet[cosI]?s.adet[cosI]*E.biri(s,cosI,GN)*9:0))*(yedi>0?777:1);}
+  function dokunus(){return E.tik(s,G)*(akin>0?7:1)*(ber>0?25:1)*(kiz>0?5:1)*E.etki(s,'d')*E.etki(s,'b')*(yedi>0?77:1);}
   function nk(X,Y,b){return a.nokta(x,X,Y,b);}
   // Çok nadir: yedi saniye boyunca 777 kat
   function yediGel(){if(yedi>0)return;s.yedi++;O.simitKutla(a,{say:[7,77,777],b:'Yedi saniye boyunca bütün üretim!',sure:5.4});a.sure(function(){yedi=7;kaydet();},1500);}

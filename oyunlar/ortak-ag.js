@@ -9,6 +9,11 @@ var OK=window.PARDUS_OKUL;if(OK&&OK.adres&&OK.kod)koy('okul',OK);else OK=al('oku
 var var_=!!(OK&&OK.adres&&OK.kod&&window.fetch),SN=al('sinif',null);
 var sira=al('sira',[]),LI=al('liste',{}),SI=al('siniflar',{}),HA=al('haftalar',{}),oku=al('okundu',0),fark=al('saat',null),haber=[],dinle=[],mesgul=false,bekle=0,hata=false,gonT=0,gonV='';
 if(!Array.isArray(sira))sira=[];
+// Bir kerelik düzeltme: 11-E tahtasında yanlışlıkla 9-E seçilmişti. İlerleme aynen kalır, sonradan 9-E seçen gerçek bir tahtaya dokunmaz.
+if(!al('duzelt1',0)){
+  if(SN==='9-E'){SN='11-E';koy('sinif',SN);sira.forEach(function(q){if(q.v&&q.v.s==='9-E')q.v.s=SN;});koy('sira',sira);delete SI['9-E'];koy('siniflar',SI);}
+  koy('duzelt1',1);
+}
 
 /* ---- İstek ---- */
 function iste(yol,veri,ek){
@@ -76,7 +81,8 @@ function cek(){
   });
 }
 function temiz(s){return String(s||'').replace(/[^0-9A-Z-]/g,'').slice(0,5);}
-function siniflar(v){var y={};for(var k in v||{})if(temiz(k)===k&&v[k])y[k]={sim:+v[k].sim||0,kul:+v[k].kul||0,dal:+v[k].dal||0,t:+v[k].t||0};return y;}
+function siniflar(v){var y={};for(var k in v||{})if(temiz(k)===k&&v[k])y[k]={sim:+v[k].sim||0,kul:+v[k].kul||0,dal:+v[k].dal||0,t:+v[k].t||0};
+  var e=y['9-E'];if(e&&SN!=='9-E'&&!e.sim&&!e.kul&&!e.dal)delete y['9-E'];return y;} // yanlış seçimden kalan boş satır görünmez
 function gecis(e,y){ // sıralamada bizi geçen ya da geçtiğimiz sınıf Simit Fırını'nın haber bandına düşer
   var b=e[SN],c=y[SN];if(!b||!c)return;
   for(var k in y)if(k!==SN&&e[k]){
