@@ -15,6 +15,14 @@ if(!al('duzelt1',0)){
   koy('duzelt1',1);
 }
 
+// Adlar bütün sınıflarda görünür: açık küfür yazılamaz, daha önce yazılmışsa gösterilmez. Harfi yutulmuş (sansürlü) yazımlara karışılmaz.
+var KOTU=/^(AMK|AQ|MK|SIK|SİK|SİKİ|SIKI?M|SİKİ?M|PİÇ|PIC|GÖT|GOT|GÖTÜ[MN]?|OÇ|MAL|MEME|TAŞAK|TASAK|GAVAT|AM[IİC]N|ANAN|YARAĞ[IMN]*|DÖL)$|OROSP|OROSB|S[İI]KT|S[İI]KE[RNYMC]|SİK[İI][ŞSMYNKC]|SIK[İI][ŞSMYK]|SİKLİ|YARRA|YARAK|YARAG|AMINA|AM[ıI]N[AI]K|AMCI|AMC[İI]K|^AMK[^E]|AMK$|ANANI|ANASIN|AVRAD|KAHPE|P[İI]ÇK|P[İI]Ç[İIL]|PEZEVEN|[İI]BNE|GÖTVER|GOTVER|GÖTLE|KALTAK|ŞEREFS|SEREFS|SÜRTÜK|PUŞT|SOKUK|TAŞŞA|PORNO|FUCK|B[İI]TCH|H[İI]TLER/;
+O.kotuAd=function(a){a=String(a).toUpperCase().replace(/[^A-ZÇĞİÖŞÜ]/g,'');return KOTU.test(a)||KOTU.test(a.replace(/(.)\1+/g,'$1'));};
+
+var PR=al('profiller',{}),benim=al('profil',null);
+function temizAd(l){return Array.isArray(l)?l.filter(function(q){return !O.kotuAd(q.a);}):[];}
+delete LI.profil;for(var lk in LI)LI[lk]=temizAd(LI[lk]);sira=sira.filter(function(q){return q&&q.v&&!O.kotuAd(q.v.a);});
+
 /* ---- İstek ---- */
 function iste(yol,veri,ek){
   var k=window.AbortController?new AbortController():null,z=setTimeout(function(){if(k)k.abort();},12000);
@@ -37,6 +45,9 @@ function skor(k,isim,puan,kucuk){
   var v={a:isim,p:puan,s:SN};if(kucuk)v.y=1;
   sira.push({k:k,id:Date.now().toString(36)+M.floor(M.random()*2176782336).toString(36),t:simdi(),v:v,n:0});koy('sira',sira);esitle(true);
 }
+// Profil de aynı yoldan gider: her değişiklik yeni bir kayıttır, en yenisi geçerlidir
+function profilKoy(p,isim){benim={p:p,a:isim};koy('profil',benim);sira=sira.filter(function(q){return q.k!=='profil';});skor('profil',isim,p);}
+function profil(s){return s===SN&&benim||PR[s]||null;}
 
 /* ---- Sınıfın ilerlemesi ---- */
 // Fırının büyümesi katlanarak gider; toplam, "ortalama bir fırın bu kadara kaçıncı günde ulaşır" sorusuna çevrilir. Haftalık puan bu yüzden önde başlayana yaramaz.
@@ -68,7 +79,7 @@ function yerlestir(v,kim){SI[SN]=v[0];if(v[1]){var h=HA[haftaNo()]=HA[haftaNo()]
 /* ---- Eşitleme ---- */
 function kuyruk(){ // sıradakileri birer birer gönderir
   if(!sira.length)return Promise.resolve();var q=sira[0],yol='skor/'+ad(q.k)+'/'+q.id;
-  function cik(){sira=sira.filter(function(r){return r!==q;});LI[ad(q.k)]=diz((LI[ad(q.k)]||[]).concat([{a:q.v.a,p:q.v.p,s:q.v.s,t:q.t,y:q.v.y}]),q.v.y);koy('liste',LI);koy('sira',sira);return kuyruk();}
+  function cik(){sira=sira.filter(function(r){return r!==q;});if(q.k!=='profil')LI[ad(q.k)]=diz((LI[ad(q.k)]||[]).concat([{a:q.v.a,p:q.v.p,s:q.v.s,t:q.t,y:q.v.y}]),q.v.y);koy('liste',LI);koy('sira',sira);return kuyruk();}
   return iste(yol,{a:q.v.a,p:q.v.p,s:q.v.s,y:q.v.y||0,t:{'.sv':'timestamp'}}).then(cik,function(e){
     if(!e.kod||e.kod>=500||e.kod===429)throw e;
     // Reddedildi: ya daha önce ulaştı (kayıt değiştirilemez) ya da geçersiz
@@ -85,8 +96,8 @@ function yukle(){ // kendi sınıfının durumu; cevaptaki zaman sunucu saatini 
 function cek(){
   var no=haftaNo();
   return Promise.all([iste('skor'),iste('sinif'),no===null?null:iste('hafta')]).then(function(r){
-    var y={},k;for(k in r[0]||{}){var l=[],i;for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
-    var es=HA[no]||{};LI=y;SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
+    var y={},k,pr={};for(k in r[0]||{}){var l=[],i;if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
+    var es=HA[no]||{};LI=y;PR=pr;koy('profiller',PR);if(!benim&&PR[SN]){benim={p:PR[SN].p,a:PR[SN].a};koy('profil',benim);}SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
     gecis(es,HA[no]||{});oku=Date.now();koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
   });
 }
@@ -149,7 +160,7 @@ function sinifSor(){
 }
 
 /* ---- Kapışma penceresi ---- */
-var SEK='sim',ZAM='hafta';
+var SEK='sim',ZAM='hafta',GIT=O.svg('<path d="M40 26l24 24-24 24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>');
 function pencere(){
   var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc kapis',p),u=O.el('kapis-ust',k),g=O.el('kapis-govde',k),d=O.el('',k),dg=[];
   function sec(a,m,fn,su){var e=O.el('dugme',a,m);O.dokun(e,function(){O.ses('tik');fn();ciz();});dg.push([e,su]);}
@@ -165,8 +176,9 @@ function pencere(){
     function boy(n){return SEK==='sim'&&!h?gun(n):n;}l.forEach(function(q){en=M.max(en,boy(q.d));});
     function yazi(q){return SEK==='kul'&&!h?q.d+' <small>yıldız</small>':h?q.d+' <small>puan</small>':O.simitYz(q.d)+' <small>simit</small>';}
     g.innerHTML='<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Haftalık puanlar her pazartesi yenilenir')+'</span><i>'+kalan()+' kaldı</i>':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
-      '<ol class="kapisma'+(l.length>6?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<span>'+q.s+(q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i></li>';}).join('')+'</ol>'+
+      '<ol class="kapisma'+(l.length>6?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<div class="arma">'+O.profil.arma(q.s)+'</div><span>'+q.s+(O.profil.ad(q.s)?'<small>'+O.profil.ad(q.s)+'</small>':q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i><div class="git">'+GIT+'</div></li>';}).join('')+'</ol>'+
       (h&&SEK==='sim'&&il[1]&&il[1].l?'<div class="kalem">'+il[1].l.map(function(q){return '<span>'+q[0]+'<b>'+q[1]+'</b></span>';}).join('')+'</div>':'')+'<div class="bagli">'+durumYaz()+'</div>';
+    [].forEach.call(g.querySelectorAll('.kapisma li'),function(e,i){O.dokun(e,function(){O.ses('tik');p.remove();O.profil.pencere(l[i].s,pencere);});});
   }
   O.dokun(O.el('dugme ana',d,'Kapat'),function(){O.ses('tik');p.remove();});
   ciz();dinle.push(ciz);esitle(true);
@@ -176,13 +188,9 @@ function durumYaz(){
   return (hata?'Bağlantı yok. ':'')+'Son güncelleme '+(t.toDateString()===b.toDateString()?s:t.getDate()+'.'+(t.getMonth()+1)+' '+s);
 }
 
-// Adlar artık bütün sınıflarda görünür
-var KOTU=/^(AMK|AQ|MK|SIK|SİK|PİÇ|PIC|GÖT|GOT|OÇ|MAL|İBNE|IBNE|MEME|TAŞAK|TASAK|GAVAT)$|OROSPU|OROSBU|S[İI]KT|S[İI]KER|S[İI]KE[RY]|S[İI]K[İI][ŞSMYN]|YARRA|YARAK|AMINA|AMCIK|ANANI|ANANIN|KAHPE|P[İI]ÇK|P[İI]Ç[İIL]|PEZEVENK|[İI]BNE|GÖTVER|KALTAK|ŞEREFS|SEREFS|PORNO|H[İI]TLER/;
-O.kotuAd=function(a){return KOTU.test(a);};
-
 O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
-  ic:{olc:olc,gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
+  profil:profil,profilKoy:profilKoy,ic:{olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}
 O.baslat=function(){var s=null;try{s=sessionStorage.getItem('pardusac');sessionStorage.removeItem('pardusac');}catch(e){}O.menu();if(s)O.oyunlar.forEach(function(o){if(o.id===s)O.ac(o);});};
 })();
