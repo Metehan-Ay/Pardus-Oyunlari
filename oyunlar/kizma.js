@@ -51,7 +51,7 @@ basla:function(a){
   },X,Yy-1);}
   // Yan panel: zar, oyuncular, boş renkler
   var pn=O.el('',a.panel()),zc=document.createElement('canvas'),zx=zc.getContext('2d'),zm=O.zarM(6),zd=[0,0,0],sat=[];pn.style.width='100%';
-  zc.width=zc.height=300;zx.en=200;zx.setTransform(1.5,0,0,1.5,0,0);zc.style.cssText='display:block;width:20rem;height:20rem;margin:0 auto .6rem';pn.appendChild(zc);O.dokun(zc,function(){if(insan())at();});
+  zc.width=zc.height=600;zx.en=200;zx.setTransform(3,0,0,3,0,0);zc.style.cssText='display:block;width:20rem;height:20rem;margin:0 auto .6rem';pn.appendChild(zc);O.dokun(zc,function(){if(insan())at();});
   [0,1,2,3].forEach(function(c){sat[c]=oyn.indexOf(c)>=0?O.el('oyuncu',pn):null;});
   if(a.kisi===2||a.kisi===3){var bt=O.el('tus',pn,'Boş renkler: '+(bot?'bilgisayar':'kapalı'));bt.style.fontSize='1.35rem';O.dokun(bt,function(){O.yaz('kizma.bot',bot?'0':'1');O.ac(O.oyunlar.filter(function(o){return o.id==='kizma';})[0],a.z,a.kisi);});}
   function zarCiz(){

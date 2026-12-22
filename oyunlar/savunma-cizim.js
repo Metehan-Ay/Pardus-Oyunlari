@@ -269,12 +269,12 @@ var TUR={
 };
 // Panel simgeleri
 function kuleSimge(i,s,d,en){
-  var c=document.createElement('canvas'),y=c.getContext('2d'),b=en||110,o=b/110,g=K[i].gor[0],z=M.min(1.75,104/(ust(i,s||1)+22+(g==='ocak'?14:DON[g]?25:g==='buz'||g==='ayna'?47:g==='diken'||g==='girdap'||g==='kus'?32:43)));c.width=c.height=b;s=s||1;
+  var c=document.createElement('canvas'),y=c.getContext('2d'),b=en||220,o=b/110,g=K[i].gor[0],z=M.min(1.75,104/(ust(i,s||1)+22+(g==='ocak'?14:DON[g]?25:g==='buz'||g==='ayna'?47:g==='diken'||g==='girdap'||g==='kus'?32:43)));c.width=c.height=b;s=s||1;
   y.setTransform(z*o,0,0,z*o,(DON[g]?51:55)*o,(107-22*z)*o);y.lineJoin=y.lineCap='round';govde(y,i,s,d||0);hareket(y,i,s,.35);
   if(DON[g]){y.translate(0,-ust(i,s)-4);y.rotate(-.5);silah(y,i,s);}return c;
 }
 function dusSimge(t,en){
-  var c=document.createElement('canvas'),y=c.getContext('2d'),b=en||90,o=b/90,h=boy(t),q=olcu(t),z=M.min(80/h,84/(q[0]*.86)),s=D[t].c.k==='ejder'?45+4*z:D[t].c.k==='dev'?41:D[t].c.k==='kaplum'?43:44;
+  var c=document.createElement('canvas'),y=c.getContext('2d'),b=en||180,o=b/90,h=boy(t),q=olcu(t),z=M.min(80/h,84/(q[0]*.86)),s=D[t].c.k==='ejder'?45+4*z:D[t].c.k==='dev'?41:D[t].c.k==='kaplum'?43:44;
   c.width=c.height=b;y.setTransform(z*o,0,0,z*o,s*o,(45+h*z*.5)*o);y.lineJoin=y.lineCap='round';canavar(y,t,1,false);return c;
 }
 /* Dünyaların görünüşü: zemin, yol, engel rengi, süs */

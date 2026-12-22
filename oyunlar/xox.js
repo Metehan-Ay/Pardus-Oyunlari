@@ -1,7 +1,7 @@
 (function(){
 var C=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-var X='<path d="M24 24L76 76M76 24L24 76" stroke="#e8503f" stroke-width="15" stroke-linecap="round"/>';
-var Y='<circle cx="50" cy="50" r="28" fill="none" stroke="#ffb41f" stroke-width="14"/>';
+var X='<path d="M24 27L76 79M76 27L24 79" stroke="#7d1f16" stroke-width="16" stroke-linecap="round"/><path d="M24 24L76 76M76 24L24 76" stroke="#e8503f" stroke-width="16" stroke-linecap="round"/><path d="M23 21L45 43M77 21L62 36" stroke="#ff9a8c" stroke-width="4" stroke-linecap="round"/>';
+var Y='<circle cx="50" cy="50" r="28" fill="none" stroke="#8a5606" stroke-width="15" transform="translate(0 3)"/><circle cx="50" cy="50" r="28" fill="none" stroke="#ffb41f" stroke-width="15"/><path d="M27 41A25 25 0 0 1 50 23" fill="none" stroke="#ffe3a0" stroke-width="4" stroke-linecap="round"/>';
 function uclu(t){for(var i=0;i<8;i++){var c=C[i];if(t[c[0]]&&t[c[0]]===t[c[1]]&&t[c[0]]===t[c[2]])return c;}return null;}
 var K={
   hamleler:function(s){var h=[];if(!uclu(s.t))s.t.forEach(function(v,i){if(!v)h.push(i);});return h;},

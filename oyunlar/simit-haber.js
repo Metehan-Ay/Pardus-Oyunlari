@@ -107,6 +107,8 @@ ASAMA=ASAMA.concat([
 ]);
 var son=[];
 // Fırının o anki durumuna göre kurulan haberler
+// Haberler eski sırayla yazıldı, yapıların yeni sırasına dizilir
+ASAMA=E.SIRA.map(function(n){return ASAMA[n];});GENEL.forEach(function(q){if(q[0]>10)q[0]=E.SIRA.indexOf(q[0]);});
 function ozel(s,yz){
   var l=[],A=E.YAPI,i=O.rast(E.N),t=s.adet.reduce(function(a,b){return a+b;},0),c=s.hat;
   if(s.adet[i]>9)l.push(A[i]+' sayısı '+s.adet[i]+' oldu, mahalle saymayı bıraktı.',s.adet[i]+' tane '+A[i].toLocaleLowerCase('tr')+' aynı anda çalışınca yer titredi.');
@@ -137,7 +139,7 @@ O.simitHaber=function(s,yz){
     else if(r<.55)l=ASAMA[O.rast(a+1)];
     else if(r<.7)l=GENEL.filter(function(q){return q[0]<=a;}).map(function(q){return q[1];});
     else if(r<.86){l=ozel(s,yz);}
-    else{var y=O.sec(YER[a>10&&Math.random()<.5?2:a>5&&Math.random()<.6?1:0]);l=[y.charAt(0).toLocaleUpperCase('tr')+y.slice(1)+' '+O.sec(KIM)+' '+O.sec(NE)+'.'];}
+    else{var y=O.sec(YER[a>23&&Math.random()<.5?2:a>5&&Math.random()<.6?1:0]);l=[y.charAt(0).toLocaleUpperCase('tr')+y.slice(1)+' '+O.sec(KIM)+' '+O.sec(NE)+'.'];}
     if(!l.length)l=ASAMA[a];m=O.sec(l);r=Math.random();
   }while(son.indexOf(m)>=0&&n++<12);
   son.unshift(m);son.length=Math.min(son.length,120);return m;

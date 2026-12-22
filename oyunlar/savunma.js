@@ -8,7 +8,7 @@ var EL='<path d="M38 94C26 84 14 66 12 58c-2-8 8-12 14-4l8 10V16c0-12 16-12 16 0
 function kanr(t){var c=D[t].c;return c.pal?c.pal[1]:c.t;}
 function kayit(k,v){if(v===undefined){try{return JSON.parse(O.oku('savunma.'+k)||'null');}catch(e){return null;}}O.yaz('savunma.'+k,JSON.stringify(v));}
 var res={};
-function resim(tur,i,ek){var k=tur+i+'.'+(ek||0);if(!res[k])res[k]=(tur==='k'?C.kuleSimge(i,ek?4:1,ek===2?1:0,150):C.dusSimge(i,130)).toDataURL();return res[k];}
+function resim(tur,i,ek){var k=tur+i+'.'+(ek||0);if(!res[k])res[k]=(tur==='k'?C.kuleSimge(i,ek?4:1,ek===2?1:0,320):C.dusSimge(i,280)).toDataURL();return res[k];}
 function yz(n,r){var h='';for(var i=0;i<3;i++)h+='<svg viewBox="0 0 100 100" style="width:'+r+'rem;height:'+r+'rem;margin:0 .15rem"><path d="M50 6l13 29 31 3-23 21 7 31-28-16-28 16 7-31L6 38l31-3z" fill="'+(i<n?'#ffd24a':'#33465a')+'" stroke="#1d232b" stroke-width="5" stroke-linejoin="round"/></svg>';return '<span style="display:inline-flex">'+h+'</span>';}
 
 O.ekle({id:'savunma',ad:'Kule Savunma',tur:'hareket',zorYok:true,renk:'#4c6b3a',nasil:'Kuleyi karttan boş yere sürükle, kurulu kuleye dokunup güçlendir.',
@@ -55,8 +55,8 @@ basla:function(a){
     yaz();
     function kart(n){
       var b=V.bolum(n),p=pencere('',66),iq=O.el('',p.k);iq.style.cssText='display:flex;align-items:center;text-align:left';
-      var c=document.createElement('canvas');c.width=512;c.height=288;c.style.cssText='width:34rem;height:19.1rem;border-radius:.7rem;flex:none;margin-right:1.6rem';iq.appendChild(c);
-      var y=c.getContext('2d');y.setTransform(512/W,0,0,512/W,0,0);C.zemin(y,b);y.lineJoin='round';y.translate((b.kale[0]+.5)*B,(b.kale[1]-.15)*B);C.kale(y);
+      var c=document.createElement('canvas');c.width=1024;c.height=576;c.style.cssText='width:34rem;height:19.1rem;border-radius:.7rem;flex:none;margin-right:1.6rem';iq.appendChild(c);
+      var y=c.getContext('2d');y.setTransform(1024/W,0,0,1024/W,0,0);C.zemin(y,b);y.lineJoin='round';y.translate((b.kale[0]+.5)*B,(b.kale[1]-.15)*B);C.kale(y);
       var s=O.el('',iq);s.style.display='block';
       var ds='<div style="margin:.6rem 0">'+yz(yil(n),3.4)+'</div>';
       s.innerHTML='<h2 style="font-size:2.3rem">'+V.DUNYA[b.dunya]+' '+(b.ic+1)+'</h2><p style="font-size:1.3rem;margin:.3rem 0 .8rem">'+b.son+' dalga'+(b.yol.length>1?' · iki giriş':'')+(b.boss>=0?'<br><b style="color:#ff7a66">Bölüm sonu: '+D[b.boss].ad+'</b><br>Kaleye girerse savaş biter.':'')+'</p>'+ds;
@@ -138,10 +138,11 @@ basla:function(a){
       else if(ad==='yumruk'){a.salla();a.halka(a.nokta(x,v.x,v.Y,D[v.t].yumruk),'#ffb066',1);P.sac(v.x,v.Y,'#8d8478',26,230);O.gurultu(.4,260,.7);}
       else if(ad==='meteor'){a.salla();P.sac(v.x,v.y,'#ff8a3c',26,260);P.sac(v.x,v.y,'#ffd24a',12,190);a.halka(a.nokta(x,v.x,v.y,70),'#ff8a3c',1);O.gurultu(.35,420,.6);}
       else if(ad==='dalga'){var bo=S.dalgaBak(v).filter(function(g){return D[g.t].can||D[g.t].boss;}).pop();var te=S.dalgaBak(v).tema;de(v+'. dalga'+(bo?': '+D[bo.t].ad+' geliyor!':te?': '+te+'!':''));O.nota(330,.12);O.nota(bo?220:440,.2,.12);onizle();
+        if(v>1)O.yaz('savunma.dalga',(+O.oku('savunma.dalga')||0)+1); // haftalık kapışma dayanılan dalgaları sayar
         if(v>1)kayit('yarim',{n:n,sonsuz:sonsuz?1:0,z:a.z,v:S.sakla()});}
       else if(ad==='bitti')bitir(v);
     }
-    function bitir(kazandi){
+    function bitir(kazandi){if(kazandi)O.yaz('savunma.dalga',(+O.oku('savunma.dalga')||0)+1);
       kayit('yarim',null);
       var harita=['Harita',function(){git(null);}];
       if(sonsuz){var e=a.rekor(S.dalga,false,'savunma.s'+b.dunya);a.bitti(S.dalga+'. dalgaya dayandın',S.olen+' düşman yendin. '+e,e==='Yeni rekor!',900,[harita]);return;}
@@ -220,7 +221,7 @@ basla:function(a){
       kl.style.display=sk?'none':'';ik.style.display=sk?'':'none';ha.style.display=sk?'none':'';on.style.display=sk?'none':'flex';for(var i in kart)kart[i].className='tus'+(+i===sec&&bh<0?' secili':'');bt[0].style.boxShadow=bh===0?'inset 0 0 0 .35rem #ffd24a':'';if(!sk)return;
       var k=sk,T=k.o,f=S.fiyat(k),y=k.s<3?S.sonraki(k).sonra:null,h='';T=k.o;ik.innerHTML='';ik.yuk=[];
       for(i=1;i<5;i++)h+='<i class="'+(i<=k.s?'dolu':'')+'">'+O.svg(SIM.son)+'</i>';
-      O.el('kp-bas',ik,'<span class="kp-res" style="background:radial-gradient(circle at 50% 35%,'+K[k.t].c+',#101820 75%)"><img src="'+C.kuleSimge(k.t,k.s,k.b,190).toDataURL()+'"></span><span><b>'+T.ad+'</b><span class="kp-yil">'+h+'</span><em>'+(k.s>3?K[k.t].son[k.b][1]:K[k.t].bil)+'</em></span>');
+      O.el('kp-bas',ik,'<span class="kp-res" style="background:radial-gradient(circle at 50% 35%,'+K[k.t].c+',#101820 75%)"><img src="'+C.kuleSimge(k.t,k.s,k.b,380).toDataURL()+'"></span><span><b>'+T.ad+'</b><span class="kp-yil">'+h+'</span><em>'+(k.s>3?K[k.t].son[k.b][1]:K[k.t].bil)+'</em></span>');
       function satir(sim,ad,v,yv,en,yaz){
         var o=M.min(1,M.sqrt(v/en)),q=yv?M.min(1,M.sqrt(yv/en)):0,art=yv&&yaz(yv)!==yaz(v);
         O.el('kp-sat',ik,O.svg(SIM[sim])+'<span><small>'+ad+'</small><u><i class="ek" style="width:'+q*100+'%"></i><i style="width:'+o*100+'%"></i></u></span><b>'+yaz(v)+(art?'<em>'+yaz(yv)+'</em>':'')+'</b>');}

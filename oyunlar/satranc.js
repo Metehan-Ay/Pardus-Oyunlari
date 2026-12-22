@@ -442,7 +442,7 @@ basla:function(a){
       ds.forEach(function(e,j){e.className='dugme'+(i===j?' secili':'');});iz.innerHTML='';
       var l=i<2?HAZIR[i].map(function(q){var f=bulKonum([q[2],q[3],0,-1]);return{t:f.t,sira:f.sira,ad:q[0],alt:q[1]};}):masalar().map(function(m,j){var d=new Date(m.n);return{t:m.t,sira:m.sira,n:m.n,ad:(j+1)+'. pozisyon',alt:d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};});
       if(!l.length)iz.innerHTML='<p>Henüz pozisyon kaydetmedin.</p>';
-      l.forEach(function(m){var e=O.el('konum'+(i<2?'':' kayitli'),iz),c=document.createElement('canvas');c.width=c.height=240;e.appendChild(c);kucukTahta(c,m.t);O.el('',e,'<b>'+m.ad+'</b><span>'+m.alt+'</span>');O.dokun(e,function(){if(Date.now()-son<300)return;MS.t=m.t.slice();MS.sira=m.sira;O.yaz('satranc.masa',JSON.stringify(MS));p.remove();O.ses('iyi');masa();});
+      l.forEach(function(m){var e=O.el('konum'+(i<2?'':' kayitli'),iz),c=document.createElement('canvas');c.width=c.height=480;e.appendChild(c);kucukTahta(c,m.t);O.el('',e,'<b>'+m.ad+'</b><span>'+m.alt+'</span>');O.dokun(e,function(){if(Date.now()-son<300)return;MS.t=m.t.slice();MS.sira=m.sira;O.yaz('satranc.masa',JSON.stringify(MS));p.remove();O.ses('iyi');masa();});
         if(i<2)return;var sl=O.el('konumsil',e,'Sil'),emin=false; // ilk dokunuş sorar, ikincisi siler
         O.dokun(sl,function(q){if(q.stopPropagation)q.stopPropagation();if(Date.now()-son<300)return;O.ses('tik');
           if(!emin){[].forEach.call(iz.querySelectorAll('.konumsil'),function(d){d.sifir();});emin=Date.now();sl.textContent='Silinsin mi?';sl.className='konumsil emin';return;}

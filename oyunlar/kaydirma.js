@@ -12,6 +12,6 @@ basla:function(a){
     var e0=t.slice();if(!kay(i))return;hamle++;O.ses('tik');ciz();t.forEach(function(v,j){if(v&&v!==e0[j]){var o=e0.indexOf(v);a.gel(g.h[j],o%n-j%n,Math.floor(o/n)-Math.floor(j/n),.12);if(v===j+1){a.patla(g.h[j],'#3fbf7f',7,110);a.halka(g.h[j],'#3fbf7f',.75,110);}}});
     if(tamam())a.bitti('Sıraladın!',hamle+' hamlede. '+a.rekor(hamle,true),true);
   },'bosluklu');
-  function ciz(){g.h.forEach(function(e,i){var v=t[i];e.textContent=v||'';e.style.background=v?(v===i+1?O.RENK.yesil:O.RENK.amber):O.RENK.koyu;e.style.color='#0a1016';});a.durum('Hamle: '+hamle);}
+  function ciz(){g.h.forEach(function(e,i){var v=t[i];e.textContent=v||'';e.style.background=v?(v===i+1?O.RENK.yesil:O.RENK.amber):O.RENK.koyu;e.style.color=v===i+1?'#062a17':'#3a2400';e.className='h'+(v?'':' oyuk');});a.durum('Hamle: '+hamle);}
   ciz();
 }});

@@ -1,7 +1,9 @@
 /* Simit Fırını'nın ekonomisi. Ekrandan bağımsızdır; denge ayarı da bu dosya oynatılarak yapıldı. */
 (function(){
 var O=window.O,M=Math,SAAT=36e5;
-var YAPI=['El','Çırak','Simit arabası','Taş fırın','Yel değirmeni','Buğday tarlası','Simit fabrikası','Kamyon filosu','Liman','Simit bankası','Laboratuvar','Uzay istasyonu','Zaman kapısı','Simit gezegeni','Yıldız ocağı','Kara delik','Paralel evren','Kuantum hamuru','Galaksi zinciri','Büyük Patlama','Masal ormanı','Ejderha ocağı','Bulut kalesi','Denizaltı şehri','Kristal mağara','Rüya atölyesi','Gökkuşağı köprüsü','Ay tapınağı','Kum saati kulesi','Sihirli lamba','Anka yuvası','Dev robot','Düşünen fırın','Nötron değirmeni','Takımyıldız tezgâhı','Işık treni','Solucan deliği','Bulutsu bahçesi','Antimadde kazanı','Güneş kafesi','Zaman nehri','Ayna boyutu','Sicim orkestrası','İlk hamur','Kozmik kütüphane','Hayal motoru','Sonsuzluk çarkı','Evren ağacı','Sıfır noktası','Sonsuz Simit'];
+// Resim, renk ve haberler eski sırayla yazıldı; SIRA her basamağın eski yerini söyler. Kayıt ve fiyat basamağa bağlıdır, sıra değişse de ilerleme aynı kalır.
+var SIRA=[0,1,2,3,4,5,6,7,8,9,10,20,28,24,25,23,31,32,26,29,21,22,30,27,11,35,13,14,39,34,37,33,18,15,36,17,38,42,41,16,44,45,40,12,43,19,47,46,48,49];
+var YAPI=['El','Çırak','Simit arabası','Taş fırın','Yel değirmeni','Buğday tarlası','Simit fabrikası','Kamyon filosu','Simit limanı','Simit bankası','Susam laboratuvarı','Simit ormanı','Susam saati kulesi','Kristal susam mağarası','Rüya hamuru atölyesi','Batık simit şehri','Dev simit robotu','Düşünen fırın','Gökkuşağı simit köprüsü','Sihirli susam lambası','Ejderha fırını','Bulut simit kalesi','Anka simidi yuvası','Ay simidi tapınağı','Uzay simit istasyonu','Işık simit treni','Simit gezegeni','Yıldız fırını','Güneş tandırı','Takımyıldız tezgâhı','Susam bulutsusu','Nötron hamur değirmeni','Simit galaksisi','Kara delikli simit','Simit solucan deliği','Susamlı kuantum','Antimadde pekmezi','Sicim simit orkestrası','Ayna simit boyutu','Paralel simit evreni','Kozmik tarif kütüphanesi','Simit hayal motoru','Pekmezli zaman nehri','Simit zaman kapısı','Evrenin ilk hamuru','Büyük Simit Patlaması','Evren simit ağacı','Sonsuzluk çarkı','Sıfırıncı susam','Sonsuz Simit'];
 // Fiyatlar okul takvimiyle oynayan bir benzetimden çıktı: ortalama bir sınıf son efsaneyi haziran başında pişirir
 var FIYAT=[15,100,1100,12000,130000,1.4e6,2e7,3.3e8,5e9,7.5e10,1e12,9.5e13,4.8e14,3.4e15,3.9e16,5.6e17,6.9e18,9.5e19,1.3e21,2.3e22,3.8e23,6.2e24,1.1e26,1.5e27,2.3e28,3.5e29,4.7e30,7.5e31,1.1e33,1.5e34,2.4e35,3.5e36,5.9e37,9.1e38,1.4e40,2.3e41,3.3e42,5.3e43,8.2e44,1.1e46,1.8e47,2.5e48,4.2e49,7.1e50,1.1e52,1.8e53,2.9e54,4.9e55,7.7e56,9.9e57];
 var URET=[.2,1,8,45,250,1400,7900,44000,2.5e5,1.4e6,7.8e6,4.9e7,3.1e8,2e9,1.3e10,8.2e10,5.2e11,3.3e12,2.1e13,1.3e14,8.2e14,5.2e15,3.3e16,2.1e17,1.3e18,8.2e18,5.2e19,3.3e20,2.1e21,1.3e22,8.2e22,5.2e23,3.3e24,2.1e25,1.3e26,8.2e26,5.2e27,3.3e28,2.1e29,1.3e30,8.2e30,5.2e31,3.3e32,2.1e33,1.3e34,8.2e34,5.2e35,3.3e36,2.1e37,1.3e38],Y=YAPI.length,MAKS=500;
@@ -11,7 +13,7 @@ var ESIK=[5,25,50,100,150,200,250,300,350,400,450,500];
 // Kuşak geliştirmeleri: ileride yeni bir yapı türü açıldıkça eski yapı çok güçlenir. [kaç tür sonra, kaç kat]
 var KUSAK=[[3,20],[7,30],[12,50],[18,100],[25,200],[33,500],[42,1000]],KUAD=['Eski dostlar','Ustanın dönüşü','Unutulan tarif','Çağ atlatan','Efsane kadro','Yıldız tozlu miras','Zamansız ustalık'];
 var TIKAD=['Tahta merdane','Susam yağmuru','Pekmez kazanı','Demir merdane','Çift el','Altın merdane','Yıldız susamı','Sonsuz hamur','Şimşek merdane','Bin parmak','Güneş eli','Evrenin avucu'],TIKY=[1,2,3,4,5,6,7,8,14,22,31,41];
-var GENAD=['Tavşan kanı çay','Beyaz peynir','Siyah zeytin','Sabah kuyruğu','Gazete haberi','Yeni şubeler','Dünya turu','Simit bayramı','Gezegen fuarı','Yıldız tozu','Olay ufku','Ayna müşteriler','Belirsiz lezzet','Galaksi reklamı','Her şeyin tarifi','Masal saati','Ejderha nefesi','Gökten sipariş','İnci susam','Kristal vitrin','Uykuda satış','Yedi renk menü','Ay ışığı servisi','Kum tanesi hesabı','Üç dilek','Küllerinden çıtır','Çelik kollar','Akıllı kasa','Yoğun hamur','Burç menüsü','Işık hızında kurye','Kestirme yol','Bulutsu şerbeti','Ters tepsi','Güneş paneli','Dünün siparişi','İkiz müşteriler','Kozmik beste','İlk maya','Sonsuz raflar','Hayal gücü','Bitmeyen gün','Kök ve dal','Hiçlikten simit','Son lokma'];
+var GENAD=['Tavşan kanı çay','Beyaz peynir','Siyah zeytin','Sabah kuyruğu','Gazete haberi','Yeni şubeler','Masal saati','Kum tanesi hesabı','Kristal vitrin','Uykuda satış','İnci susam','Çelik kollar','Akıllı kasa','Yedi renk menü','Üç dilek','Ejderha nefesi','Gökten sipariş','Küllerinden çıtır','Ay ışığı servisi','Dünya turu','Işık hızında kurye','Gezegen fuarı','Yıldız tozu','Güneş paneli','Burç menüsü','Bulutsu şerbeti','Yoğun hamur','Galaksi reklamı','Olay ufku','Kestirme yol','Belirsiz lezzet','Ters tepsi','Kozmik beste','İkiz müşteriler','Ayna müşteriler','Sonsuz raflar','Hayal gücü','Dünün siparişi','Simit bayramı','İlk maya','Her şeyin tarifi','Kök ve dal','Bitmeyen gün','Hiçlikten simit','Son lokma'];
 // Uyurken ve kapalıyken üretim yavaşlar; ağaçla hızlanır, ambar büyür
 var UYANIK=10*60e3;
 /* Eski devir ağacının bedelleri: yeni ağaca geçerken harcanan yıldızlar geri verilir */
@@ -27,9 +29,9 @@ var DAL=[
   ['u2','Eski dostlar',5,.012,art('İlk 10 yapı, sahip olduğun her tür için # çok üretir'),0],
   ['u3','Kardeş dükkânlar',5,.05,art('Yapılar, yandaki iki komşunun her 100 adedi için # çok üretir'),0],
   ['u4','Çifte kavrulmuş',5,.03,function(v){return 'Adet eşiği geçen yapı 2 yerine '+(2+v).toFixed(2).replace('.',',')+' kat hızlanır';},1],
-  ['u5','Nöbet değişimi',5,20,kat('On dakikada bir, rastgele bir yapın 1 dakika # kat çalışır'),2],
+  ['u5','Nöbet değişimi',5,1,function(v){return 'On dakikada bir bütün fırın 1 dakika '+(1+v)+' kat çalışır';},2],
   ['u6','Uğurlu yedi',4,.5,art('Adedi 7 ile biten yapılar # çok üretir'),3],
-  ['u7','Saat başı',1,10,kat('Her saat başı fırın 1 dakika # kat üretir'),5]]},
+  ['u7','Fırının ruhu',1,.5,art('Durmadan dokundukça bütün üretim de hızlanır, en çok #'),5]]},
  {ad:'Eller',r:'#ff6f7d',l:[
   ['d1','Isınan eller',5,.6,art('Durmadan dokundukça dokunuşun # güçlenir')],
   ['kr','Keskin göz',5,.004,art('Kritik dokunuş şansı # artar'),0],
@@ -42,7 +44,7 @@ var DAL=[
   ['a1','Uğurlu önlük',5,.08,art('Altın simit # sık çıkar')],
   ['q1','Susam bereketi',5,.2,art('Altın simit etkileri # güçlenir'),0],
   ['as','İkiz simit',5,.08,art('Yakaladığın altın simidin # ihtimalle ikizi çıkar'),0],
-  ['yg','Altın bulutlar',5,.02,art('Altın yağmuru şansı # artar'),1],
+  ['yg','Altın iz',5,1,kat('Yakaladığın her altın simit # dakikalık üretim de bırakır'),1],
   ['a2','Mıknatıs',4,.25,art('Kaçan altın simit # ihtimalle kendiliğinden yakalanır'),2],
   ['y7','Yedinci his',3,1,kat('777 kat # saniye uzun sürer'),3],
   ['q2','Altın dokunuş',1,10,kat('Altın simitten sonraki # dokunuş altına dönüşür'),4]]},
@@ -53,7 +55,7 @@ var DAL=[
   ['g2','Rüya simidi',5,.1,art('Sen yokken pişenler # ihtimalle ikiye katlanır'),1],
   ['g3','Gece vardiyası',5,.05,art('Sen yokken tarif ve inşaat # hızlı ilerler'),1],
   ['h3','Sabah çayı',5,3,kat('Geri döndüğünde # dakika üretim 2 kat'),4],
-  ['g4','Kutup yıldızı',1,1,function(){return 'Uzun ayrılıktan sonra seni altın yağmuru karşılar';},5]]},
+  ['g4','Kutup yıldızı',1,30,kat('Uzun ayrılıktan sonra ilk dokunuşun # dakikalık üretim getirir'),5]]},
  {ad:'Çarşı',r:'#5fd38a',l:[
   ['f1','Toptancı',5,.04,art('Bir seferde 10 ve daha çok alınca yapılar # ucuz')],
   ['y1','Pazarlık',5,.06,art('Geliştirmeler # ucuzlar'),0],
@@ -126,17 +128,17 @@ var GOREV=[{ad:'Simide dokun',n:[150,400]},{ad:'Altın simit yakala',n:[2,5]},{a
 
 var HEK=['Mehtap','Yağmur','Lavanta','Zeytin Dalı','Turkuaz','Bakır','Gümüş','Lale','Okyanus','Kozmik','Volkan','Şafak','Fırtına','Kutup','Serap'],TEK=['Usta işi','Gizli','Yıldızlı','Padişah usulü','Altın tozlu','Rüya gibi','Bin katlı'];
 var E={
-  YAPI:YAPI,FIYAT:FIYAT,SEVIYE:SEVIYE,SEVK:SEVK,KUSAK:KUSAK,DAL:DAL,AG:AG,MAKS:MAKS,ESIK:ESIK,AYAR:AYAR,YBED:YBED,URET:URET,AGAC:AGAC,TARIF:TARIF,HEDEF:HEDEF,BASARIM:BASARIM,GOREV:GOREV,UYANIK:UYANIK,N:Y,
+  SIRA:SIRA,  YAPI:YAPI,FIYAT:FIYAT,SEVIYE:SEVIYE,SEVK:SEVK,KUSAK:KUSAK,DAL:DAL,AG:AG,MAKS:MAKS,ESIK:ESIK,AYAR:AYAR,YBED:YBED,URET:URET,AGAC:AGAC,TARIF:TARIF,HEDEF:HEDEF,BASARIM:BASARIM,GOREV:GOREV,UYANIK:UYANIK,N:Y,
   yeni:function(t){return E.tamamla({para:0,adet:O.dizi(Y,0),yuk:{},son:t,bas:t,top:0,dok:0,altin:0,bitis:0});},
   // Eski kayıtları yeni alanlarla tamamlar, hiçbir şey silmez
   tamamla:function(s){
     while(s.adet.length<Y)s.adet.push(0);
-    var v={omur:s.top,el:s.son,yil:0,sus:0,agac:{},yet:null,sy:{},ins2:null,tf:null,tarif:{},tar:0,tez:[],hed:s.bitis?1:0,bsr:{},bsn:0,muh:0,dev:0,hayat:s.bas,gun:null,sev:[],ins:null,etk:[],olay:{n:0,son:[]},hat:{},yedi:0};for(var k in v)if(s[k]===undefined)s[k]=v[k];while(s.sev.length<Y)s.sev.push(0);
+    var v={omur:s.top,el:s.son,yil:0,sus:0,agac:{},yet:null,sy:{},ins2:null,ef:null,tf:null,tarif:{},tar:0,tez:[],hed:s.bitis?1:0,bsr:{},bsn:0,muh:0,dev:0,hayat:s.bas,gun:null,sev:[],ins:null,etk:[],olay:{n:0,son:[]},hat:{},yedi:0};for(var k in v)if(s[k]===undefined)s[k]=v[k];while(s.sev.length<Y)s.sev.push(0);
     if(!s.yet){s.yet={};var g=0;for(k in s.agac)if(ESKIAGAC[k]&&s.agac[k])g+=ESKIAGAC[k];for(k=0;k<(s.agac.sn||0);k++)g+=M.ceil(1e5*M.pow(2.2,k));s.sus+=g;s.agacE=s.agac;s.agac={};}
     return s;},
   yt:function(s,id){return(s.yet[id]||0)*AG[id].v;},
   yetTop:function(s){var n=0;for(var k in s.yet)n+=s.yet[k];return n;},
-  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(sayi)&&(y.sev===undefined||Array.isArray(y.sev)&&y.sev.length<=Y&&y.sev.every(function(v){return sayi(v)&&v<=5;}))&&(y.etk===undefined||Array.isArray(y.etk)&&y.etk.every(function(e){return e&&sayi(e.c)&&sayi(e.t)&&(e.i===undefined||e.i<Y);}))&&[y.ins,y.ins2].every(function(q){return !q||sayi(q.i)&&q.i<Y&&sayi(q.b)&&sayi(q.s);})&&(!y.yet||Object.keys(y.yet).every(function(k){return AG[k]&&sayi(y.yet[k])&&y.yet[k]<=AG[k].n;}))&&(!y.sy||Object.keys(y.sy).every(function(k){return sayi(y.sy[k]);}))&&(y.olay===undefined||!!y.olay&&sayi(y.olay.n)&&Array.isArray(y.olay.son));},
+  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(sayi)&&(y.sev===undefined||Array.isArray(y.sev)&&y.sev.length<=Y&&y.sev.every(function(v){return sayi(v)&&v<=5;}))&&(y.etk===undefined||Array.isArray(y.etk)&&y.etk.every(function(e){return e&&sayi(e.c)&&sayi(e.t)&&(e.i===undefined||e.i<Y);}))&&[y.ins,y.ins2].every(function(q){return !q||sayi(q.i)&&q.i<Y&&sayi(q.b)&&sayi(q.s);})&&(!y.ef||sayi(y.ef.b)&&sayi(y.ef.s))&&(!y.yet||Object.keys(y.yet).every(function(k){return AG[k]&&sayi(y.yet[k])&&y.yet[k]<=AG[k].n;}))&&(!y.sy||Object.keys(y.sy).every(function(k){return sayi(y.sy[k]);}))&&(y.olay===undefined||!!y.olay&&sayi(y.olay.n)&&Array.isArray(y.olay.son));},
   ucuz:function(s,i,n){return(n>=10?1-E.yt(s,'f1'):1)*(E.firsat(s,i)?1-E.yt(s,'f2'):1)*E.etki(s,'f');},
   // Günün fırsatı: yapıların beşte biri, her gün değişir
   firsat:function(s,i){return !!s.yet.f2&&!!s.gun&&(s.gun.n*31+i*i*17+i*7)%5===0;},
@@ -219,8 +221,8 @@ var E={
   insBak:function(s,t){var r=-1;['ins','ins2'].forEach(function(y){var q=s[y];if(!q||r>=0)return;if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return;s[y]=null;s.sev[q.i]=M.min(5,s.sev[q.i]+1);if(s.yet.i3)E.etkiEkle(s,'t',5,E.yt(s,'i3')*60);r=q.i;});return r;},
 
   /* ---- Ziyaretçilerin bıraktığı geçici etkiler. k: u üretim, d dokunuş, y tek yapı, a altın simit sıklığı, f yapı fiyatı. Yalnız fırın uyanıkken sayar. ---- */
-  // Bütün üretimi çarpan etkiler: u ziyaretçi, b yetişme, h yeni nesil, c sabah çayı, t açılış töreni, p saat başı
-  URK:'ubhctp',
+  // Bütün üretimi çarpan etkiler: u ziyaretçi, b yetişme, h yeni nesil, c sabah çayı, t açılış töreni, n nöbet değişimi
+  URK:'ubhctn',
   etki:function(s,k,i){var c=1;s.etk.forEach(function(e){if(e.k===k&&(i===undefined||e.i===i))c*=e.c;});return c;},
   etkiEkle:function(s,k,c,t,i){s.etk=s.etk.filter(function(e){return e.k!==k;});var e={k:k,c:c,t:t};if(i!==undefined)e.i=i;s.etk.push(e);},
   etkiAzalt:function(s,d){if(!s.etk.length)return false;var n=s.etk.length;s.etk.forEach(function(e){e.t-=d;});s.etk=s.etk.filter(function(e){return e.t>0;});return s.etk.length<n;},
@@ -242,7 +244,10 @@ var E={
   // Yazılı efsaneler bitince yenileri üretilir
   hedef:function(n){var k=n-HEDEF.length;return HEDEF[n]||{ad:HEK[k%15]+' Simit'+(k>14?' '+(M.floor(k/15)+1):''),f:HEDEF[HEDEF.length-1].f*M.pow(300,k+1)};},
   hedefF:function(s){return E.hedef(s.hed).f*(1-E.yt(s,'ef'));},
-  hedefAl:function(s,t){var h=E.hedef(s.hed);var f=E.hedefF(s);if(s.para<f)return null;s.para-=f;s.hed++;if(s.hed===1)s.bitis=t;return h;},
+  // Bedeli ödenir, sonra gerçek saatle pişer; aynı anda tek efsane. Oyun kapalıyken de sürer.
+  EFSURE:12,
+  hedefAl:function(s,t){var h=E.hedef(s.hed),f=E.hedefF(s);if(s.ef||s.para<f)return null;s.para-=f;s.ef={b:t,s:t+E.EFSURE*SAAT};return h;},
+  hedefBak:function(s,t){var q=s.ef;if(!q)return null;if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return null;s.ef=null;s.hed++;if(s.hed===1)s.bitis=t;return E.hedef(s.hed-1);},
   basarimBak:function(s){var l=[];BASARIM.forEach(function(b){if(!b.eski&&!s.bsr[b.id]&&b.ok(s)){s.bsr[b.id]=1;s.bsn++;l.push(b);}});return l;}
 };
 O.simitE=E;

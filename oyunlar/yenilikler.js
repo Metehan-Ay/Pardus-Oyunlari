@@ -1,12 +1,15 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. Her güncellemede başa bir madde eklenir; "g" görülen tarihtir. */
 window.PARDUS_YENILIK=[
 {g:'22 Aralık 2026',l:[
-  'Simit Fırını baştan sona büyüdü: 30 yeni yapı, yeni efsane simitler, yüzlerce yeni başarım. İlerlemen olduğu gibi duruyor.',
-  'Yeni yetenek ağacı: yıldızların arasında gezilen, büyütülüp küçültülen bir gök haritası. Her yetenek yenisini ortaya çıkarır. Eski yeteneklere harcanan yıldızlar geri verildi.',
-  'Eski yapılar için çok güçlü yeni geliştirmeler var.',
-  'Yedi yeni ziyaretçi kapıyı çalıyor; konuşurken fırın ve süreler bekler. Yarıda kalırsa ziyaretçi yine gelir.',
-  'Günlük siparişler çeşitlendi: kurabiye yakala, düşen simide dokun, hızlı seri yap.',
-  'İnşaat fiyatları artık sabit. Süreli çarpanlar oyundan çıkınca da işler.',
+  'Simit Fırını baştan sona büyüdü: 30 yeni yapı, yeni efsane simitler, yüzlerce yeni başarım. Yapıların sırası ve adları yenilendi. İlerlemen olduğu gibi duruyor.',
+  'Yeni yetenek ağacı: yıldızların arasında gezilen, büyütülüp küçültülen bir gök haritası. Eski yeteneklere harcanan yıldızlar geri verildi.',
+  'Efsane simitler artık fırında pişiyor; pişince vitrine çıkar.',
+  'Haftalık kapışma yenilendi: önümüzdeki pazartesiden başlayarak her hafta bütün sınıflar sıfırdan başlar. Büyük fırın değil, o hafta en çok çalışan kazanır. Kazanılan haftalar kupa olarak sınıfın adının yanında durur.',
+  'Kapışmaya üçüncü bölüm geldi: Bütün oyunlar. Rekorlu her oyunda en iyi sınıflar puan toplar.',
+  'Ana menüde haftanın kapışması, günün oyunu ve son oynananlar. Sınıfının birinci olduğu oyunlarda taç görünür.',
+  'Yedi yeni ziyaretçi kapıyı çalıyor; konuşurken fırın ve süreler bekler.',
+  'Fırının altındaki tepsi simitle doluyor. Altın yağmuru ve fırtına kalktı.',
+  'Bütün oyunlarda görüntüler daha net. XOX, Dama, Nokta Kutu, Sayı Kaydırma, Mayın Tarlası ve 2048 tahtaları yenilendi.',
   'Çok şanslı olanları yepyeni bir gösteri bekliyor.'
 ]},
 {g:'21 Aralık 2026',l:[

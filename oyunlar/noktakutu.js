@@ -34,15 +34,15 @@ ikon:'<path d="M20 20h30v30H20z" fill="#ffb41f"/><path d="M20 20h30v30H20zM50 50
 basla:function(a){
   var eski={},M,W=N*100+80,RN=[O.RENK.kirmizi,O.RENK.amber];
   function ciz(x){
-    if(!M)return;x.fillStyle=O.RENK.panel;x.fillRect(0,0,W,W);
-    M.s.k.forEach(function(v,k){if(v){x.globalAlpha=.75;x.fillStyle=RN[v-1];x.fillRect(40+k%N*100,40+Math.floor(k/N)*100,100,100);x.globalAlpha=1;}});
+    if(!M)return;var zg=x.createLinearGradient(0,0,W,W);zg.addColorStop(0,'#26394b');zg.addColorStop(1,'#16222d');x.fillStyle=zg;x.fillRect(0,0,W,W);
+    M.s.k.forEach(function(v,k){if(v){var kx=40+k%N*100,ky=40+Math.floor(k/N)*100;x.globalAlpha=.85;x.fillStyle=RN[v-1];O.kutu(x,kx+9,ky+9,82,82,14);x.fill();x.globalAlpha=.2;x.fillStyle='#fff';O.kutu(x,kx+9,ky+9,82,34,14);x.fill();x.globalAlpha=1;}});
     x.lineCap='round';
     M.s.c.forEach(function(v,e){
       var d=e>=E,r=Math.floor((d?e-E:e)/(d?N+1:N)),c=(d?e-E:e)%(d?N+1:N);
       x.beginPath();x.moveTo(40+c*100,40+r*100);x.lineTo(40+(c+(d?0:1))*100,40+(r+(d?1:0))*100);
       x.lineWidth=v?13:5;x.strokeStyle=v?(M.son===e?O.RENK.yazi:RN[v-1]):O.RENK.cizgi;x.stroke();
     });
-    x.fillStyle=O.RENK.yazi;for(var r=0;r<=N;r++)for(var c=0;c<=N;c++){x.beginPath();x.arc(40+c*100,40+r*100,12,0,7);x.fill();}
+    for(var r=0;r<=N;r++)for(var c=0;c<=N;c++){[[14,3,'rgba(0,0,0,.45)'],[12.5,0,'#cfdbe6'],[8,-2.5,'#fff']].forEach(function(q){x.fillStyle=q[2];x.beginPath();x.arc(40+c*100,40+r*100+q[1],q[0],0,7);x.fill();});}
   }
   var x=a.tuval(W,W,function(px,py){
     if(!M||M.kilitli)return;
