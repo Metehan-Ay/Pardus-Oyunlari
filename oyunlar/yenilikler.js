@@ -1,5 +1,14 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. Her güncellemede başa bir madde eklenir; "g" görülen tarihtir. */
 window.PARDUS_YENILIK=[
+{g:'22 Aralık 2026',l:[
+  'Simit Fırını baştan sona büyüdü: 30 yeni yapı, yeni efsane simitler, yüzlerce yeni başarım. İlerlemen olduğu gibi duruyor.',
+  'Yeni yetenek ağacı: yıldızların arasında gezilen, büyütülüp küçültülen bir gök haritası. Her yetenek yenisini ortaya çıkarır. Eski yeteneklere harcanan yıldızlar geri verildi.',
+  'Eski yapılar için çok güçlü yeni geliştirmeler var.',
+  'Yedi yeni ziyaretçi kapıyı çalıyor; konuşurken fırın ve süreler bekler. Yarıda kalırsa ziyaretçi yine gelir.',
+  'Günlük siparişler çeşitlendi: kurabiye yakala, düşen simide dokun, hızlı seri yap.',
+  'İnşaat fiyatları artık sabit. Süreli çarpanlar oyundan çıkınca da işler.',
+  'Çok şanslı olanları yepyeni bir gösteri bekliyor.'
+]},
 {g:'21 Aralık 2026',l:[
   'Okey ve 101 Okey tek oyunda; başta hangisini oynayacağını seçersin.',
   'Tank Düellosu\'nda çok daha geniş arazi, tanka kayan kamera ve küçük harita; paraşütle can ve silah kutuları düşer, ağır, üçlü ve misket mermi.',

@@ -40,7 +40,7 @@ function skor(k,isim,puan,kucuk){
 
 /* ---- Sınıfın ilerlemesi ---- */
 // Fırının büyümesi katlanarak gider; toplam, "ortalama bir fırın bu kadara kaçıncı günde ulaşır" sorusuna çevrilir. Haftalık puan bu yüzden önde başlayana yaramaz.
-var EG=[[0,0],[.3,8.8],[1,10.65],[2,12.2],[3,13.2],[7,14.7],[14,16],[21,17.3],[30,19],[45,22.5],[60,24.9],[75,26.4],[90,27.8],[120,30.8],[150,33],[180,34.6],[210,36],[240,37.2],[270,38.3],[300,39.2],[330,40.1],[365,41.15],[400,42.15]];
+var EG=[[0,0],[0.3,8.8],[1,13.37],[2,14.25],[3,14.67],[7,15.15],[14,16.13],[21,18.89],[28,20.83],[38,23.15],[50,24.55],[64,31.83],[78,36.07],[92,40.17],[106,45.99],[120,51.56],[134,56.94],[148,61.08],[160,62.36]];
 function gun(n){var g=n>1?M.log(n)/M.LN10:0,i=1;while(i<EG.length-1&&EG[i][1]<g)i++;var a=EG[i-1],b=EG[i];return a[0]+(g-a[1])/(b[1]-a[1])*(b[0]-a[0]);}
 function olc(){
   var s=null,y=null,yl=0,d=0;try{s=JSON.parse(O.oku('simit'));}catch(e){}try{y=JSON.parse(O.oku('savunma.yildiz'));}catch(e){}
