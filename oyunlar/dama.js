@@ -65,6 +65,7 @@ basla:function(a){
   }
   var g=a.izgara(8,8,bas);
   a.tasi(g,bas,function(i){if(!M||M.kilitli)return null;if(yol[yol.length-1]!==i)bas(i);return yol[yol.length-1]===i?g.h[i].firstChild:null;});
+  if(a.mac&&a.mac.ben===1){g.ters=true;g.el.classList.add('ters');} // kendi taşların hep altta
   var gosterilen=null;
   function ciz(M){
     var t=M.s.t.slice(),d=yol.length,oynar={};

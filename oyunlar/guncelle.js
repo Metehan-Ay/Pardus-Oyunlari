@@ -2,7 +2,7 @@
    kontrol edip saklar. Menüde kimse dokunmuyorken sayfayı yeniler; açan taraf OYUNLARI-BASLAT.html içindedir. */
 (function(){
 var LS='pardusyayin.',ADRES=window.PARDUS_YAYIN||['https://raw.githubusercontent.com/Metehan-Ay/Pardus-Oyunlari/yayin/','https://cdn.jsdelivr.net/gh/Metehan-Ay/Pardus-Oyunlari@yayin/'];
-var calisan=window.PARDUS_CALISAN||0,hazir=0,acil=false,mesgul=false;
+var calisan=window.PARDUS_CALISAN||0,hazir=0,mesgul=false;
 // İnternet sitesi: yeni sürüm yayınlanınca açık sayfa da menüdeyken kendiliğinden yenilenir, kimseye sorulmaz
 if(window.fetch&&/^http/.test(location.protocol)){
   var sh=0;
@@ -37,14 +37,13 @@ function dene(i){
     return indir(ADRES[i]+'paket-'+s.v+'.json',120).then(function(m){
       if(m.length!==s.boy||ozet(m)!==s.ozet)throw new Error('eksik indi');
       var p=JSON.parse(m);if(p.v!==s.v||!p.css||!p.js||!p.js.length)throw new Error('paket');
-      return sakla(p).then(function(){hazir=p.v;acil=!!s.acil;});
+      return sakla(p).then(function(){hazir=p.v;});
     });
   }).catch(function(){return dene(i+1);});
 }
 function bak(){if(mesgul)return;mesgul=true;dene(0).then(function(){mesgul=false;gec();});}
 // Yeni sürüm yalnız menüde ve kimse dokunmuyorken açılır. Simit Fırını açık bırakıldıysa kaydı zaten tutulduğundan uykuya geçince yenilenir.
 function gec(){
-  if(hazir&&acil){location.reload();return;}
   if(!hazir||document.querySelector('.perde'))return;
   var bos=(performance.now()-O.uyan)/1000,tam=document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement;
   if(O.acikOyun==='simit'&&bos>900){try{sessionStorage.setItem('pardusac','simit');}catch(e){}location.reload();}

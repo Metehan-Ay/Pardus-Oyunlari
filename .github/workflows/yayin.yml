@@ -16,7 +16,6 @@ jobs:
       - name: Paketle
         run: node .github/yayin.js "$(git log -1 --format=%ct)" "$RUNNER_TEMP/yayin"
       - name: Menü açılıyor mu
-        if: hashFiles('ACIL-KAPAT.txt') == ''
         run: |
           google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1920,1080 --virtual-time-budget=8000 --dump-dom "file://$PWD/OYUNLARI-BASLAT.html" > "$RUNNER_TEMP/sayfa.html"
           n=$(grep -o 'class="karo"' "$RUNNER_TEMP/sayfa.html" | wc -l)

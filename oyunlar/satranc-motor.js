@@ -107,19 +107,23 @@
     rok=s.rok;ep=s.ep<0?-1:(s.ep>>3)*16+(s.ep&7);bos=s.bos;yan=s.sira?-1:1;h1^=ZR[rok]^ZE[ep+1];if(yan<0)h1^=ZS;GR=[];gecmis=gec||[];kil=[];tarih.fill(0);
   }
   function cev(m){var a=m&127,b=m>>7&127;return{a:(a>>4)*8+(a&7),b:(b>>4)*8+(b&7)};}
-  // o: {derinlik, ms, sapma}. sapma: her hamlenin puanına eklenen rastgele yanılgı (santipiyon)
+  // o: {derinlik, ms, sapma, gaf, oyun, son}. son: rakibin az önce taş aldığı kare; geri alma gözden kaçmaz. oyun: maçta oynanıyor, belli hamlede süre harcanmaz. sapma: her hamlenin puanına eklenen rastgele yanılgı (santipiyon). gaf: gözden kaçırma olasılığı; o hamlede yalnız bir adım bakılır, yanılgı büyür
   function sec(s,o){
+    var dal=o.gaf&&Math.random()<o.gaf,sp=dal?Math.max(o.sapma,160):o.sapma,enD=dal?1:o.derinlik,bas=Date.now(),sabit=0,onceki=0;
     var eskiG=(o.gecmis||[]).map(function(g){kur(g);return h1;});
     kur(s,eskiG);dugum=0;enDugum=o.dugum||1e9;bitis=Date.now()+o.ms;
-    var L=uret(false).filter(function(m){if((m>>14&7)===2)return false;var k=yap(m);geri();return k;}),P=L.map(function(){return 0;}),iyi=L[0],der=0,en0=0,i;
+    var L=uret(false).filter(function(m){if((m>>14&7)===2)return false;var k=yap(m);geri();return k;});
+    if(dal&&o.son>=0&&L.some(function(m){return cev(m).b===o.son;})){dal=false;sp=o.sapma;enD=o.derinlik;}
+    var P=L.map(function(){return 0;}),iyi=L[0],der=0,en0=0,i;
     for(i=L.length-1;i>0;i--){var j=Math.random()*(i+1)|0,y=L[i];L[i]=L[j];L[j]=y;}
     sirala(L,0,0);
-    try{for(var d=1;d<=o.derinlik;d++){
+    try{if(L.length>1||!o.oyun)for(var d=1;d<=enD;d++){
+      if(d>1&&!sp&&o.oyun){var gc=Date.now()-bas;if(gc>o.ms*.55||sabit>4&&gc>o.ms*.25)break;} // bitmeyecek derinliğe başlanmaz, belli hamlede beklenmez
       var a=-32000,Q=[],bu=null;
-      for(i=0;i<L.length;i++){yap(L[i]);var p;try{if(o.sapma||!i)p=-ara(d-1,-32000,o.sapma?32000:-a,1,true);else{p=-ara(d-1,-a-1,-a,1,true);if(p>a)p=-ara(d-1,-32000,-a,1,true);}}finally{while(GR.length)geri();}Q.push(p);if(p>a){a=p;bu=L[i];}}
-      P=Q;iyi=bu;der=d;en0=a;if(!o.sapma){L.splice(L.indexOf(iyi),1);L.unshift(iyi);}if(a>29000)break;
+      for(i=0;i<L.length;i++){yap(L[i]);var p;try{if(sp||!i)p=-ara(d-1,-32000,sp?32000:-a,1,true);else{p=-ara(d-1,-a-1,-a,1,true);if(p>a)p=-ara(d-1,-32000,-a,1,true);}}finally{while(GR.length)geri();}Q.push(p);if(p>a){a=p;bu=L[i];}}
+      P=Q;iyi=bu;der=d;en0=a;sabit=iyi===onceki?sabit+1:0;onceki=iyi;if(!sp){L.splice(L.indexOf(iyi),1);L.unshift(iyi);}if(a>29000)break;
     }}catch(e){if(e!==DUR)throw e;if(bu)iyi=bu;}
-    if(o.sapma&&der){var en=-1e9;L.forEach(function(m,i){var u=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random()),q=P[i]+u*o.sapma;if(q>en){en=q;iyi=m;}});}
+    if(sp&&der){var en=-1e9;L.forEach(function(m,i){var u=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random()),q=P[i]+u*sp;if(q>en){en=q;iyi=m;}});}
     var c=cev(iyi);c.puan=en0;c.derinlik=der;c.dugum=dugum;return c;
   }
   function perft(s,d){kur(s);return(function f(d){var n=0,L=uret(false);for(var i=0;i<L.length;i++){if((L[i]>>14&7)===2)continue;if(yap(L[i]))n+=d>1?f(d-1):1;geri();}return n;})(d);}

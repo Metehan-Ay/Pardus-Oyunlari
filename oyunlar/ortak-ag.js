@@ -21,11 +21,11 @@ O.kotuAd=function(a){a=String(a).toUpperCase().replace(/[^A-ZÇĞİÖŞÜ]/g,'')
 
 var PR=al('profiller',{}),benim=al('profil',null);
 function temizAd(l){return Array.isArray(l)?l.filter(function(q){return !O.kotuAd(q.a);}):[];}
-delete LI.profil;for(var lk in LI)LI[lk]=temizAd(LI[lk]);sira=sira.filter(function(q){return q&&q.v&&!O.kotuAd(q.v.a);});
+delete LI.profil;delete LI.mac;var MC=al('maclar',[]);if(!Array.isArray(MC))MC=[];for(var lk in LI)LI[lk]=temizAd(LI[lk]);sira=sira.filter(function(q){return q&&q.v&&!O.kotuAd(q.v.a);});
 
 /* ---- İstek ---- */
 function iste(yol,veri,ek){
-  var k=window.AbortController?new AbortController():null,z=setTimeout(function(){if(k)k.abort();},12000);
+  var k=window.AbortController?new AbortController():null,z=setTimeout(function(){if(k)k.abort();},/^(mac|acik)/.test(yol)?7000:12000);
   return fetch(OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+yol+'.json'+(ek||''),{method:veri===undefined?'GET':'PUT',body:veri===undefined?undefined:JSON.stringify(veri),cache:'no-store',signal:k?k.signal:undefined})
     .then(function(r){return r.text().then(function(m){clearTimeout(z);var v;try{v=JSON.parse(m);}catch(e){throw{kod:0};}if(!r.ok)throw{kod:r.status};return v;});},function(){clearTimeout(z);throw{kod:0};}); // okul filtresinin sayfası JSON değildir
 }
@@ -47,6 +47,9 @@ function skor(k,isim,puan,kucuk){
 }
 // Profil de aynı yoldan gider: her değişiklik yeni bir kayıttır, en yenisi geçerlidir
 function profilKoy(p,isim){benim={p:p,a:isim};koy('profil',benim);sira=sira.filter(function(q){return q.k!=='profil';});skor('profil',isim,p);}
+// Sınıflar arası maç sonucu: s kazanan, a yenilen, p oyunun sırası, y 1 ise berabere. Aynı maçı birkaç tahta gönderse de bir kez yazılır
+function macKoy(id,s,a,p,y){sira.push({k:'mac',id:id,t:simdi(),v:{a:a,p:p,s:s,y:y},n:0});koy('sira',sira);esitle(true);}
+function macEkle(id,v,t){if(!/^\d+-[A-Z]$/.test(v.a)||!/^\d+-[A-Z]$/.test(v.s))return;if(!MC.some(function(q){return q.id===id;}))MC.push({id:id,a:v.a,p:v.p,s:v.s,y:v.y?1:0,t:t});MC=MC.slice(-300);koy('maclar',MC);}
 function profil(s){return s===SN&&benim||PR[s]||null;}
 
 /* ---- Profil fotoğrafı: foto/<sınıf> = {f: resim, t: zaman}. f boşsa kaldırılmıştır. Yalnız zamanı değişen fotoğraf yeniden indirilir ---- */
@@ -96,7 +99,7 @@ function yerlestir(v,kim){SI[SN]=v[0];if(v[1]){var h=HA[haftaNo()]=HA[haftaNo()]
 /* ---- Eşitleme ---- */
 function kuyruk(){ // sıradakileri birer birer gönderir
   if(!sira.length)return Promise.resolve();var q=sira[0],yol='skor/'+ad(q.k)+'/'+q.id;
-  function cik(){sira=sira.filter(function(r){return r!==q;});if(q.k!=='profil')LI[ad(q.k)]=diz((LI[ad(q.k)]||[]).concat([{a:q.v.a,p:q.v.p,s:q.v.s,t:q.t,y:q.v.y}]),q.v.y);koy('liste',LI);koy('sira',sira);return kuyruk();}
+  function cik(){sira=sira.filter(function(r){return r!==q;});if(q.k==='mac')macEkle(q.id,q.v,q.t);else if(q.k!=='profil')LI[ad(q.k)]=diz((LI[ad(q.k)]||[]).concat([{a:q.v.a,p:q.v.p,s:q.v.s,t:q.t,y:q.v.y}]),q.v.y);koy('liste',LI);koy('sira',sira);return kuyruk();}
   return iste(yol,{a:q.v.a,p:q.v.p,s:q.v.s,y:q.v.y||0,t:{'.sv':'timestamp'}}).then(cik,function(e){
     if(!e.kod||e.kod>=500||e.kod===429)throw e;
     // Reddedildi: ya daha önce ulaştı (kayıt değiştirilemez) ya da geçersiz
@@ -113,9 +116,9 @@ function yukle(){ // kendi sınıfının durumu; cevaptaki zaman sunucu saatini 
 function cek(){
   var no=haftaNo();
   return Promise.all([iste('skor'),iste('sinif'),no===null?null:iste('hafta')]).then(function(r){
-    var y={},k,pr={};for(k in r[0]||{}){var l=[],i;if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
+    var y={},k,pr={};MC=[];for(k in r[0]||{}){var l=[],i;if(k==='mac'){for(i in r[0][k]){var z=r[0][k][i];if(z&&temiz(z.s)&&temiz(z.a))MC.push({id:i,a:temiz(z.a),s:temiz(z.s),p:+z.p||0,y:z.y?1:0,t:+z.t||0});}MC.sort(function(p,q){return p.t-q.t;});continue;}if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
     var es=HA[no]||{};LI=y;PR=pr;koy('profiller',PR);if(!benim&&PR[SN]){benim={p:PR[SN].p,a:PR[SN].a};koy('profil',benim);}SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
-    gecis(es,HA[no]||{});oku=Date.now();koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
+    gecis(es,HA[no]||{});oku=Date.now();koy('maclar',MC);koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
   });
 }
 function kazanan(h,a){var b=null,v=HA[h]||{};for(var s in v)if(v[s][a]>0&&(!b||v[s][a]>v[b][a]))b=s;return b;}
@@ -207,7 +210,7 @@ function durumYaz(){
 
 O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
-  profil:profil,profilKoy:profilKoy,fotoKoy:fotoKoy,foto:function(s){return FO[s]?FO[s].f:'';},ic:{olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
+  profil:profil,profilKoy:profilKoy,macKoy:macKoy,maclar:function(){return MC;},fotoKoy:fotoKoy,foto:function(s){return FO[s]?FO[s].f:'';},ic:{var_:var_,iste:iste,simdi:simdi,adres:function(y){return OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+y+'.json';},olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}
 O.baslat=function(){var s=null;try{s=sessionStorage.getItem('pardusac');sessionStorage.removeItem('pardusac');}catch(e){}O.menu();if(s)O.oyunlar.forEach(function(o){if(o.id===s)O.ac(o);});};
 })();

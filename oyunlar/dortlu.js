@@ -29,6 +29,7 @@ basla:function(a){
   g.h.forEach(function(e){var dl=O.el('tas delik',e);dl.style.background='#0d1f38';});
   M=a.masa({K:K,s:{t:O.dizi(42,0),sira:0},adlar:['Kırmızı','Sarı'],d:[2,4,11],ciz:function(M){
     var d=dort(M.s.t),i=M.s.son;
+    M.s.t.forEach(function(v,j){if(v&&j!==i&&g.h[j].firstChild.classList.contains('delik')){g.h[j].innerHTML='';O.el('tas p'+(v-1),g.h[j]);}}); // yarım maça dönünce
     if(i!==undefined){var e=g.h[i];e.innerHTML='';e.style.overflow='visible';var t=O.el('tas p'+(M.s.t[i]-1),e);
       t.style.setProperty('--d',Math.floor(i/7)+1);t.style.animation='dus '+(.09*(Math.floor(i/7)+1)+.08)+'s ease-in';a.halka(e,M.s.t[i]===1?'#e8503f':'#ffb41f',.8,90*(Math.floor(i/7)+1)+60);a.sure(function(){O.gurultu(.06,500,.5);},90*(Math.floor(i/7)+1)+60);}
     if(d){a.cizgi(g.h[d[0]],g.h[d[3]],'#fff',500);d.forEach(function(i,n){a.patla(g.h[i],M.s.t[i]===1?'#e8503f':'#ffb41f',12,540+n*90);});}

@@ -1,6 +1,16 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'23 Aralık 2026',b:'Sınıflar arası maç',l:[
+  'Başka sınıfla canlı maç yapabilirsin. Alttaki zile dokun, oyunu ve sınıfı seç, daveti gönder.',
+  'Satranç, dama, tavla, okey, mangala, dörtlü bağla, reversi, nokta kutu ve XOX oynanır. Okeye en çok dört sınıf oturur, boş yerlere bilgisayar geçer.',
+  'Çıkan ya da bağlantısı kopan sınıfın yerine 20 saniye sonra bilgisayar oynar. Dönünce maç kaldığı yerden sürer.',
+  'Sonuçlar sınıf profiline işlenir.'
+]},
+{g:'23 Aralık 2026',b:'Satranç',l:[
+  'Bilgisayarın seviyeleri yeniden ayarlandı, artık o puandaki bir insana daha yakın oynuyor.',
+  'Bilgisayar bilinen açılışları oynuyor ve süreli maçta süresini daha iyi kullanıyor.'
+]},
 {g:'22 Aralık 2026',b:'Sınıf profilleri',l:[
   'Her sınıfın bir profili var. Kapışmada bir sınıfa dokununca başarıları, haftalık puanları ve en iyi oyuncuları açılır.',
   'Sağ üstte sınıfının adına dokunup profilini düzenleyebilirsin: renk, desen, resim, çerçeve, unvan, takma ad ve fotoğraf. Fotoğrafın bütün tahtalarda görünür.',

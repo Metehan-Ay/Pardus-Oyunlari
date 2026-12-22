@@ -24,13 +24,3 @@ self.addEventListener('fetch',function(e){if(e.request.method!=='GET'||new URL(e
  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(function(r){if(r.ok){var k=r.clone();caches.open(AD).then(function(c){c.put(e.request,k);});}return r;}).catch(function(){return caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||caches.match('index.html');});}));});
 `);
 console.log('site:',dosyalar.length,'dosya');
-// Acil kapatma: site de aynı sayfaya döner, telefonda saklanan kopya silinir
-const AF=path.join(K,'ACIL-KAPAT.txt');
-if(fs.existsSync(AF)){
-  const sil=/^\s*S[Iİ]L\s*$/i.test(fs.readFileSync(AF,'utf8'));
-  fs.rmSync(path.join(C,'oyunlar'),{recursive:true});fs.mkdirSync(path.join(C,'oyunlar'));
-  fs.writeFileSync(path.join(C,'oyunlar/liste.js'),'window.PARDUS_SURUM='+Math.floor(Date.now()/1000)+';window.PARDUS_LISTE=[];');
-  fs.writeFileSync(path.join(C,'sw.js'),"self.addEventListener('install',function(){self.skipWaiting();});self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));}).then(function(){return self.registration.unregister();}));});");
-  fs.writeFileSync(path.join(C,'index.html'),'<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pardus Oyunları</title><style>html,body{margin:0;height:100%;background:#101820;color:#e6edf3;font-family:sans-serif;text-align:center}.karo{padding:20vh 8vw}h1{color:#ffb41f}</style><body><script>'+fs.readFileSync(path.join(__dirname,'acil/kapat.js'),'utf8').replace('/*SIL*/false',String(sil))+'O.menu();navigator.serviceWorker&&navigator.serviceWorker.register("sw.js").catch(function(){});</script></body></html>');
-  console.log('site: ACİL KAPALI',sil?'SİL':'');
-}
