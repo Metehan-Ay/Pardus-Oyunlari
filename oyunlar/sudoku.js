@@ -43,11 +43,11 @@ basla:function(a){
     g.h.forEach(function(e,i){
       var v=t[i],R=Math.floor(i/9),C=i%9,yakin=R===r||C===k||(Math.floor(R/3)===Math.floor(r/3)&&Math.floor(C/3)===Math.floor(k/3));
       e.textContent=v||'';e.style.color=sabit[i]?'#0a1016':v===c[i]?'#1f6fb2':'#c92a2a';
-      e.style.background=i===sec?'#ffb41f':v&&v===t[sec]?'#ffdf9a':yakin?'#dfe9e2':'#f2f5f7';
+      e.style.background=i===sec?'#ffb41f':v&&v===t[sec]?'#ffdf9a':yakin?'#dbe8f3':'#fbfaf5';
     });
     tus.forEach(function(e,i){e.className='tus'+(t.filter(function(v,j){return v===i+1&&v===c[j];}).length===9?' sonuk':'');});
     a.durum('Boş: '+t.filter(function(v){return !v;}).length+' &nbsp; Yanlış: '+hata);
   }
-  ciz();
+  g.el.style.boxShadow='0 0 0 .5rem #2c4a66,0 0 0 .7rem #6f93b3,0 .9rem 2rem .5rem rgba(0,0,0,.5)';ciz();
 }});
 })();

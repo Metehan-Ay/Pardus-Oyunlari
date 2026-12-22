@@ -31,9 +31,9 @@ basla:function(a){
   var tut=-1;g.el.addEventListener('pointerup',function(){if(izl.length){a.sure(function(){if(izl.length){izl=[];sec=-1;boya();}},0);}});
   var l=O.el('',a.panel());l.style.cssText='display:flex;flex-wrap:wrap;justify-content:center';
   function renk(q,i){return a.iki?(q.o?'#ffb41f':'#e8503f'):RN[i%12];}
-  function boya(){g.h.forEach(function(e,i){var r=null;kl.forEach(function(q,k){if(q.b&&q.h.indexOf(i)>=0)r=renk(q,k);});e.innerHTML='<span style="display:flex;width:90%;height:90%;border-radius:22%;align-items:center;justify-content:center;background:'+(i===sec||izl.indexOf(i)>=0?'#f2f5f7':r||'transparent')+';color:'+(i===sec||r||izl.indexOf(i)>=0?'#0a1016':'#f2f5f7')+'">'+t[i]+'</span>';e.style.background='#1d2b38';});}
-  function liste(){l.innerHTML=kl.map(function(q,i){return '<span style="margin:.3rem;padding:.4rem .8rem;border-radius:.5rem;font-size:1.45rem;font-weight:bold;background:'+(q.b?renk(q,i):'#26384a')+';color:'+(q.b?'#0a1016':'#f2f5f7')+'">'+q.w+'</span>';}).join('');
+  function boya(){g.h.forEach(function(e,i){var r=null;kl.forEach(function(q,k){if(q.b&&q.h.indexOf(i)>=0)r=renk(q,k);});e.innerHTML='<span style="display:flex;width:90%;height:90%;border-radius:22%;align-items:center;justify-content:center;background:'+(i===sec||izl.indexOf(i)>=0?'#1f5f9a':r||'transparent')+';color:'+(i===sec||izl.indexOf(i)>=0?'#fff':r?'#fff':'#33270f')+'">'+t[i]+'</span>';e.style.background=(i%W+Math.floor(i/W))%2?'#f6edd6':'#f1e6ca';});}
+  function liste(){l.innerHTML=kl.map(function(q,i){return '<span style="margin:.3rem;padding:.4rem .8rem;border-radius:.5rem;font-size:1.45rem;font-weight:bold;background:'+(q.b?renk(q,i):'#26384a')+';color:'+(q.b?'#fff;text-decoration:line-through;opacity:.8':'#f2f5f7')+'">'+q.w+'</span>';}).join('');
     a.durum(a.iki?'Kırmızı '+p[0]+' – Sarı '+p[1]+' &nbsp; Sıra: '+(sira?'Sarı':'Kırmızı'):'Bulunan: '+p[0]+' / '+kl.length);}
-  boya();liste();
+  g.el.classList.add('gazete');boya();liste();
 }});
 })();

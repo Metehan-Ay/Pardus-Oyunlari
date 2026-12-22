@@ -110,16 +110,22 @@ var S={
   kucul:'<path d="M36 8v28H8M92 36H64V8M64 92V64h28M8 64h28v28" fill="none" stroke="currentColor" stroke-width="11"/>'
 };
 // Son sürüm açılır; eskiler düğmeyle sırayla gösterilir
+function yenilikNo(){var s=window.PARDUS_YENILIK[0];return s.g+'|'+s.b;}
+// Son sürüm açılır; "Eski sürümler" bütün eskileri listeler, dokunulan açılır
 function yenilikPencere(){
-  var p=O.el('perde',document.body),k=O.el('sonuc yenilik',p),Y=window.PARDUS_YENILIK,i=0;
-  function goster(){
-    var s=Y[i];k.innerHTML='<h2>Yenilikler</h2><div class="yliste"><h3>'+s.g+(i?'':' · son sürüm')+'</h3><ul>'+s.l.map(function(m){return '<li>'+m+'</li>';}).join('')+'</ul></div>';
-    var d=O.el('ysayfa',k);
-    if(i>0){var y=O.el('dugme',d,'<span>Daha yeni</span>');O.dokun(y,function(){O.ses('tik');i--;goster();});}
-    if(i<Y.length-1){var e=O.el('dugme',d,'<span>Eski sürümler</span>');O.dokun(e,function(){O.ses('tik');i++;goster();});}
-    var c=O.el('dugme ana',d,'<span>Kapat</span>');O.dokun(c,function(){O.ses('tik');p.remove();});
+  var p=O.el('perde',document.body),k=O.el('sonuc yenilik',p),Y=window.PARDUS_YENILIK;
+  function dg(d,ad,fn,c){O.dokun(O.el('dugme'+(c||''),d,'<span>'+ad+'</span>'),function(){O.ses('tik');fn();});}
+  function kapat(d){dg(d,'Kapat',function(){p.remove();},' ana');}
+  function goster(i){
+    var s=Y[i];k.innerHTML='<h2>'+(i?s.b:'Yenilikler')+'</h2><div class="yliste"><h3>'+s.g+(i?'':' · son sürüm')+'</h3><ul>'+s.l.map(function(m){return '<li>'+m+'</li>';}).join('')+'</ul></div>';
+    var d=O.el('ysayfa',k);if(Y.length>1)dg(d,'Eski sürümler',liste);if(i)dg(d,'Son sürüm',function(){goster(0);});kapat(d);
   }
-  goster();O.dokun(p,function(e){if(e&&e.target===p)p.remove();});
+  function liste(){
+    k.innerHTML='<h2>Eski sürümler</h2>';var l=O.el('yeski',k);
+    Y.forEach(function(s,i){if(i)O.dokun(O.el('ysatir',l,'<span>'+s.b+'</span><i>'+s.g+'</i>'),function(){O.ses('tik');goster(i);});});
+    var d=O.el('ysayfa',k);dg(d,'Son sürüm',function(){goster(0);});kapat(d);
+  }
+  goster(0);O.dokun(p,function(e){if(e&&e.target===p)p.remove();});
 }
 /* Pencere ekrana sığmazsa kaydırma çubuğu yerine bütün olarak küçülür; büyük ekranda olduğu gibi kalır */
 function sonucSigdir(){
@@ -179,24 +185,7 @@ if(window.MutationObserver)new MutationObserver(cubukSonra).observe(cubuk,{child
 window.addEventListener('resize',function(){birim();tamYaz();cubukSigdir();boyutcular.forEach(function(f){f();});});
 function temizle(){
   if(simdiki){simdiki.kapat();simdiki=null;}
-  boyutcular=[];ust.innerHTML='';sahne.innerHTML='';cubuk.innerHTML='';
-}
-
-var TAC='<path d="M12 74L6 28l24 20L50 14l20 34 24-20-6 46z" fill="#ffc83a" stroke="#5a3a08" stroke-width="6" stroke-linejoin="round"/><path d="M14 82h72" stroke="#ffc83a" stroke-width="10" stroke-linecap="round"/>';
-function sonlar(){var l=null;try{l=JSON.parse(oku('sonlar'));}catch(e){}return Array.isArray(l)?l:[];}
-// Oyunun bir zorluğunda bütün sınıfların birincisi bizdeyse kutucukta taç görünür
-function bizde(o){return rekorAnahtar(o).some(function(q){var l=O.ag.liste(q[1]);return l.length&&l[0].s===O.ag.sinif();});}
-/* Menünün sol sütunu: haftanın kapışması, son oynananlar, günün oyunu */
-function yanKur(yn){
-  yn.innerHTML='';var ag=O.ag&&O.ag.acik();
-  function bul(id){return O.oyunlar.filter(function(o){return o.id===id;})[0];}
-  function kart(ad,sag,c){var k=O.el('ykart '+(c||''),yn,'<h3>'+ad+(sag?'<small>'+sag+'</small>':'')+'</h3>');return k;}
-  function git(k,o){O.dokun(k,function(){O.ses('tik');O.ac(o);});}
-  if(ag){var z=O.ag.ozet(),k=kart('Haftanın kapışması',z.kalan?z.kalan+' kaldı':'','kap');
-    z.l.forEach(function(q){var en=Math.max(1,q.l.length?q.l[0][1]:1),e=O.el('ykap',k,'<h4>'+q.ad+'</h4>'+q.l.slice(0,3).map(function(s,i){return '<div class="'+(s[0]===O.ag.sinif()?'biz':'')+(i||!s[1]?'':' bir')+'"><b>'+s[0]+'</b><u><em style="width:'+(s[1]?Math.max(5,s[1]/en*100):0)+'%"></em></u><i>'+s[1]+'</i></div>';}).join(''));O.dokun(e,function(){O.ses('tik');O.ag.sekme(q.id);O.ag.pencere();});});}
-  var g=new Date(),n=g.getFullYear()*372+g.getMonth()*31+g.getDate(),gl=O.oyunlar.filter(function(o){return o.id!=='simit'&&o.id!=='savunma';}),go=gl.length&&gl[n*17%gl.length];
-  if(go){var gk=kart('Günün oyunu','','gunun');gk.style.backgroundColor=go.renk;O.el('yres',gk,O.svg(go.ikon));O.el('yad',gk,go.ad);git(gk,go);}
-  var sl=sonlar().map(bul).filter(Boolean).slice(0,ag?3:6);if(sl.length){var sk=kart('Son oynananlar'),iz=O.el('yson',sk);sl.forEach(function(o){var e=O.el('',iz,'<div style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><span>'+o.ad+'</span>');git(e,o);});}
+  boyutcular=[];sahne.style.backgroundImage='';ust.innerHTML='';sahne.innerHTML='';cubuk.innerHTML='';
 }
 
 /* ---- Menü: oyunlar tek ekrana sığar, kaydırma gerekmez. Türler alttan seçilir. ---- */
@@ -204,15 +193,15 @@ var TUR=[['','Tümü'],['hareket','Hareketli'],['masa','Masa'],['zeka','Bulmaca'
 O.menu=function(){
   temizle();O.acikOyun=null;var ag=O.ag&&O.ag.acik();
   O.el('ad',ust,'<h1>Pardus Oyunları</h1><p>Oynamak istediğin oyuna bir kez dokun.</p>');if(ag){dugme(ust,S.kapis,'Kapışma',function(){O.ses('tik');O.ag.pencere();});O.el('sinifim',ust,O.ag.sinif());}
-  var ana=O.el('anamenu',sahne),yn=O.el('yanmenu',ana),m=O.el('',ana);m.id='menu';yanKur(yn);if(ag)O.ag.dinle(function(){if(!document.body.contains(yn))return false;yanKur(yn);});
+  var m=O.el('',sahne);m.id='menu';
   var liste=O.oyunlar.filter(function(o){return !tur||(tur==='iki'?o.iki:o.tur===tur);});
   var karolar=liste.map(function(o){
-    var k=O.el('karo',m,'<div class="resim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+(ag&&bizde(o)?'<em class="tac">'+O.svg(TAC)+'</em>':'')+'</div><div class="isim"><span>'+o.ad+'</span>'+(o.iki?'<i>'+(o.kisi?'2-'+o.kisi:'2')+' kişi</i>':'')+'</div>');
+    var k=O.el('karo',m,'<div class="resim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><div class="isim"><span>'+o.ad+'</span>'+(o.iki?'<i>'+(o.kisi?'2-'+o.kisi:'2')+' kişi</i>':'')+'</div>');
     O.dokun(k,function(){O.ses('tik');O.ac(o);});
     return k;
   });
   function yerles(){
-    var W=m.clientWidth*.99,H=sahne.clientHeight*.98,n=karolar.length,en=0,es=1;
+    var W=sahne.clientWidth*.96,H=sahne.clientHeight*.98,n=karolar.length,en=0,es=1;
     for(var s=2;s<=12;s++){var b=Math.min(W/s,H/Math.ceil(n/s)*1.4);if(b>en){en=b;es=s;}}
     var sat=Math.ceil(n/es),g=Math.floor(Math.min(W/es,H/sat*1.7)),y=Math.floor(Math.min(H/sat,g*.8)),yazi=Math.min(y*.135,g*(W<H?.105:.088)),bos=Math.max(2,Math.round(g*.02));
     m.style.gridTemplateColumns='repeat('+es+','+g+'px)';
@@ -222,7 +211,7 @@ O.menu=function(){
   var d=O.el('',cubuk);
   TUR.forEach(function(t){dugme(d,'',t[1],function(){tur=t[0];O.ses('tik');O.menu();},t[0]===tur?'secili':'');});
   var sg=O.el('',cubuk);dugme(sg,S.kupa,'Liderlik',function(){O.ses('tik');rekorPencere();});
-  if(window.PARDUS_YENILIK){var yd=dugme(sg,S.yildiz,'Yenilikler',function(){O.ses('tik');yd.classList.remove('nokta');O.yaz('yenilik.gordu',window.PARDUS_YENILIK[0].g);yenilikPencere();});if(O.oku('yenilik.gordu')!==window.PARDUS_YENILIK[0].g)yd.classList.add('nokta');}
+  if(window.PARDUS_YENILIK){var yd=dugme(sg,S.yildiz,'Yenilikler',function(){O.ses('tik');yd.classList.remove('nokta');O.yaz('yenilik.gordu',yenilikNo());yenilikPencere();});if(O.oku('yenilik.gordu')!==yenilikNo())yd.classList.add('nokta');}
   genelDugmeler(sg);
   yerles();
 };
@@ -230,11 +219,12 @@ O.menu=function(){
 /* ---- Oyun aç ---- */
 // z: 0 kolay, 1 orta, 2 zor. iki: aynı ekranda sırayla iki kişi.
 O.ac=function(o,z,iki){
-  temizle();var sn=sonlar().filter(function(q){return q!==o.id;});sn.unshift(o.id);yaz('sonlar',JSON.stringify(sn.slice(0,6)));O.acikOyun=o.id;yaz('son',Date.now());
+  temizle();O.acikOyun=o.id;yaz('son',Date.now());
   var kayit=(oku('mod.'+o.id)||'0').split('');
   if(z===undefined){z=+kayit[0]||0;iki=kayit[1]==='i'||+kayit[1]||0;}
   iki=o.iki?(iki===true?2:iki||0):0;if(iki<2||iki>(o.kisi||2))iki=0;yaz('mod.'+o.id,z+(iki?''+iki:''));
-  O.el('ad',ust,'<h1>'+o.ad+'</h1><p>'+o.nasil+'</p>');
+  sahne.style.backgroundImage='radial-gradient(ellipse at 50% 45%,'+o.renk+'66,'+o.renk+'00 72%)';
+  var rz=O.el('oyunikon',ust,O.svg(o.ikon));rz.style.backgroundColor=o.renk;O.el('ad',ust,'<h1>'+o.ad+'</h1><p>'+o.nasil+'</p>');
   var durum=O.el('',ust);durum.id='durum';
   var sol=O.el('',cubuk),orta=O.el('',cubuk),sag=O.el('',cubuk);
   dugme(sol,S.menu,'Menü',O.menu,'ana');
@@ -334,7 +324,8 @@ function Api(o,z,iki,durum){
   var kok=O.el('oyun',sahne),orta=O.el('orta',kok),yan=null;
   a.z=z;a.iki=iki>1;a.kisi=iki||1;a.orta=orta;a.kok=kok;
   a.kapat=function(){canli=false;zamanlar.forEach(function(z){clearTimeout(z);clearInterval(z);});};
-  a.durum=function(t){durum.innerHTML=t;};
+  // Durum yazısı parçalara ayrılıp kart olarak gösterilir: "Puan: 5 &nbsp; Hamle: 3"
+  var durumT=null;a.durum=function(t){if(t===durumT)return;durumT=t;durum.innerHTML=t?t.split(/\s*&nbsp;\s*/).filter(Boolean).map(function(q){var m=/^([^:<]{1,18}): (.+)$/.exec(q);return '<span class="cip">'+(m?'<i>'+m[1]+'</i>'+m[2]:q)+'</span>';}).join(''):'';};
   a.sure=function(fn,ms){var z=setTimeout(function(){if(canli)fn();},ms);zamanlar.push(z);return z;};
   a.tekrar=function(fn,ms){var z=setInterval(function(){if(canli)fn();},ms);zamanlar.push(z);return z;};
   // Dokunma ile algılanma arasındaki gecikme için hoş görülen süre (saniye)
@@ -398,7 +389,8 @@ function Api(o,z,iki,durum){
   };
   a.tuval=function(w,h,fn,ciz){
     var c=document.createElement('canvas'),x=c.getContext('2d');orta.appendChild(c);
-    if(w/h>1.15&&!kok.querySelector('.yatir')){var cv=O.el('yatir',kok,O.svg('<rect x="34" y="14" width="32" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="58" width="56" height="32" rx="6" fill="currentColor" opacity=".9"/><path d="M80 30a26 26 0 0 0-14-14" fill="none" stroke="#ffb41f" stroke-width="6" stroke-linecap="round"/><path d="M84 22l-3 12-10-6z" fill="#ffb41f"/>')+'<b>Telefonu yan çevir</b><span>Bu oyun yatay ekranda daha büyük görünür. Kapatmak için dokun.</span>');O.dokun(cv,function(){cv.remove();});} // dikey telefonda geniş oyunc.style.borderRadius='.7rem';c.style.boxShadow='0 .5rem 1.6rem rgba(0,0,0,.5)';
+    if(w/h>1.15&&!kok.querySelector('.yatir')){var cv=O.el('yatir',kok,O.svg('<rect x="34" y="14" width="32" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="58" width="56" height="32" rx="6" fill="currentColor" opacity=".9"/><path d="M80 30a26 26 0 0 0-14-14" fill="none" stroke="#ffb41f" stroke-width="6" stroke-linecap="round"/><path d="M84 22l-3 12-10-6z" fill="#ffb41f"/>')+'<b>Telefonu yan çevir</b><span>Bu oyun yatay ekranda daha büyük görünür. Kapatmak için dokun.</span>');O.dokun(cv,function(){cv.remove();});} // dikey telefonda geniş oyun
+    c.style.borderRadius='.7rem';c.style.boxShadow='0 .5rem 1.6rem rgba(0,0,0,.5)';
     x.en=w;
     a.boyut(function(){
       var b=Math.min(orta.clientWidth/w,orta.clientHeight/h),gw=Math.floor(w*b),gh=Math.floor(h*b),r=O.oran(gw);
@@ -525,7 +517,7 @@ function Api(o,z,iki,durum){
     // Beklemeli açılır ki hızlı dokunuşlar yanlışlıkla düğmeye denk gelmesin.
     a.sure(function(){if(rek&&rek.girer)isimSor(rek,sonuc);else sonuc();},bekle||900);
     function sonuc(yeni){
-      var p=O.el('perde',sahne),k=O.el('sonuc',p,'<h2>'+baslik+'</h2><p>'+(alt||'')+'</p>'+(rek?rekorTablo(rek.k,yeni):'')),d=O.el('',k),hazir=false;
+      var p=O.el('perde',sahne),k=O.el('sonuc bitis'+(iyi?' iyi':''),p,'<div class="amblem" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><h2>'+baslik+'</h2><p>'+(alt||'')+'</p>'+(rek?rekorTablo(rek.k,yeni):'')),d=O.el('',k),hazir=false;
       a.sure(function(){hazir=true;},350);
       (ek||[]).forEach(function(q,i){dugme(d,'',q[0],function(){if(hazir)q[1]();},i?'':'ana');});
       dugme(d,'','Tekrar oyna',function(){if(hazir)O.ac(o,z,iki);},ek?'':'ana');

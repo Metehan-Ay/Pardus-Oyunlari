@@ -16,9 +16,9 @@ basla:function(a){
     var j=sec;sec=-1;isaret();mesgul=true;degis(i,j);boya(i);boya(j);a.kaydir(g,i,j,150);a.kaydir(g,j,i,150);
     a.sure(function(){if(uclu().g.length){hamle--;zincir=0;patlat([i,j]);}else{degis(i,j);boya(i);boya(j);a.kaydir(g,i,j,150);a.kaydir(g,j,i,150);O.ses('kotu');a.sure(function(){mesgul=false;},160);}},190);
   }
-  var g=a.izgara(N,N,bas);
+  var g=a.izgara(N,N,bas);g.el.classList.add('pirilti');
   a.tasi(g,function(){},null,function(i,j){if(mesgul||surdu===Date.now())return;var dx=j%N-i%N,dy=(Math.floor(j/N)-Math.floor(i/N));if(sec!==i&&sec>=0||t[i]<0)return;if(sec<0){if(son0===i)return;sec=i;}son0=i;bas(Math.abs(dx)>=Math.abs(dy)?i+(dx>0?1:-1):i+(dy>0?N:-N));a.sure(function(){son0=-1;},200);});
-  g.h.forEach(function(e,i){e.style.background=(i%N+Math.floor(i/N))%2?'#1a2734':'#213140';e.style.padding='calc(var(--h)*.07)';});
+  g.h.forEach(function(e,i){e.style.background=(i%N+Math.floor(i/N))%2?'#1b1730':'#251f42';e.style.padding='calc(var(--h)*.07)';});
   function isaret(){g.h.forEach(function(e,i){e.style.boxShadow=i===sec?'inset 0 0 0 calc(var(--h)*.07) #ffb41f':'none';});}
   function boya(i){g.h[i].innerHTML=t[i]<0?'':'<div style="width:100%;height:100%">'+svg(t[i],yl[i])+'</div>';}
   function yaz(){a.durum('Puan: '+puan+' / '+hedef+' &nbsp; Hamle: '+hamle);}

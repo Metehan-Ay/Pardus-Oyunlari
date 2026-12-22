@@ -35,7 +35,7 @@ basla:function(a){
       var v=M.s.t[i];
       if(v!==eski[i]){e.innerHTML='<div class="tas" style="background:'+(v===1?'#20262c':'#eef1f3')+'"></div>';eski[i]=v;e.className='h cevir';if(M.son!==undefined&&M.son!==null&&i!==M.son)e.firstChild.style.animationDelay=(Math.max(Math.abs((i>>3)-(M.son>>3)),Math.abs((i&7)-(M.son&7)))*.07)+'s';}
       else e.className='h'+(h.indexOf(i)>=0?' hedef':'');
-      e.style.background=M.son===i?'#49a873':'#2e8b57';
+      e.style.background=M.son===i?'#5cbd86':'linear-gradient(135deg,#349a62,#267a4b)';
     });
     if(M.son!==null&&M.son!==sonH){sonH=M.son;a.halka(g.h[M.son],'#fff',1);a.patla(g.h[M.son],M.s.t[M.son]===1?'#20262c':'#eef1f3',7);}
   }});

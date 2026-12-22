@@ -10,10 +10,9 @@ basla:function(a){
   function yeni(){p={k:siradaki,x:3,y:0,h:P[siradaki].map(function(b){return b.slice();})};siradaki=cek();
     if(!sigar(p.h,p.x,p.y))a.bitti('Bloklar doldu','Puan: '+puan+', satır: '+satir+'. '+a.rekor(puan),false);}
   function sigar(h,x,y){return h.every(function(b){var X=b[0]+x,Y=b[1]+y;return X>=0&&X<W&&Y>=0&&Y<H&&t[Y*W+X]<0;});}
-  function kare(x,X,Y,r,s){x.fillStyle=r;x.globalAlpha=s||1;x.fillRect(X*B+1,Y*B+1,B-2,B-2);if(!s){x.fillStyle='rgba(255,255,255,.3)';x.fillRect(X*B+1,Y*B+1,B-2,5);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(X*B+1,Y*B+B-6,B-2,5);}x.globalAlpha=1;}
+  function kare(x,X,Y,r,s){var u=X*B+1,v=Y*B+1,e=B-2;if(s){x.globalAlpha=.16;x.fillStyle=r;O.kutu(x,u,v,e,e,5);x.fill();x.globalAlpha=.75;x.strokeStyle=r;x.lineWidth=2;O.kutu(x,u+1,v+1,e-2,e-2,4);x.stroke();x.globalAlpha=1;return;}x.fillStyle=r;O.kutu(x,u,v,e,e,5);x.fill();x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.moveTo(u+2,v+e-1);x.lineTo(u+e-2,v+e-1);x.lineTo(u+e-7,v+e-7);x.lineTo(u+7,v+e-7);x.fill();x.fillStyle='rgba(255,255,255,.42)';x.beginPath();x.moveTo(u+2,v+1);x.lineTo(u+e-2,v+1);x.lineTo(u+e-7,v+7);x.lineTo(u+7,v+7);x.fill();x.fillStyle='rgba(255,255,255,.14)';O.kutu(x,u+7,v+7,e-14,e-14,2);x.fill();}
   function ciz(x){
-    x.fillStyle=O.RENK.koyu;x.fillRect(0,0,W*B+130,H*B);x.fillStyle='#1d2b38';x.fillRect(W*B,0,130,H*B);
-    x.fillStyle='#0f1921';for(var c=0;c<W;c+=2)x.fillRect(c*B,0,B,H*B);
+    O.sabit(x,'kuyu',function(x){x.fillStyle=O.gecis(x,0,H*B,'#16233a','#0b111c');x.fillRect(0,0,W*B+130,H*B);x.strokeStyle='rgba(150,185,240,.09)';x.lineWidth=1;x.beginPath();for(var c=1;c<W;c++){x.moveTo(c*B,0);x.lineTo(c*B,H*B);}for(c=1;c<H;c++){x.moveTo(0,c*B);x.lineTo(W*B,c*B);}x.stroke();x.fillStyle=O.gecis(x,0,H*B,'#2b3f5e','#1a2740');x.fillRect(W*B,0,130,H*B);x.fillStyle='#4b6796';x.fillRect(W*B,0,4,H*B);x.fillStyle='rgba(8,14,26,.55)';O.kutu(x,W*B+15,50,104,84,10);x.fill();});
     t.forEach(function(v,i){if(v>=0)kare(x,i%W,Math.floor(i/W),R[v]);});
     var y=p.y;while(sigar(p.h,p.x,y+1))y++;
     p.h.forEach(function(b){kare(x,b[0]+p.x,b[1]+y,R[p.k],.28);});

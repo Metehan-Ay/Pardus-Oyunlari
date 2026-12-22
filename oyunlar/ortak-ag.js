@@ -7,7 +7,7 @@ function al(k,v){var s=O.oku('ag.'+k);if(s===null)return v;try{return JSON.parse
 function koy(k,v){O.yaz('ag.'+k,JSON.stringify(v));}
 var OK=window.PARDUS_OKUL;if(OK&&OK.adres&&OK.kod)koy('okul',OK);else OK=al('okul',null);
 var var_=!!(OK&&OK.adres&&OK.kod&&window.fetch),SN=al('sinif',null);
-var sira=al('sira',[]),LI=al('liste',{}),SI=al('siniflar',{}),HA=al('haftalar',{}),OY=al('oyunlar',{}),oku=al('okundu',0),fark=al('saat',null),haber=[],dinle=[],mesgul=false,bekle=0,hata=false,gonT=0,gonV='';
+var sira=al('sira',[]),LI=al('liste',{}),SI=al('siniflar',{}),HA=al('haftalar',{}),oku=al('okundu',0),fark=al('saat',null),haber=[],dinle=[],mesgul=false,bekle=0,hata=false,gonT=0,gonV='';
 if(!Array.isArray(sira))sira=[];
 // Bir kerelik düzeltme: 11-E tahtasında yanlışlıkla 9-E seçilmişti. İlerleme aynen kalır, sonradan 9-E seçen gerçek bir tahtaya dokunmaz.
 if(!al('duzelt1',0)){
@@ -85,22 +85,12 @@ function yukle(){ // kendi sınıfının durumu; cevaptaki zaman sunucu saatini 
 function cek(){
   var no=haftaNo();
   return Promise.all([iste('skor'),iste('sinif'),no===null?null:iste('hafta')]).then(function(r){
-    var y={},k;OY={};for(k in r[0]||{}){var l=[],i;for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}oyunPuan(k,l,no);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
+    var y={},k;for(k in r[0]||{}){var l=[],i;for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
     var es=HA[no]||{};LI=y;SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
-    gecis(es,HA[no]||{});oku=Date.now();koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('oyunlar',OY);koy('okundu',oku);
+    gecis(es,HA[no]||{});oku=Date.now();koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
   });
 }
-// Bütün oyunların kapışması: her oyun ve zorlukta haftanın en iyi sınıfı 3, ikincisi 2, üçüncüsü 1 puan alır. 'g' bütün zamanlardır
-function oyunPuan(k,l,no){
-  var ky=l.some(function(q){return q.y;});
-  function say(h,d){var b={},s=[];d.forEach(function(q){if(q.s&&(b[q.s]===undefined||(ky?q.p<b[q.s]:q.p>b[q.s])))b[q.s]=q.p;});for(var a in b)s.push(a);
-    s.sort(function(p,q){return ky?b[p]-b[q]:b[q]-b[p];}).slice(0,3).forEach(function(a){var i=0;s.forEach(function(z){if(ky?b[z]<b[a]:b[z]>b[a])i++;});var t=OY[h]=OY[h]||{};t[a]=(t[a]||0)+M.max(0,3-i);});}
-  say('g',l);if(no!==null)[no,no-1].forEach(function(h){say(h,l.filter(function(q){return hafta(q.t)===h;}));});
-}
-function hafta(t){return M.floor((t+108e5-3456e5)/HF);}
-function kazanan(h,a){var b=null,v=a==='oyn'?OY[h]:HA[h];for(var s in v||{}){var p=a==='oyn'?v[s]:v[s][a],e=b&&(a==='oyn'?v[b]:v[b][a]);if(p>0&&(!b||p>e))b=s;}return b;}
-// Biten haftalarda kaç kez birinci oldu
-function kupa(s,a){var n=0,no=haftaNo();if(a!=='oyn')for(var h in HA)if(+h<no&&kazanan(h,a)===s)n++;return n;}
+function kazanan(h,a){var b=null,v=HA[h]||{};for(var s in v)if(v[s][a]>0&&(!b||v[s][a]>v[b][a]))b=s;return b;}
 function kalan(){var no=haftaNo();if(no===null)return '';var ms=(no+1)*HF-108e5+3456e5-simdi(),sa=M.max(1,M.ceil(ms/36e5));return sa>=48?M.floor(sa/24)+' gün':sa>=24?'1 gün '+(sa%24?sa%24+' saat':''):sa+' saat';}
 function temiz(s){return String(s||'').replace(/[^0-9A-Z-]/g,'').slice(0,5);}
 function siniflar(v){var y={};for(var k in v||{})if(temiz(k)===k&&v[k])y[k]={sim:+v[k].sim||0,kul:+v[k].kul||0,dal:+v[k].dal||0,t:+v[k].t||0};
@@ -159,23 +149,23 @@ function sinifSor(){
 }
 
 /* ---- Kapışma penceresi ---- */
-var SEK='sim',ZAM='hafta',KUPA='<svg class="kupacik" viewBox="0 0 24 24"><path d="M6 5H2.500c0 4 1.500 6 4.500 6.500M18 5h3.500c0 4-1.500 6-4.500 6.500" fill="none" stroke="#c98a1c" stroke-width="2"/><path d="M6 3h12v6c0 4-2.500 6.500-6 6.500S6 13 6 9z" fill="#ffc83a"/><path d="M11 15h2v3h-2z" fill="#c98a1c"/><path d="M7 18h10v3H7z" fill="#c98a1c"/></svg>';
+var SEK='sim',ZAM='hafta';
 function pencere(){
   var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc kapis',p),u=O.el('kapis-ust',k),g=O.el('kapis-govde',k),d=O.el('',k),dg=[];
   function sec(a,m,fn,su){var e=O.el('dugme',a,m);O.dokun(e,function(){O.ses('tik');fn();ciz();});dg.push([e,su]);}
   var s1=O.el('',u),s2=O.el('',u);
-  sec(s1,'Simit Fırını',function(){SEK='sim';},function(){return SEK==='sim';});sec(s1,'Kule Savunma',function(){SEK='kul';},function(){return SEK==='kul';});sec(s1,'Bütün oyunlar',function(){SEK='oyn';},function(){return SEK==='oyn';});
+  sec(s1,'Simit Fırını',function(){SEK='sim';},function(){return SEK==='sim';});sec(s1,'Kule Savunma',function(){SEK='kul';},function(){return SEK==='kul';});
   sec(s2,'Bu hafta',function(){ZAM='hafta';},function(){return ZAM==='hafta';});sec(s2,'Genel',function(){ZAM='genel';},function(){return ZAM==='genel';});
   function ciz(){
     if(!document.body.contains(p))return false;
     dg.forEach(function(q){q[0].className='dugme'+(q[1]()?' secili':'');});var il=ilerle();yerlestir(il);
-    var no=haftaNo(),h=ZAM==='hafta',v=h?HA[no]||{}:SI,l=[],en=0,a,gc=h&&no!==null?kazanan(no-1,SEK):null,oy=OY[h?no:'g']||{};
-    for(a in SI)l.push({s:a,d:SEK==='oyn'?oy[a]||0:v[a]?v[a][SEK]:0,e:v[a]?v[a].dal||0:0});
+    var no=haftaNo(),h=ZAM==='hafta',v=h?HA[no]||{}:SI,l=[],en=0,a,gc=h&&no!==null?kazanan(no-1,SEK):null;
+    for(a in SI)l.push({s:a,d:v[a]?v[a][SEK]:0,e:v[a]?v[a].dal||0:0});
     l.sort(function(x,y){return y.d-x.d||(SEK==='kul'?y.e-x.e:0)||(x.s<y.s?-1:1);});
     function boy(n){return SEK==='sim'&&!h?gun(n):n;}l.forEach(function(q){en=M.max(en,boy(q.d));});
-    function yazi(q){return SEK==='kul'&&!h?q.d+' <small>yıldız</small>':h||SEK==='oyn'?q.d+' <small>puan</small>':O.simitYz(q.d)+' <small>simit</small>';}
-    g.innerHTML='<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Pazartesi herkes sıfırdan başlar')+'</span><i>'+kalan()+' kaldı</i>':SEK==='oyn'?'Her oyunda en iyi sınıflar puan alır':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
-      '<ol class="kapisma'+(l.length>6?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<span>'+q.s+(q.s===SN?'<small>biz</small>':'')+(function(n){return n?'<small class="kupalar">'+KUPA+n+'</small>':'';})(kupa(q.s,SEK))+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i></li>';}).join('')+'</ol>'+
+    function yazi(q){return SEK==='kul'&&!h?q.d+' <small>yıldız</small>':h?q.d+' <small>puan</small>':O.simitYz(q.d)+' <small>simit</small>';}
+    g.innerHTML='<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Haftalık puanlar her pazartesi yenilenir')+'</span><i>'+kalan()+' kaldı</i>':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
+      '<ol class="kapisma'+(l.length>6?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<span>'+q.s+(q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i></li>';}).join('')+'</ol>'+
       (h&&SEK==='sim'&&il[1]&&il[1].l?'<div class="kalem">'+il[1].l.map(function(q){return '<span>'+q[0]+'<b>'+q[1]+'</b></span>';}).join('')+'</div>':'')+'<div class="bagli">'+durumYaz()+'</div>';
   }
   O.dokun(O.el('dugme ana',d,'Kapat'),function(){O.ses('tik');p.remove();});
@@ -190,13 +180,7 @@ function durumYaz(){
 var KOTU=/^(AMK|AQ|MK|SIK|SİK|PİÇ|PIC|GÖT|GOT|OÇ|MAL|İBNE|IBNE|MEME|TAŞAK|TASAK|GAVAT)$|OROSPU|OROSBU|S[İI]KT|S[İI]KER|S[İI]KE[RY]|S[İI]K[İI][ŞSMYN]|YARRA|YARAK|AMINA|AMCIK|ANANI|ANANIN|KAHPE|P[İI]ÇK|P[İI]Ç[İIL]|PEZEVENK|[İI]BNE|GÖTVER|KALTAK|ŞEREFS|SEREFS|PORNO|H[İI]TLER/;
 O.kotuAd=function(a){return KOTU.test(a);};
 
-// Menüdeki kart: bu haftanın üç kapışmasında sıralama
-function ozet(){
-  yerlestir(ilerle());var no=haftaNo();return{kalan:kalan(),l:[['sim','Simit Fırını'],['kul','Kule Savunma'],['oyn','Bütün oyunlar']].map(function(q){
-    var s=[];for(var a in SI)s.push([a,q[0]==='oyn'?(OY[no]||{})[a]||0:HA[no]&&HA[no][a]?HA[no][a][q[0]]:0]);
-    return{id:q[0],ad:q[1],l:s.sort(function(x,y){return y[1]-x[1]||(x[0]<y[0]?-1:1);})};})};
-}
-O.ag={ozet:ozet,sekme:function(s){SEK=s;ZAM='hafta';},acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
+O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
   ic:{olc:olc,gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}

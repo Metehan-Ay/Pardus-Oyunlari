@@ -9,7 +9,7 @@ basla:function(a){
     if(t.indexOf(true)<0)a.bitti('Hepsi söndü!',hamle+' dokunuşta. '+a.rekor(hamle,true),true);
   },'bosluklu');
   g.h.forEach(function(e){e.innerHTML=O.svg('<path d="M50 22a21 21 0 0 0-12 38q4 4 4 9h16q0-5 4-9a21 21 0 0 0-12-38z" fill="rgba(0,0,0,.2)"/><path d="M42 72h16v5H42zM44 79h12v4H44z" fill="rgba(0,0,0,.3)"/><path d="M40 40q3-9 11-10" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/>');e.style.transition='background-color .16s';});
-  function ciz(){g.h.forEach(function(e,i){e.style.background=t[i]?'#ffd34d':'#1d2b38';e.style.boxShadow=t[i]?'inset 0 0 0 calc(var(--h)*.08) #fff1b8':'none';});
+  function ciz(){g.h.forEach(function(e,i){e.style.background=t[i]?'radial-gradient(circle at 50% 42%,#fff3b8,#ffc62e 70%)':'#22323f';e.style.boxShadow=t[i]?'inset 0 0 0 calc(var(--h)*.05) #fff1b8,0 0 calc(var(--h)*.3) rgba(255,205,70,.6)':'inset 0 calc(var(--h)*.05) 0 rgba(255,255,255,.08),inset 0 calc(var(--h)*-.06) 0 rgba(0,0,0,.3)';});
     a.durum('Yanan: '+t.filter(Boolean).length+' &nbsp; Dokunuş: '+hamle);}
   ciz();
 }});

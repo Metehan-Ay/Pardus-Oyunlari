@@ -25,8 +25,8 @@ basla:function(a){
     pul.className='tas p'+M.s.sira;pul.style.display='block';pul.style.width=pul.style.height=b*.8+'px';pul.style.transform='translate('+(Math.max(r.left,Math.min(r.right,X))-b*.4)+'px,'+(r.top-b*.62)+'px)';iz(M.s.t[c]?-1:yer(M.s.t,c));
   });
   var kp=a.kapat;a.kapat=function(){pul.remove();kp();};
-  g.el.style.background='linear-gradient(#2f6dbd,#1f4d8a)';g.el.style.borderRadius='1rem';
-  g.h.forEach(function(e){O.el('tas',e).style.background='#122a47';});
+  g.el.style.background='linear-gradient(#2f6dbd,#1f4d8a)';g.el.style.borderRadius='1rem';g.el.style.boxShadow='0 0 0 .55rem #1a4480,inset 0 .2rem 0 rgba(255,255,255,.25),0 1rem 2.2rem .5rem rgba(0,0,0,.5)';
+  g.h.forEach(function(e){var dl=O.el('tas delik',e);dl.style.background='#0d1f38';});
   M=a.masa({K:K,s:{t:O.dizi(42,0),sira:0},adlar:['Kırmızı','Sarı'],d:[2,4,11],ciz:function(M){
     var d=dort(M.s.t),i=M.s.son;
     if(i!==undefined){var e=g.h[i];e.innerHTML='';e.style.overflow='visible';var t=O.el('tas p'+(M.s.t[i]-1),e);
