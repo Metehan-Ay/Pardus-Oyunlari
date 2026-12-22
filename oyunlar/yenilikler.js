@@ -3,7 +3,7 @@
 window.PARDUS_YENILIK=[
 {g:'22 Aralık 2026',b:'Sınıf profilleri',l:[
   'Her sınıfın bir profili var. Kapışmada bir sınıfa dokununca başarıları, haftalık puanları ve en iyi oyuncuları açılır.',
-  'Sağ üstte sınıfının adına dokunup profilini düzenleyebilirsin: renk, desen, resim, çerçeve, unvan, takma ad ve fotoğraf.',
+  'Sağ üstte sınıfının adına dokunup profilini düzenleyebilirsin: renk, desen, resim, çerçeve, unvan, takma ad ve fotoğraf. Fotoğrafın bütün tahtalarda görünür.',
   'Listelere küfürlü ad yazılamaz.'
 ]},
 {g:'22 Aralık 2026',b:'Büyük Simit Fırını güncellemesi',l:[

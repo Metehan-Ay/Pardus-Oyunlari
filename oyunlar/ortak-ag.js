@@ -49,6 +49,23 @@ function skor(k,isim,puan,kucuk){
 function profilKoy(p,isim){benim={p:p,a:isim};koy('profil',benim);sira=sira.filter(function(q){return q.k!=='profil';});skor('profil',isim,p);}
 function profil(s){return s===SN&&benim||PR[s]||null;}
 
+/* ---- Profil fotoğrafı: foto/<sınıf> = {f: resim, t: zaman}. f boşsa kaldırılmıştır. Yalnız zamanı değişen fotoğraf yeniden indirilir ---- */
+var FO=al('fotolar',{}),fotoBek=al('fotobek',0);
+function fotoTemiz(f){return typeof f==='string'&&f.length<2e5&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f)?f:'';}
+function fotoKoy(){fotoBek=1;koy('fotobek',1);} // yalnız Kaydet'e basılınca gönderilir; ulaşana kadar yeniden denenir
+function fotoGonder(){
+  if(!fotoBek)return Promise.resolve();var f=fotoTemiz(O.oku('profil.foto'));
+  return iste('foto/'+SN,{f:f,t:{'.sv':'timestamp'}}).then(function(){if(f===fotoTemiz(O.oku('profil.foto'))){fotoBek=0;koy('fotobek',0);}},function(){});
+}
+function fotoCek(){
+  return Promise.all(Object.keys(SI).filter(function(s){return s!==SN;}).map(function(s){
+    return iste('foto/'+s+'/t').then(function(t){
+      if(!t){delete FO[s];return;}if(FO[s]&&FO[s].t===t)return;
+      return iste('foto/'+s).then(function(q){if(q)FO[s]={f:fotoTemiz(q.f),t:q.t};else delete FO[s];});
+    }).catch(function(){});
+  })).then(function(){koy('fotolar',FO);});
+}
+
 /* ---- Sınıfın ilerlemesi ---- */
 // Fırının büyümesi katlanarak gider; toplam, "ortalama bir fırın bu kadara kaçıncı günde ulaşır" sorusuna çevrilir. Haftalık puan bu yüzden önde başlayana yaramaz.
 var EG=[[0,0],[0.3,8.8],[1,13.37],[2,14.25],[3,14.67],[7,15.15],[14,16.13],[21,18.89],[28,20.83],[38,23.15],[50,24.55],[64,31.83],[78,36.07],[92,40.17],[106,45.99],[120,51.56],[134,56.94],[148,61.08],[160,62.36]];
@@ -117,7 +134,7 @@ function gecis(e,y){ // sıralamada bizi geçen ya da geçtiğimiz sınıf Simit
 }
 function esitle(hemen){
   if(!var_||!SN||mesgul||(!hemen&&Date.now()<bekle))return Promise.resolve(false);mesgul=true;var ne=oku;
-  return kuyruk().then(yukle).then(function(){if(hemen||Date.now()-oku>10*DK)return cek();}).then(function(){
+  return kuyruk().then(yukle).then(function(){if(hemen||Date.now()-oku>10*DK)return fotoGonder().then(cek).then(fotoCek);}).then(function(){
     mesgul=false;hata=false;bekle=0;esitle.n=0;if(oku!==ne)bildir();return true;
   },function(){mesgul=false;hata=true;esitle.n=M.min(5,(esitle.n||0)+1);bekle=Date.now()+DK*esitle.n;bildir();return false;});
 }
@@ -190,7 +207,7 @@ function durumYaz(){
 
 O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
-  profil:profil,profilKoy:profilKoy,ic:{olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
+  profil:profil,profilKoy:profilKoy,fotoKoy:fotoKoy,foto:function(s){return FO[s]?FO[s].f:'';},ic:{olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}
 O.baslat=function(){var s=null;try{s=sessionStorage.getItem('pardusac');sessionStorage.removeItem('pardusac');}catch(e){}O.menu();if(s)O.oyunlar.forEach(function(o){if(o.id===s)O.ac(o);});};
 })();

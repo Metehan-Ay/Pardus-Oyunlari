@@ -1,6 +1,6 @@
 /* Sınıf profili: Kapışmada bir sınıfa dokununca açılır. Her tahta yalnız kendi sınıfının görünüşünü değiştirir.
    Bütün sayılar ortak tablodan hesaplanır. Seçilen görünüş ortak tabloya tek sayı olarak gider (kod); biçimi değişirse eski sayılar da okunmalı.
-   Fotoğraf yalnız bu tahtada saklanır, hiçbir yere gönderilmez. */
+   Fotoğraf Kaydet'e basılınca ortak tabloya gider (ortak-ag.js), bütün tahtalarda görünür. */
 (function(){
 var M=Math,no=0;
 var RENK=[['#e8902a','#7a3208'],['#2f7fd0','#143c6e'],['#3aa56b','#124a30'],['#d9483b','#6b1712'],['#8a5bd6','#3a1f70'],['#1fa7a0','#0b4a4c'],['#d94f8c','#6d1741'],['#5c6f85','#222e3a'],['#c9a227','#5d4405'],['#4757c9','#1c2263'],['#7fae2e','#35500d'],['#39424d','#0d1218']];
@@ -35,7 +35,7 @@ function gor(s){var q=O.ag.profil(s);if(q)return coz(q.p,q.a);var h=0;for(var i=
 function foto(){var f=O.oku('profil.foto');return f&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f)?f:'';}
 var KAL='M50 9l36 10.500v33.500c0 24.500-17.500 41-36 51.500C31.500 94 14 77.500 14 53V19.500z';
 function arma(s,v,f){
-  var k='pa'+(++no);v=v||gor(s);if(f===undefined)f=s===O.ag.sinif()?foto():'';var r=RENK[v.r],c=CER[v.c],i=f?'':resim(v.m),alt=f||i;
+  var k='pa'+(++no);v=v||gor(s);if(f===undefined)f=s===O.ag.sinif()?foto():O.ag.foto(s);var r=RENK[v.r],c=CER[v.c],i=f?'':resim(v.m),alt=f||i;
   return O.svg('<defs><linearGradient id="'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+r[0]+'"/><stop offset="1" stop-color="'+r[1]+'"/></linearGradient><linearGradient id="'+k+'c" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><clipPath id="'+k+'k"><path d="'+KAL+'"/></clipPath></defs>'+
     '<path d="M50 1l43 12.500v39c0 29-21 47.500-43 59.500C28 100 7 81.500 7 52.500v-39z" fill="url(#'+k+'c)"/><path d="'+KAL+'" fill="url(#'+k+')"/><g clip-path="url(#'+k+'k)">'+(f?'<image x="8" y="4" width="84" height="84" href="'+f+'" preserveAspectRatio="xMidYMid slice"/>':DESEN[v.d])+(i?'<g transform="translate(26 17) scale(.48)">'+i+'</g>':'')+(alt?'<path d="M0 70h100v50H0z" fill="rgba(8,14,20,.62)"/>':'')+'</g>'+
     '<text x="50" y="'+(alt?87:61)+'" font-size="'+(alt?17:s.length>4?24:28)+'" font-weight="900" font-family="Ubuntu,DejaVu Sans,sans-serif" text-anchor="middle" fill="#fff"'+(alt?'':' stroke="rgba(0,0,0,.35)" stroke-width="5" paint-order="stroke"')+'>'+s+'</text>'+(alt?'':'<path d="M34 72h32" stroke="'+c[1]+'" stroke-width="3.500" stroke-linecap="round"/>'),'0 0 100 114');
@@ -116,12 +116,12 @@ function duzenle(bitti){
         O.surukle(c,function(t,X,Y){if(t){var w=c.getBoundingClientRect().width;on.x-=(X-sx)/w*k0/on.m.width;on.y-=(Y-sy)/w*k0/on.m.height;}sx=X;sy=Y;yenile();});yenile();
         dg(b,'Yaklaş',function(){on.z=M.min(4,on.z*1.25);yenile();});dg(b,'Uzaklaş',function(){on.z=M.max(1,on.z/1.25);yenile();});
       }else if(f)al.innerHTML='<img src="'+f+'">';else al.innerHTML='<p>Bilgisayardan ya da USB’den<br>bir fotoğraf seç.</p>';
-      secici(f?'Başka fotoğraf':'Fotoğraf seç');if(f)dg(b,'Kaldır',function(){f='';on=null;ciz();});O.el('pnot',ic,'Fotoğraf yalnız bu tahtada görünür. Diğer tahtalar seçtiğin resmi görür.');
+      secici(f?'Başka fotoğraf':'Fotoğraf seç');if(f)dg(b,'Kaldır',function(){f='';on=null;ciz();});O.el('pnot',ic,'Fotoğraf bütün sınıfların tahtalarında görünür.');
     }
   };
   function ciz(){ka.innerHTML='';ic.innerHTML='';Object.keys(SEK).forEach(function(a){dg(ka,a,function(){sek=a;ciz();},a===sek?'secili':'');});SEK[sek]();sol();}
   dg(d,'Vazgeç',function(){p.remove();});
-  dg(d,'Kaydet',function(){if(v.a&&O.kotuAd(v.a)){O.ses('kotu');v.a='';sek='Takma ad';ciz();ic.firstChild.textContent='Başka ad yaz';return;}O.yaz('profil.foto',f);O.ag.profilKoy(kodla(v),v.a||'SINIF');O.ses('iyi');p.remove();if(!O.acikOyun)O.menu();if(bitti)bitti();},'ana');
+  dg(d,'Kaydet',function(){if(v.a&&O.kotuAd(v.a)){O.ses('kotu');v.a='';sek='Takma ad';ciz();ic.firstChild.textContent='Başka ad yaz';return;}if(f||foto()){O.yaz('profil.foto',f);O.ag.fotoKoy();}O.ag.profilKoy(kodla(v),v.a||'SINIF');O.ses('iyi');p.remove();if(!O.acikOyun)O.menu();if(bitti)bitti();},'ana');
   ciz();
 }
 O.profil={arma:arma,pencere:pencere,duzenle:duzenle,ad:function(s){return gor(s).a;}};
