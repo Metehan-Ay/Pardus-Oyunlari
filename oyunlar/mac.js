@@ -424,7 +424,7 @@ function nabiz(){
   if(liste().some(function(q){return !q.tip;}))I.iste('acik').then(function(v){acT=Date.now();AC={};for(var s in v||{})AC[s]=+v[s].t||0;yenile();},function(){});
   yenile();
 }
-O.mac={sinifMi:sinifMi,izle:izle_,canli:canli,canliOku:canliOku,pencere:pencere,gir:gir,davetEt:davetEt,davet:davet,cevap:cevap,cekil:cekil,ic:{K:function(){return K;},engel:engel,aramizda:aramizda,cek:cek,Mac:Mac,OYUN:OYUN,acik:function(){return acik;}}};
+O.mac={macta:function(){return !!acik&&!(K[acik.id]&&K[acik.id].s>1);},sinifMi:sinifMi,izle:izle_,canli:canli,canliOku:canliOku,pencere:pencere,gir:gir,davetEt:davetEt,davet:davet,cevap:cevap,cekil:cekil,ic:{K:function(){return K;},engel:engel,aramizda:aramizda,cek:cek,Mac:Mac,OYUN:OYUN,acik:function(){return acik;}}};
 O.macOyun=function(i){return oyunu(OYUN[i]);};
 window.addEventListener('offline',function(){if(acik)acik.kop(true);});
 var tikT=0,basladi=false;
