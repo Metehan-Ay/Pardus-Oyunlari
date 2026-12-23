@@ -1,6 +1,14 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'24 Aralık 2026',b:'Karşıya Geç, Kaçış Odası ve ziyaretçiler',l:[
+  'Karşıya Geç baştan yapıldı. Yol yukarı doğru hiç bitmeden uzar, engeller ve yerler her oyunda rastgele gelir.',
+  'Kaçış Odası’nda sıra isteyen kilitler yanlışı ancak hepsi girilince söyler. Bölümler kolaydan zora sıralandı.',
+  'Simit Fırını’nda yetenek ağacı çok büyüdü. Ziyaretçide şansın tutmazsa simit kaybedersin.',
+  'Kapışma’da süren maçlar ve sınıfların durumu görünür. İnternet yavaşsa ya da yoksa ekranda yazar.',
+  'Süreyle ya da hamleyle oynanan oyunlarda sonuç artık puan diye değil, süre ya da hamle olarak yazılır.',
+  'Yeni tepkiler ve yeni unvanlar eklendi.'
+]},
 {g:'23 Aralık 2026',b:'Simit Fırını ziyaretçileri',l:[
   'Ziyaretçilerin sıradan ödülleri biraz küçüldü.',
   'Bazılarında çok büyük ama nadir ödüller var. Şansın tutup tutmadığını altın dilimli çark gösterir.',

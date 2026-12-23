@@ -391,7 +391,7 @@ basla:function(a){
   }
   a.tekrar(function(){if(!akar||pen||document.hidden)return;sn+=.5;var u=pn.querySelector('u');if(u)u.textContent=saat(sn);},500);
   a.surer=function(){return akar;};
-  O.kacisDene=function(no,zz){if(pen){pen.remove();pen=null;}dz=zz===undefined?null:zz;basla(SR.map(function(q){return q[0];}).indexOf(no));dz=null;return oda;}; // sınama için
+  if(window.PARDUS_DENEME)O.kacisDene=function(no,zz){if(pen){pen.remove();pen=null;}dz=zz===undefined?null:zz;basla(SR.map(function(q){return q[0];}).indexOf(no));dz=null;return oda;}; // sınama için
   if(kayit().a>1)bolumler();else basla(0);
 }});
 })();

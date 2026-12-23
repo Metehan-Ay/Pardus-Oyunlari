@@ -8,9 +8,10 @@ function al(k){try{return localStorage.getItem(ON+k);}catch(e){return null;}}
 function koy(k,v){try{localStorage.setItem(ON+k,v);return true;}catch(e){return false;}}
 function coz(m){try{return JSON.parse(m);}catch(e){return null;}}
 function hepsi(){var v={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k.indexOf(ON)===0&&k.indexOf(ON+'yedek.')<0)v[k.slice(ON.length)]=localStorage.getItem(k);}}catch(e){}return v;}
+var MUH=O.muhurlu;
 function bozuk(s){return /^[\[{]/.test(s)&&coz(s)===null;}
 // Oyun sürerken kaybolan ya da bozulan kayıt, kopyaya bozuk hâliyle geçmez
-function yedekle(yuva){var v=hepsi(),n=0,k,e=yedekOku('son');if(e)for(k in e.v)if(v[k]===undefined||bozuk(v[k]))v[k]=e.v[k];for(k in v)n++;if(n>3)koy('yedek.'+yuva,JSON.stringify({t:Date.now(),v:v}));}
+function yedekle(yuva){var v=hepsi(),n=0,k,e=yedekOku('son');if(e)for(k in e.v)if(v[k]===undefined||bozuk(v[k]))v[k]=e.v[k];for(k in v)if(!MUH(k,v[k]))delete v[k];for(k in v)n++;if(n>3)koy('yedek.'+yuva,JSON.stringify({t:Date.now(),v:v}));}
 function yedekOku(yuva){var y=coz(al('yedek.'+yuva));return y&&y.v&&typeof y.v==='object'?y:null;}
 
 /* Açılış: kaybolan ya da okunamayan kayıtları en yeni kopyadan tamamla */

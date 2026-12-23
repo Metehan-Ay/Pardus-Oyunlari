@@ -20,8 +20,45 @@ O.el=function(sinif,ata,ic){var e=document.createElement('div');if(sinif)e.class
 O.svg=function(ic,kutu){return '<svg viewBox="'+(kutu||'0 0 100 100')+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';};
 O.RENK={kirmizi:'#e8503f',amber:'#ffb41f',mavi:'#3d9be0',yesil:'#3fbf7f',mor:'#9a78e8',yazi:'#f2f5f7',koyu:'#0a1016',panel:'#1d2b38',panel2:'#26384a',zemin:'#101820',cizgi:'#3a5166',soluk:'#93a7b8'};
 
-function oku(k){try{return localStorage.getItem('pardusoyun.'+k);}catch(e){return null;}}
-function yaz(k,v){try{localStorage.setItem('pardusoyun.'+k,v);}catch(e){}}
+/* ---- Kayıtların mührü ----
+   Yarışa sayılan kayıtların sonuna görünmeyen bir mühür (64 boşluk/sekme) eklenir; JSON ve sayı okuyan her şey bunu yok sayar, eski sürüm de okur.
+   Dışarıdan değiştirilen kaydın mührü tutmaz, yerine son sağlam yedek gelir. Yedek yoksa kayıt olduğu gibi kabul edilir: ilerleme hiçbir durumda silinmez.
+   Mühürsüz kayıt yalnız ilk geçişte ya da eski sürüme dönülmüşse kabul edilir */
+var DENEME=window.PARDUS_DENEME|0,KORU=/^(simit|savunma\.(yildiz|dalga)|liste\..+|bitirme\..+|ag\.sira)$/,yedT={};
+function ham(k){try{return localStorage.getItem('pardusoyun.'+k);}catch(e){return null;}}
+function koyHam(k,v){try{localStorage.setItem('pardusoyun.'+k,v);return true;}catch(e){return false;}}
+function muhur(k,v){
+  var m='s\u0131cak susam|'+k+'|'+v+'|'+v.length*7,a=2166136261,b=5381,i,c,s='';for(i=0;i<m.length;i++){c=m.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}
+  a=Math.imul(a^a>>>15,2246822519)^b;for(i=0;i<32;i++)s+=a>>>i&1?'\t':' ';for(i=0;i<32;i++)s+=b>>>i&1?'\t':' ';return s;
+}
+function ayir(k,h){var v=h.replace(/[ \t]+$/,''),s=h.slice(v.length);return{v:v,var_:s.length===64,iyi:s===muhur(k,v)};}
+function yedekle(k,h){var n=Date.now();if(yedT[k]&&n-yedT[k]<3e5&&n>=yedT[k])return;yedT[k]=n;koyHam('yedek.'+k,h);}
+// USB'deki mühürsüz eski sürüm araya girdiyse onun yazdığı kopyada da kayıt mühürsüzdür; o ilerleme gerçektir, kabul edilir
+function eskiYazdi(k){try{var y=JSON.parse(ham('yedek.son')).v[k];return typeof y==='string'&&!ayir(k,y).var_;}catch(e){return false;}}
+O.muhurlu=function(k,h){return !KORU.test(k)||ayir(k,h).iyi;}; // kayit.js için, açılışta kapanır
+function oku(k){
+  var h=ham(k);if(h===null||!KORU.test(k))return h;var q=ayir(k,h);if(q.iyi){yedekle(k,h);return q.v;}
+  var y=ham('yedek.'+k),e=y===null?null:ayir(k,y);
+  if(e&&e.iyi&&(q.var_||!eskiYazdi(k))){koyHam(k,y);return e.v;}
+  yaz(k,q.v);yedT[k]=0;yedekle(k,ham(k));return q.v;
+}
+function yaz(k,v){if(!KORU.test(k)){koyHam(k,v);return;}v=String(v).replace(/[ \t]+$/,'');koyHam(k,v+muhur(k,v));}
+/* Bütün dosyalar yüklenince kapanır: tarayıcı konsolundan puan yazma, kayıt değiştirme ve şansı oynama yolları. Oyunlar gerekenleri yüklenirken almıştır.
+   PARDUS_DENEME sayfa açılmadan önce verilir: 1 her şey açık (admin sayfası), 2 yalnız yapay dokunuş açık (sınamalar) */
+var AG=null;
+O.kilitle=function(){
+  delete O.kilitle;delete O.muhurlu;try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('pardusoyun.')===0)oku(k.slice(11));});}catch(e){} // bütün kayıtlar açılışta denetlenir, mühürsüzler mühürlenir
+  AG=O.ag;if(DENEME===1)return;
+  function eksik(q,l){var y={};for(var k in q)if(l.indexOf(k)<0)y[k]=q[k];return y;}
+  function sabitle(n,k){try{Object.defineProperty(n,k,{value:n[k],writable:false,configurable:false});}catch(e){}}
+  O.yaz=function(k,v){if(!KORU.test(k)&&!/^(yedek\.|ag\.)/.test(k))yaz(k,v);};
+  if(O.ag)O.ag=eksik(O.ag,['skor','macKoy','profilKoy','fotoKoy','ic']);if(O.mac)O.mac=eksik(O.mac,['ic','davetEt','cevap']);
+  O.oyunlar.forEach(Object.freeze);Object.freeze(O.oyunlar);
+  [O.simitE,O.sav,O.ag,O.mac].forEach(function(q){if(q)for(var k in q)if(typeof q[k]==='function')sabitle(q,k);});
+  for(var k in O)if(typeof O[k]==='function'||k==='oyunlar'||k==='ag'||k==='mac'||k==='simitE'||k==='sav')sabitle(O,k);
+  sabitle(Math,'random');sabitle(Date,'now');try{window.PARDUS_OKUL=undefined;}catch(e){}
+  window.addEventListener('keydown',function(e){var t=(e.key||'').toUpperCase();if(t==='F12'||e.ctrlKey&&e.shiftKey&&/^[IJCK]$/.test(t)||e.ctrlKey&&t==='U'){e.preventDefault();e.stopImmediatePropagation();}},true);
+};
 
 O.oku=oku;O.yaz=yaz;
 /* Tekrarsız seçim: n öğenin sırası, önce oyuncunun hiç görmedikleri, sonra en eskiden görülenler. Görülenler kapatınca da hatırlanır. */
@@ -37,6 +74,7 @@ kalite(Math.max(.5,Math.min(1,(+oku('kalite')||1)+.25)));
 /* ---- Dokunma: tek dokunuş / sol tık, parmak değer değmez çalışır. Sürükleme isteğe bağlıdır: her oyun yalnız dokunarak da oynanır. ---- */
 O.dokun=function(el,fn){
   function calis(e){
+    if(!e.isTrusted&&!DENEME)return;    // sayfaya yazılan kodun dokunuşu sayılmaz
     if(e.button)return;                 // sağ ve orta tık yok sayılır
     if(e.cancelable)e.preventDefault();
     O.uyan=window.performance.now();sesAc();fn(e);
@@ -319,7 +357,7 @@ function isimSor(r,fn){
     if(O.kotuAd&&O.kotuAd(ad)){O.ses('kotu');ad='';goster();kt.textContent='Başka ad yaz';return;}
     if(r.say){r.p=bitirmeEkle(r.k,ad);r.n=0;O.rekorlar(r.k).forEach(function(q,i){if(q.a===ad)r.n=i;});}
     else if(r.n<5){var t=O.rekorlar(r.k);t.splice(r.n,0,{a:ad,p:r.p});yaz('liste.'+r.k,JSON.stringify(t.slice(0,5)));}
-    var sr=r.n;if(ortak()){O.ag.skor(r.k,ad,r.p,r.y);sr=-1;O.ag.liste(r.k).forEach(function(q,i){if(q.a===ad&&q.s===O.ag.sinif()&&q.p===r.p)sr=i;});}
+    var sr=r.n;if(ortak()){(AG||O.ag).skor(r.k,ad,r.p,r.y);sr=-1;O.ag.liste(r.k).forEach(function(q,i){if(q.a===ad&&q.s===O.ag.sinif()&&q.p===r.p)sr=i;});}
     l=[ad].concat(l.filter(function(q){return q!==ad;})).slice(0,7);yaz('isimler',JSON.stringify(l));O.ses('iyi');p.remove();fn(sr);
   }
   l.forEach(function(q){if(/^[A-ZÇĞİÖŞÜ]{3,10}$/.test(q)&&!(O.kotuAd&&O.kotuAd(q)))dugme(es,'',q,function(){if(!hazir)return;ad=q;bit(true);});});

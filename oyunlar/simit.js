@@ -1,7 +1,7 @@
 /* Simit Fırını: simide dokun, yapı al, gelir büyüsün. Sonu yoktur; tarif, sipariş, devir ve efsane simitler hep devam eder.
    Kurallar ve denge simit-cekirdek.js içindedir. */
 (function(){
-var E=O.simitE,YAPI=E.YAPI,FIYAT=E.FIYAT;
+var YAZ=O.yaz,E=O.simitE,YAPI=E.YAPI,FIYAT=E.FIYAT;
 // Kısa yazım her yerde aynıdır: 950, 10,5K, 3,2M, 1B, 4,7T …
 var EK=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','UDc','DDc','TDc','QaDc','QiDc','SxDc','SpDc','OcDc','NoDc','Vg','UVg','DVg','TVg'],UZUN=['','bin','milyon','milyar','trilyon','katrilyon','kentilyon','sekstilyon','septilyon','oktilyon','nonilyon','desilyon','undesilyon','dodesilyon','tredesilyon','katordesilyon','kendesilyon','seksdesilyon','septendesilyon','oktodesilyon','novemdesilyon','vigintilyon','unvigintilyon','dovigintilyon','trevigintilyon'];
 O.simitYz=yz;
@@ -15,7 +15,7 @@ basla:function(a){
   s=E.tamamla(s);
   // Yetişme Bonusu: YETIS listesindeki sınıflara bir kez (yeni sınıf eklemek yeter). Süre kayıtta durur, yalnız fırın açık ve uyanıkken azalır.
   var YETIS=['11-E'];if(!s.yetis&&O.ag&&YETIS.indexOf(O.ag.sinif())>=0){s.yetis=1;s.etk.push({k:'b',c:2,t:1500});}
-  function kaydet(){s.an=[akin,ber,0,0,kiz,0,yedi];s.pat=[pat,Date.now()];O.yaz('simit',JSON.stringify(s));}
+  function kaydet(){s.an=[akin,ber,0,0,kiz,0,yedi];s.pat=[pat,Date.now()];YAZ('simit',JSON.stringify(s));}
   var akin=0,ber=0,kiz=0,yedi=0,ilkD=false,dkH=0,dkZ=0;
   /* Üst üste gelen çarpanlar (777, 25 kat, akın, kızgın fırın, ziyaretçi) birbirini çarpmaya devam eder, ama kısa sürede biriken ek kazanç
      2 saatlik üretimi geçince giderek yavaşlar: 100 saatlik bir patlama yaklaşık 10 saat eder. Böylece tek bir an sıralamayı bitirmez.
@@ -267,7 +267,7 @@ function resKoy(k,fn){if(!resK[k]){var i=new Image();i.src=resim(fn,4).toDataURL
     if(n<0)return;var Y=44+n*98-kay;if(Y<-60||Y>H)return;var k=Math.max(0,Math.min(1,(Date.now()-q.b)/(q.s-q.b)));
     x.save();x.beginPath();x.rect(440,40,W-440,H-40);x.clip();x.translate(W-64,Y);x.strokeStyle='#2b1a10';x.lineJoin='round';x.lineWidth=2;x.fillStyle='#ffb41f';x.fillRect(0,34,7,54);x.strokeRect(0,34,7,54);var kl=46+Math.sin(t*.8)*8;x.fillRect(-kl,32,kl+26,6);x.strokeRect(-kl,32,kl+26,6);x.fillStyle='#8d98a3';x.fillRect(16,38,10,10);x.strokeRect(16,38,10,10);var ip=12+Math.sin(t*1.3)*7;x.beginPath();x.moveTo(-kl+6,38);x.lineTo(-kl+6,38+ip);x.stroke();x.fillStyle='#c9502f';x.fillRect(-kl-1,38+ip,14,9);x.strokeRect(-kl-1,38+ip,14,9);
     x.fillStyle='rgba(20,10,4,.75)';O.kutu(x,-164,60,104,22,11);x.fill();x.fillStyle='#ffb41f';O.kutu(x,-161,63,Math.max(16,98*k),16,8);x.fill();x.fillStyle='#fff';x.font='bold 13px '+YAZI;x.textAlign='center';x.fillText('%'+Math.floor(k*100),-112,76);x.restore();}
-  if(window.SIMIT_YONET)window.SIMIT_YONET({s:s,a:a,gel:gel,yenile:function(){surum++;hesap();E.basarimBak(s);kaydet();kur();},yedi:yediGel,altin:function(){alt={x:560,y:300,t:13};},altinAl:function(){altinAl(560,300);},akin:function(v){akin=v;},bereket:function(v){ber=v;},kizistir:function(){isi=0;kiz=12+E.yt(s,'kz');},kurabiye:function(){kurS=0;},ziyaret:ziyaret,kutla:O.simitKutla});
+  if(window.SIMIT_YONET&&window.PARDUS_DENEME)window.SIMIT_YONET({s:s,a:a,gel:gel,yenile:function(){surum++;hesap();E.basarimBak(s);kaydet();kur();},yedi:yediGel,altin:function(){alt={x:560,y:300,t:13};},altinAl:function(){altinAl(560,300);},akin:function(v){akin=v;},bereket:function(v){ber=v;},kizistir:function(){isi=0;kiz=12+E.yt(s,'kz');},kurabiye:function(){kurS=0;},ziyaret:ziyaret,kutla:O.simitKutla});
   a.kare(function(d){
     t+=d;don+=d*.1;bas=Math.max(0,bas-d*7);var nw=Date.now(),kon=!!olKap||gos>0,dur=kon||nw<(O.simitKutla.son||0);if(gos>0)gos-=d;if(olKap)konT+=d;
     // Konuşurken ve 777 gösterisinde üretim ve süreler durur, öbür kutlamalarda yalnız süreler

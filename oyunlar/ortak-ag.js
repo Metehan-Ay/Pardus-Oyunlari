@@ -2,9 +2,9 @@
    Skor önce tahtaya yazılır, internet gelince gönderilir; oyun hiçbir zaman bağlantıyı beklemez.
    Adres ve okul kodu yalnız USB'deki okul-kodu.js dosyasında durur, GitHub'a konmaz. O dosya yoksa paket tek tahta gibi çalışır. */
 (function(){
-var M=Math,DK=6e4,EN=10,HF=6048e5;
+var YAZ=O.yaz,M=Math,DK=6e4,EN=10,HF=6048e5;
 function al(k,v){var s=O.oku('ag.'+k);if(s===null)return v;try{return JSON.parse(s);}catch(e){return v;}}
-function koy(k,v){O.yaz('ag.'+k,JSON.stringify(v));}
+function koy(k,v){YAZ('ag.'+k,JSON.stringify(v));}
 var OK=window.PARDUS_OKUL;if(OK&&OK.adres&&OK.kod)koy('okul',OK);else OK=al('okul',null);
 var var_=!!(OK&&OK.adres&&OK.kod&&window.fetch),SN=al('sinif',null);
 var sira=al('sira',[]),LI=al('liste',{}),SI=al('siniflar',{}),HA=al('haftalar',{}),oku=al('okundu',0),fark=al('saat',null),haber=[],dinle=[],mesgul=false,bekle=0,hata=false,gonT=0,gonV='';
@@ -43,6 +43,9 @@ function simdi(){return Date.now()+(fark||0);}
 function haftaNo(){return fark===null?null:M.floor((simdi()+108e5-3456e5)/HF);} // pazartesi 00.00, Türkiye saati
 
 /* ---- Kişi listeleri ---- */
+// Oynayarak ulaşılamayacak sonuçlar gönderilmez, başka tahtadan gelse de gösterilmez: [en az, en çok]
+var SINIR={kelimeavi:[5,1e5],labirent:[2,1e5],hafiza:[4,1e4],golf:[-60,900],karsiya:[1,2e3],kule:[1,3e3],renksirasi:[1,500],mayin:[1,2e4],sudoku:[1,2e4],park:[1,2e4],savunma:[1,1e5]};
+function makul(k,p){var s=SINIR[String(k).split(/[._]/)[0]]||[0,5e7];return typeof p==='number'&&p>=s[0]&&p<=s[1]&&p===M.floor(p);}
 function diz(l,y){ // aynı kişinin yalnız en iyisi kalır
   var v={};return l.sort(function(p,q){return (y?p.p-q.p:q.p-p.p)||p.t-q.t;}).filter(function(r){var n=r.a+'|'+r.s;if(v[n])return false;v[n]=1;return true;}).slice(0,EN);
 }
@@ -51,6 +54,7 @@ function liste(k){
   return n.length?diz(l,l.some(function(r){return r.y;})):b;
 }
 function skor(k,isim,puan,kucuk){
+  if(k!=='profil'&&!makul(k,puan))return;
   var v={a:isim,p:puan,s:SN};if(kucuk)v.y=1;
   sira.push({k:k,id:Date.now().toString(36)+M.floor(M.random()*2176782336).toString(36),t:simdi(),v:v,n:0});koy('sira',sira);esitle(true);
 }
@@ -127,7 +131,7 @@ function yukle(){ // kendi sınıfının durumu; cevaptaki zaman sunucu saatini 
 function cek(){
   var no=haftaNo();
   return Promise.all([iste('skor'),iste('sinif'),iste('hafta')]).then(function(r){
-    var y={},k,pr={};MC=[];for(k in r[0]||{}){var l=[],i;if(k==='mac'){for(i in r[0][k]){var z=r[0][k][i];if(z&&temiz(z.s)&&temiz(z.a))MC.push({id:i,a:temiz(z.a),s:temiz(z.s),p:+z.p||0,y:z.y?1:0,t:+z.t||0});}MC.sort(function(p,q){return p.t-q.t;});continue;}if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
+    var y={},k,pr={};MC=[];for(k in r[0]||{}){var l=[],i;if(k==='mac'){for(i in r[0][k]){var z=r[0][k][i];if(z&&temiz(z.s)&&temiz(z.a))MC.push({id:i,a:temiz(z.a),s:temiz(z.s),p:+z.p||0,y:z.y?1:0,t:+z.t||0});}MC.sort(function(p,q){return p.t-q.t;});continue;}if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&makul(k,+q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
     var es=HA[no]||{};LI=y;PR=pr;koy('profiller',PR);if(!benim&&PR[SN]){benim={p:PR[SN].p,a:PR[SN].a};koy('profil',benim);}SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
     gecis(es,HA[no]||{});oku=Date.now();koy('maclar',MC);koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
   });
@@ -233,5 +237,5 @@ O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:lis
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
   profil:profil,profilKoy:profilKoy,macKoy:macKoy,maclar:function(){return MC;},fotoKoy:fotoKoy,foto:function(s){return FO[s]?fotoAyir(FO[s].f,0):'';},ark:function(s){return FO[s]?fotoAyir(FO[s].f,1):'';},ic:{var_:var_,iste:iste,simdi:simdi,adres:function(y){return OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+y+'.json';},olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}
-O.baslat=function(){var s=null;try{s=sessionStorage.getItem('pardusac');sessionStorage.removeItem('pardusac');}catch(e){}O.menu();if(s)O.oyunlar.forEach(function(o){if(o.id===s)O.ac(o);});};
+O.baslat=function(){O.kilitle();var s=null;try{s=sessionStorage.getItem('pardusac');sessionStorage.removeItem('pardusac');}catch(e){}O.menu();if(s)O.oyunlar.forEach(function(o){if(o.id===s)O.ac(o);});};
 })();
