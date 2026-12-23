@@ -39,10 +39,14 @@ O.muhurlu=function(k,h){return !KORU.test(k)||ayir(k,h).iyi;}; // kayit.js için
 function oku(k){
   var h=ham(k);if(h===null||!KORU.test(k))return h;var q=ayir(k,h);if(q.iyi){yedekle(k,h);return q.v;}
   var y=ham('yedek.'+k),e=y===null?null:ayir(k,y);
-  if(e&&e.iyi&&(q.var_||!eskiYazdi(k))){koyHam(k,y);return e.v;}
+  if(e&&e.iyi&&(q.var_||!eskiYazdi(k))){koyHam('yedek.red.'+k,h);koyHam(k,y);return e.v;} // geri çevrilen kayıt da silinmez, kenarda durur
   yaz(k,q.v);yedT[k]=0;yedekle(k,ham(k));return q.v;
 }
-function yaz(k,v){if(!KORU.test(k)){koyHam(k,v);return;}v=String(v).replace(/[ \t]+$/,'');koyHam(k,v+muhur(k,v));}
+function yaz(k,v){if(!KORU.test(k)){koyHam(k,v);return;}v=String(v).replace(/[ \t]+$/,'');v+=muhur(k,v);
+  // Depo dolduysa önce bu düzenin kendi yedekleri boşaltılır, asıl kayıt mutlaka yazılır
+  if(!koyHam(k,v)){try{Object.keys(localStorage).forEach(function(a){if(a.indexOf('pardusoyun.yedek.red.')===0)localStorage.removeItem(a);});if(!koyHam(k,v)){localStorage.removeItem('pardusoyun.yedek.'+k);koyHam(k,v);}}catch(e){}return;}
+  yedekle(k,v);
+}
 /* Bütün dosyalar yüklenince kapanır: tarayıcı konsolundan puan yazma, kayıt değiştirme ve şansı oynama yolları. Oyunlar gerekenleri yüklenirken almıştır.
    PARDUS_DENEME sayfa açılmadan önce verilir: 1 her şey açık (admin sayfası), 2 yalnız yapay dokunuş açık (sınamalar) */
 var AG=null;

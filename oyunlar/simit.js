@@ -11,7 +11,7 @@ ikon:'<circle cx="50" cy="50" r="30" fill="none" stroke="#5f2b0c" stroke-width="
 basla:function(a){
   a.surer=function(){return false;}; // fırın kendini saklar
   var s=null,yeniS=false;try{s=JSON.parse(O.oku('simit'));}catch(e){}
-  if(!E.gecerli(s))s=E.yeni(Date.now());else if(s.omur===undefined)yeniS=true;
+  if(!E.gecerli(s)){if(O.oku('simit'))YAZ('yedek.simitokunamadi',O.oku('simit'));s=E.yeni(Date.now());}else if(s.omur===undefined)yeniS=true;
   s=E.tamamla(s);
   // Yetişme Bonusu: YETIS listesindeki sınıflara bir kez (yeni sınıf eklemek yeter). Süre kayıtta durur, yalnız fırın açık ve uyanıkken azalır.
   var YETIS=['11-E'];if(!s.yetis&&O.ag&&YETIS.indexOf(O.ag.sinif())>=0){s.yetis=1;s.etk.push({k:'b',c:2,t:1500});}
