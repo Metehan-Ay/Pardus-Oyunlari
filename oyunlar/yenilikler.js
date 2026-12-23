@@ -1,6 +1,12 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'23 Aralık 2026',b:'Simit Fırını ziyaretçileri',l:[
+  'Ziyaretçilerin sıradan ödülleri biraz küçüldü.',
+  'Bazılarında çok büyük ama nadir ödüller var. Şansın tutup tutmadığını altın dilimli çark gösterir.',
+  'Fırının kızışması eskisinin iki katı dokunuş istiyor. Aynı anda çok parmakla basmak artık o kadar kazandırmıyor.',
+  '777 kat ile 25 kat gibi güçler üst üste gelince yine birbirini çarpar, ama tek bir an artık sıralamada çok büyük fark açmaz.'
+]},
 {g:'23 Aralık 2026',b:'Kaçış Odası, Piramit ve maç izleme',l:[
   'Yeni oyun: Kaçış Odası. Sınıfça ipuçlarını bulup kapıları açarsınız, bölümler ilerledikçe zorlaşır. Şifreler her oynayışta değişir.',
   'Yeni oyun: Piramit. Toplamı 13 olan kartları kaldırıp piramidi aç.',

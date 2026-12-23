@@ -295,7 +295,7 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .ol-kim{position:absolute;left:3%;bottom:0;width:34%;height:94%;animation:kimgel .55s cubic-bezier(.2,.9,.3,1.12)}
 .ol-kim svg{width:100%;height:100%;overflow:visible;animation:nefes 2.6s ease-in-out infinite;transform-origin:50% 100%}
 .olay.git .ol-kim{transform:translateX(-120%);transition:transform .32s ease-in}
-.ol-kim.tepki svg{animation:tepki .5s ease-out,nefes 2.6s .5s ease-in-out infinite}
+.ol-kim.ol-tepki svg{animation:tepki .5s ease-out,nefes 2.6s .5s ease-in-out infinite}
 .ol-kim .m0,.ol-kim .m1,.ol-kim .m2,.ol-kim .m3{display:none}
 .y0 g.m0,.y1 g.m1,.y2 g.m2,.y3 g.m3{display:inline!important}
 .kapak{animation:kirp 4.2s infinite;opacity:0}
@@ -308,6 +308,9 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .ol-m u{visibility:hidden}
 .ol-ek{display:flex;flex-wrap:wrap}
 .ol-ek i{font-style:normal;font-weight:bold;font-size:1.55rem;margin:1.1rem .8rem 0 0;padding:.5rem 1.3rem .6rem;border-radius:2rem;color:#fff;background:linear-gradient(#58bd69,#2f8a43);animation:bel .3s ease-out}
+.ol-cark{position:absolute;left:0;top:0;right:0;bottom:0;z-index:4;background:radial-gradient(circle at 67% 50%,rgba(30,14,6,.86),rgba(8,4,2,.93));animation:solgel .2s ease-out}
+.ol-cark canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.ol-ek i.bos{background:linear-gradient(#8a8178,#5f5851)}
 .ol-ek i.kotu{background:linear-gradient(#d8604f,#a3352a)}
 .ol-alt{margin-top:2.6rem;min-height:19.8rem}
 .ol-cb{display:flex;align-items:center;width:100%;min-height:8.4rem;box-sizing:border-box;margin-bottom:1.5rem;padding:.8rem 1.8rem 1.1rem 1.1rem;border-radius:1.3rem;background:linear-gradient(#8a5a2e,#5c3419);box-shadow:inset 0 0 0 .22rem #d09a58,inset 0 -.55rem 0 rgba(0,0,0,.28),0 .6rem 1.2rem rgba(0,0,0,.4);color:#fff3d9;animation:cubukgel .4s .3s backwards ease-out}

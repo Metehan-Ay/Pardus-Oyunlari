@@ -2,7 +2,8 @@
 (function(){
 var E=O.simitE;
 /* h: olay sırasında kullanılan yardımcılar. h.ver(dk) o kadar dakikalık üretim verir, h.al(dk) alır,
-   h.et(tür,kat,sn[,yapı]) geçici etki başlatır, h.hat(ad) sahneye kalıcı bir hatıra koyar, h.sans(p) olasılık. */
+   h.et(tür,kat,sn[,yapı]) geçici etki başlatır, h.hat(ad) sahneye kalıcı bir hatıra koyar, h.sans(p) olasılık.
+   h.nadir(p) düşük şanslı büyük ödül: sonucu önce şans çarkı gösterir. Kesin ya da sık çıkan ödüller 20 dakikalık üretimi aşmaz, büyükler hep nadir olur. */
 // Seçenek: [simge, yazı, alt yazı, sonuç işlevi -> [cevap, yüz]]. Yüz: 1 sevinçli, 2 kızgın, 3 şaşkın
 var OLAY=[
 {id:'m1',kim:'mufettis',m:'Gıda denetimi! Mutfağınıza şöyle bir göz atacağım. Umarım susamlar boy sırasındadır.',
@@ -36,7 +37,7 @@ var OLAY=[
  s:[['kamera','Bir fotoğraf çekilelim mi?','Hayranlar duyabilir',function(s,h){h.hat('foto');h.et('u',5,90);return['Paylaştım bile! Dışarıdaki çığlıkları duyuyor musun?',1];}],
     ['kapi','Arka kapıdan buyurun','Kimsenin haberi olmaz',function(s,h){h.ver(16);return['Ne kibar bir yer. Bahşişi tezgâha bıraktım, sayarken otur.',1];}]]},
 {id:'u2',kim:'unlu',m:'Yeni klibimi burada çekmek istiyorum. Adı: "Susam Yağmuru". Hazır mısın?',
- s:[['kamera','Kamera, motor!','Çekim sürerken işler yavaşlar',function(s,h){h.et('u',.6,60);h.ver(28);return['Muhteşem oldu! Un da kar niyetine kullanıldı. Kira bedelin burada.',1];}],
+ s:[['kamera','Kamera, motor!','Çekim sürerken işler yavaşlar',function(s,h){h.et('u',.6,60);h.ver(18);return['Muhteşem oldu! Un da kar niyetine kullanıldı. Kira bedelin burada.',1];}],
     ['el','Ben de oynarım','Işıklar üstünde',function(s,h){h.et('d',15,60);return['O el hareketleri! Sahne senin, kimse durdurmasın!',3];}]]},
 {id:'k1',kim:'kedi',k:function(s){return !s.hat.kedi;},m:'Miyav. (Sokaktaki kedi tezgâha çıktı. Gözü peynirli simitte.)',
  s:[['simit','Bir simit ver','Belki bir daha hiç gitmez',function(s,h){h.hat('kedi');h.al(1);h.et('a',2,360);return['Mırrr. (Kedi artık burada yaşıyor. Çayda yüzen simidi kendine yatak yaptı.)',1];}],
@@ -46,12 +47,12 @@ var OLAY=[
     ['el','Yavaşça kucağına al','Eller ısınsın',function(s,h){h.et('d',8,120);return['Prrr. (Elin kedi sıcaklığında. Hamur buna bayılıyor.)',1];}]]},
 {id:'s1',kim:'marti',k:function(s){return !s.hat.marti;},m:'Gak! (Martı, arkasında bütün sürüyle pazarlığa gelmiş.)',
  s:[['simit','Sürüye bir tepsi at','Vapurdaki gibi',function(s,h){h.al(4);h.hat('marti');h.et('u',3,180);return['Gak gak! (Martılar siparişleri taşımaya başladı. Reis de burada kalıyor.)',1];}],
-    ['el','Martıyı yakala','Bir hamlede',function(s,h){if(h.sans(.2)){h.ver(45);h.ver(20);return['Gak?! (Yakaladın! Kanadının altından bir avuç altın simit döküldü. Sürü saygıyla eğildi.)',3];}return['(Elinde tek bir tüy kaldı. Martı karşı damdan sana bakıyor.)',0];}]]},
+    ['el','Martıyı yakala','Bir hamlede',function(s,h){if(h.nadir(.05)){h.ver(90);return['Gak?! (Yakaladın! Kanadının altından bir avuç altın simit döküldü. Sürü saygıyla eğildi.)',3];}return['(Elinde tek bir tüy kaldı. Martı karşı damdan sana bakıyor.)',0];}]]},
 {id:'s2',kim:'marti',k:function(s){return s.hat.marti;},m:'Gak, gak! (Reis denizden dönmüş. Gagasında parlak bir şey var.)',
  s:[['altin','Simitle takas et','Bir şişe, bir anahtar, belki altın',function(s,h){h.al(2);if(h.sans(.5)){h.ver(20);return['Gak! (Altın simitmiş! Bütün sürüde birer tane varmış!)',1];}h.ver(9);return['(Bir çay kaşığıymış. Ama antika çıktı.)',3];}],
     ['degirmen','Sürüyü işe al','Kanat gücü',function(s,h){h.et('u',3,120);return['Gak! (Sürü iş başında. Mola yok, simit var.)',1];}]]},
 {id:'t1',kim:'turist',m:'Hallo! Bu yuvarlak ekmek çok fotojenik! Otobüste kırk altı kişi daha var, hepsi aç!',
- s:[['simit','Hepsine yetecek kadar var','Büyük sipariş',function(s,h){h.ver(18);return['Wunderbar! Otobüs simit kokuyor, şoför de mutlu.',1];}],
+ s:[['simit','Hepsine yetecek kadar var','Büyük sipariş',function(s,h){h.ver(14);return['Wunderbar! Otobüs simit kokuyor, şoför de mutlu.',1];}],
     ['merdane','Gelin, birlikte yapalım','Kırk altı çift el',function(s,h){h.et('d',12,90);return['Benimki kare oldu ama olsun! Kırk altı kişi aynı anda yoğuruyor!',3];}]]},
 {id:'t2',kim:'turist',m:'Entschuldigung, haritada burada müze yazıyor. Ama çok güzel kokuyor. Müze kokar mı?',
  s:[['yildiz','Evet, Simit Müzesi','Küçük bir şaka',function(s,h){if(h.sans(.65)){h.et('u',4,100);return['Giriş kuyruğu köprüye dayandı! Çıkışta hediyelik dükkân da var mı?',1];}h.ver(3);return['Rehber kitapta yok bu… Neyse, bir tane alıp gideyim.',2];}],
@@ -67,7 +68,7 @@ var OLAY=[
     ['cay','Hayırlı olsun, çay içelim','Komşu komşunun külüne muhtaç',function(s,h){h.et('f',.75,240);return['Böyle beklemiyordum… Toptancımı seninle paylaşayım bari.',3];}]]},
 {id:'r2',kim:'rakip',m:'Tamam, kabul: Sırrını öğrenmeye geldim. Susamı nasıl bu kadar düzgün diziyorsun?',
  s:[['soru','Tek tek, elle','Yüzün hiç kıpırdamasın',function(s,h){h.et('d',10,100);return['TEK TEK Mİ? Eve gidip ben de deneyeceğim. Üç yıla görüşürüz.',3];}],
-    ['para','Sırrı satarım','Pazarlık başlasın',function(s,h){h.ver(h.sans(.3)?40:13);return['"Kapağı kapat, sabırla bekle." Bu kadar mı? Parayı verdim bir kere…',2];}]]},
+    ['para','Sırrı satarım','Pazarlık başlasın',function(s,h){h.ver(h.nadir(.08)?45:13);return['"Kapağı kapat, sabırla bekle." Bu kadar mı? Parayı verdim bir kere…',2];}]]},
 {id:'o1',kim:'ogrenci',m:'Okul kermesi için üç yüz simit lazım. Bütçemiz on dört lira ve bir silgi.',
  s:[['simit','Kermes bizden olsun','Üç yüz simit',function(s,h){h.al(5);h.et('u',3,240);return['Müdür anons etti, bütün okul geliyor! Bahçe kapısı yetmiyor!',1];}],
     ['para','Silgiyi ver, anlaşalım','Bir silgi bir silgidir',function(s,h){h.ver(4);h.et('d',8,120);return['Anlaştık! O silgi sınavda hep doğru cevapta duruyordu, uğurludur.',3];}]]},
@@ -89,26 +90,26 @@ var OLAY=[
  s:[['firin','Fırına saralım','Sıcak tutar',function(s,h){h.et('u',3.5,130);return['Aa, fırın hasta olmaz artık. Baksana nasıl pişiriyor!',1];}],
     ['altin','Vitrine asalım','Rengi de pek güzel',function(s,h){h.et('a',2.5,300);return['Simli iple ördüm. Simitler de ona özenip parlamaya başladı.',3];}]]},
 {id:'s3',kim:'marti',m:'Gak. (Martı bacaya kondu, gagasında bir anahtar. Aşağıda kilitli, tozlu bir sandık var.)',
- s:[['el','Anahtarı kap','Çok yaklaşman gerek',function(s,h){if(h.sans(.3)){h.ver(20);h.et('a',3,300);return['Klik! (Sandık açıldı. Yıllar önce saklanan altın simitler hâlâ sıcak.)',3];}return['(Martı anahtarı denize bıraktı, sonra hiçbir şey olmamış gibi öttü.)',0];}],
+ s:[['el','Anahtarı kap','Çok yaklaşman gerek',function(s,h){if(h.nadir(.1)){h.ver(45);h.et('a',3,300);return['Klik! (Sandık açıldı. Yıllar önce saklanan altın simitler hâlâ sıcak.)',3];}return['(Martı anahtarı denize bıraktı, sonra hiçbir şey olmamış gibi öttü.)',0];}],
     ['merdane','Sandığı merdaneyle aç','Gürültü çıkabilir',function(s,h){if(h.sans(.5)){h.ver(20);return['(Kapak fırladı. İçi eski simit bonosu dolu, hepsi geçerliymiş.)',1];}return['(Sandık açılmadı ama merdanenin sesi güzelmiş. Martı alkışladı.)',0];}]]},
 {id:'k3',kim:'kedi',k:function(s){return s.hat.kedi;},m:'Miyav! (Kedi bir yumak bulmuş. İp, fırının arkasındaki karanlığa doğru gidiyor.)',
- s:[['soru','İpi takip et','Karanlık biraz derin',function(s,h){var r=Math.random();if(r<.12){h.et('u',12,90);return['(İpin ucunda unutulmuş ikinci bir fırın varmış. Hâlâ yanıyor!)',3];}if(r<.6){h.ver(12);return['(Eski bir kumbara. Kedi bunu hep biliyormuş.)',1];}return['(İpin öbür ucu yine kedideymiş.)',0];}],
+ s:[['soru','İpi takip et','Karanlık biraz derin',function(s,h){if(h.nadir(.06)){h.et('u',12,180);return['(İpin ucunda unutulmuş ikinci bir fırın varmış. Hâlâ yanıyor!)',3];}if(h.sans(.5)){h.ver(10);return['(Eski bir kumbara. Kedi bunu hep biliyormuş.)',1];}return['(İpin öbür ucu yine kedideymiş.)',0];}],
     ['el','Yumağı sar','Sakin bir iş',function(s,h){h.et('d',7,150);return['Mırr. (Sardıkça ellerin açıldı.)',1];}]]},
 {id:'g3',kim:'satici',m:'Üç bardak, bir susam. Gözünü ayırma. Hazır mısın? Ben hiç hazır olmadım ama hep başladım.',
  s:[['cay','Soldaki bardak','İçinden bir tıkırtı geldi sanki',bardak],['cay','Sağdaki bardak','Biraz fazla parlıyor',bardak]]},
 {id:'t3',kim:'turist',m:'Bu eski haritayı bavulumda buldum. Çarpı işareti tam sizin dükkânın altında. Wirklich!',
- s:[['merdane','Yeri kaz','Zemin yeni cilalandı',function(s,h){if(h.sans(.25)){h.ver(60);return['Küp! Küp dolusu! Wunderbar! Ben yalnızca bir fotoğraf istiyorum.',3];}h.al(1);return['Su borusu çıktı. Islandık ama eğlendik, ja?',0];}],
+ s:[['merdane','Yeri kaz','Zemin yeni cilalandı',function(s,h){if(h.nadir(.06)){h.ver(75);return['Küp! Küp dolusu! Wunderbar! Ben yalnızca bir fotoğraf istiyorum.',3];}h.al(1);return['Su borusu çıktı. Islandık ama eğlendik, ja?',0];}],
     ['para','Haritayı satın al','Duvara da yakışır',function(s,h){if(h.sans(.4)){h.et('u',4,150);return['Herkes haritayı görmeye geliyor. Ben de bir daha geldim!',1];}h.ver(4);return['Haritanın arkası otobüs bileti çıktı. Parasını geri getirdim.',3];}]]},
 {id:'c3',kim:'mucit',m:'Bu kutunun içinde ne olduğunu ben de bilmiyorum. Ben yaptım ama öğleden önceydi.',
- s:[['soru','Kutuyu aç','Hafifçe titriyor',function(s,h){var r=Math.random();if(r<.1){h.et('u',20,60);return['Küçük bir güneş! Bunu mu kaybetmiştim? Fırına koy, çabuk!',3];}if(r<.45){h.et('d',18,60);return['Yaylı eldiven! Takınca kendi kendine yoğuruyor.',1];}return['Boş. Demek ki önce yapacakmışım, sonra koyacakmışım.',0];}],
+ s:[['soru','Kutuyu aç','Hafifçe titriyor',function(s,h){if(h.nadir(.05)){h.et('u',20,120);return['Küçük bir güneş! Bunu mu kaybetmiştim? Fırına koy, çabuk!',3];}if(h.sans(.4)){h.et('d',18,60);return['Yaylı eldiven! Takınca kendi kendine yoğuruyor.',1];}return['Boş. Demek ki önce yapacakmışım, sonra koyacakmışım.',0];}],
     ['kapi','Kutuyu dışarıda aç','Her ihtimale karşı',function(s,h){h.ver(9);return['Havai fişekmiş! Gösteriye gelen simit alıp gitti.',1];}]]},
 {id:'r3',kim:'rakip',m:'Yazı tura atalım. Kazanan, bugün ötekinin kuyruğunu alır. Korktun mu?',
  s:[['para','Yazı','Para havada',yazitura],['altin','Tura','Para havada',yazitura]]},
 {id:'f3',kim:'hava',m:'Tarihî an: Gökyüzünde bir hortum var ama yuvarlak. Tam simit biçiminde. Canlı yayındayız!',
- s:[['kamera','Yaklaşıp çek','Şapkaları tutun',function(s,h){if(h.sans(.3)){h.ver(20);h.et('a',4,240);return['Hortum altın simit savuruyor! Bunu söylerken ben bile inanmıyorum!',3];}return['Hortum dağıldı. Geriye çok güzel bir bulut kaldı. Yayın bitti.',0];}],
+ s:[['kamera','Yaklaşıp çek','Şapkaları tutun',function(s,h){if(h.nadir(.1)){h.ver(45);h.et('a',4,240);return['Hortum altın simit savuruyor! Bunu söylerken ben bile inanmıyorum!',3];}return['Hortum dağıldı. Geriye çok güzel bir bulut kaldı. Yayın bitti.',0];}],
     ['kapi','İçeriden izleyelim','Sıcak ve güvenli',function(s,h){h.ver(12);return['Bütün sokak sizin camın önünde toplandı. Reyting harika, tepsiler boş!',1];}]]},
 {id:'y3',kim:'teyze',m:'Evladım, piyango biletimi buldum ama gözlüğümü bulamadım. Şuna bir bakıver.',
- s:[['soru','Numarayı oku','Yazı çok küçük',function(s,h){if(h.sans(.15)){h.ver(90);return['Çıkmış mı? Çıkmış! Yarısı senin evladım, gözün hakkı.',3];}return['Amorti bile yokmuş. Olsun, gözlük başımdaymış.',0];}],
+ s:[['soru','Numarayı oku','Yazı çok küçük',function(s,h){if(h.nadir(.02)){h.ver(180);return['Çıkmış mı? Çıkmış! Yarısı senin evladım, gözün hakkı.',3];}return['Amorti bile yokmuş. Olsun, gözlük başımdaymış.',0];}],
     ['cay','Önce çayını iç teyzem','Aceleye gelmez',function(s,h){h.et('u',2.5,200);return['Ah, ne iyi geldi. Bütün günümü burada geçireyim, arkadaşlarımı da çağırdım.',1];}]]},
 {id:'i1',kim:'itfaiye',m:'Yangın ihbarı aldık! Duman bu bacadan çıkıyor. Dur… bu duman mis gibi kokuyor.',
  s:[['simit','Ekibe bir tepsi simit','Hortum kenarda dursun',function(s,h){h.al(2);h.et('u',3,200);return['Yanlış alarm ama doğru adres! Siren çala çala reklamınızı yapıyoruz.',1];}],
@@ -123,7 +124,7 @@ var OLAY=[
  s:[['kapi','Kokulu olanı','Zarfta un izi var',function(s,h){if(h.tarif(.6))return['Eski bir ustadan mektup: "Ateşi kıs, sabrı aç." Denediğin tarif hızlandı.',1];h.et('u',3,180);return['Uzak bir köyden toplu sipariş! Pul yerine susam yapıştırmışlar.',1];}],
     ['soru','Kıpırdayanı','Umarım iyi bir şeydir',function(s,h){if(h.sans(.5)){h.et('d',20,70);return['Zıplayan bir yay çıktı! Elini kaptırdın ama ritmi tutturdun.',3];}h.ver(8);return['İçinde bir kurbağa vardı. Kurbağa bahşiş bırakıp gitti.',3];}]]},
 {id:'p2',kim:'postaci',m:'Bu paket üç aydır bende, adres silinmiş. Üstünde yalnızca "Yuvarlak olana" yazıyor.',
- s:[['yildiz','Bizimdir o','Simit de yuvarlak',function(s,h){if(h.sans(.6)){h.ver(26);return['Açın bakalım… Bir tepsi altın yaldızlı simit parası! Tam adresiymiş.',1];}h.al(2);return['Top çıktı. Karşı takımın topuymuş, camı ödemeniz gerekti.',2];}],
+ s:[['yildiz','Bizimdir o','Simit de yuvarlak',function(s,h){if(h.sans(.6)){h.ver(16);return['Açın bakalım… Bir tepsi altın yaldızlı simit parası! Tam adresiymiş.',1];}h.al(2);return['Top çıktı. Karşı takımın topuymuş, camı ödemeniz gerekti.',2];}],
     ['kapi','Sahibini birlikte arayalım','Uzun bir yürüyüş',function(s,h){h.et('f',.75,240);return['Sahibi un toptancısıymış! Size özel fiyat veriyor.',1];}]]},
 {id:'l1',kim:'muzik',m:'Hamurun sesi fa diyez, fırınınki si bemol. Bir araya gelince beste oluyor, duyuyor musun?',
  s:[['el','Tempoyu ben tutayım','Merdaneyle ritim',function(s,h){h.et('d',16,90);return['Bravo! Eller kendiliğinden gidiyor, orkestra peşinden yetişemiyor.',1];}],
@@ -132,10 +133,10 @@ var OLAY=[
  s:[['simit','Hamurdan tel çekelim','Delice ama olabilir',function(s,h){if(h.sans(.5)){h.et('u',6,90);return['Çıtır bir ses! Dinleyen acıkıyor. Salon boşaldı, dükkân doldu!',3];}h.ver(3);return['İlk notada yendi. Birinci keman açmış.',0];}],
     ['para','Yenisini alalım','Sanata destek',function(s,h){h.al(4);h.et('a',3,300);return['Çok naziksin. Konserden sonra çiçek yerine altın simit attılar, sana getirdim.',1];}]]},
 {id:'d1',kim:'kaptan',m:'Rotayı simit kokusuna göre çizdim, pusulayı denize attım. Gemide yetmiş aç denizci var.',
- s:[['simit','Gemiyi doldur','Ambar geniş',function(s,h){h.ver(20);return['Yetmiş denizci, yüz kırk el, sıfır kırıntı. Helal olsun!',1];}],
+ s:[['simit','Gemiyi doldur','Ambar geniş',function(s,h){h.ver(15);return['Yetmiş denizci, yüz kırk el, sıfır kırıntı. Helal olsun!',1];}],
     ['degirmen','Rüzgârını bize ödünç ver','Yelkenler büyük',function(s,h){h.et('u',4,110);return['Poyrazı bağladım, buyur kullan. Akşama geri alırım.',1];}]]},
 {id:'d2',kim:'kaptan',m:'Fırtınada bir sandık yakaladık. Kilidi paslı, içi ağır. Yarı yarıya bölüşelim mi?',
- s:[['merdane','Merdaneyle kır','Bir, iki, üç',function(s,h){if(h.sans(.4)){h.ver(48);return['Hazine! Deniz kızlarının simit parası. Yarısı senin, söz sözdür.',3];}h.ver(2);return['Bir sandık dolusu… ıslak çorap. Teki de eksik.',0];}],
+ s:[['merdane','Merdaneyle kır','Bir, iki, üç',function(s,h){if(h.nadir(.08)){h.ver(60);return['Hazine! Deniz kızlarının simit parası. Yarısı senin, söz sözdür.',3];}h.ver(2);return['Bir sandık dolusu… ıslak çorap. Teki de eksik.',0];}],
     ['cay','Pası sirkeyle çöz','Sabır işi',function(s,h){h.ver(14);return['Kilit bozulmadan açıldı. Kilidin kendisi içindekinden kıymetliymiş!',1];}]]},
 {id:'d3',kim:'kaptan',m:'Denizde yeni bir ada gördük, haritada yok. Tam ortası delik. Adını sen koyacaksın.',
  s:[['yildiz','Simit Adası','Akla ilk gelen',function(s,h){h.et('u',4,130);return['Haritaya yazıldı! Turist gemileri rotayı buraya kırdı.',1];}],
@@ -147,7 +148,7 @@ var OLAY=[
  s:[['yildiz','Kes bakalım','Seyirciler nefesini tuttu',function(s,h){if(h.sans(.6)){h.et('u',5,110);return['İkisi de çalışıyor! Bir dakika, hangisi asıl dükkândı?',3];}h.et('u',.5,60);return['Kestim… Birleştirme sayfası kitaptan kopmuş. Bir dakika!',3];}],
     ['para','Fiyatları kesin','Daha güvenli bir numara',function(s,h){h.et('f',.75,220);return['Abrakadabra! Etiketler küçüldü, ustalar şaşkın.',1];}]]},
 {id:'z3',kim:'sihirbaz',m:'Üç dakikalığına zamanı durdurabilirim ama sonra biraz hızlı akar. Deneyelim mi?',
- s:[['soru','Durdur','Saatler huzursuz',function(s,h){if(h.insaat(.6)||h.tarif(.6))return['Biz durduk ama ustalar durmadı! Bir baktım iş yarılanmış.',1];h.ver(18);return['Herkes dondu, simitler pişmeye devam etti. En güzel numaram!',1];}],
+ s:[['soru','Durdur','Saatler huzursuz',function(s,h){if(h.insaat(.6)||h.tarif(.6))return['Biz durduk ama ustalar durmadı! Bir baktım iş yarılanmış.',1];h.ver(14);return['Herkes dondu, simitler pişmeye devam etti. En güzel numaram!',1];}],
     ['ates','Zamanı değil ateşi büyüle','Alevler mora döndü',function(s,h){h.et('d',12,140);return['Mor alev yakmaz, gıdıklar. Hamurlar kıkırdıyor!',3];}]]},
 {id:'b1',kim:'robot',k:function(s){return s.adet[6]>0;},m:'Bip. Görev: Mutluluğu ölç. Ölçüm aracı: Simit. Sonuç: Hesaplanamadı. Tekrar deneniyor.',
  s:[['simit','Bir tane daha ver','Araştırma için',function(s,h){h.al(1);h.et('u',4,100);return['Bop! Mutluluk bulundu. Fabrikadaki kardeşlerime haber verdim, coştular.',1];}],
@@ -166,7 +167,7 @@ var OLAY=[
     ['yildiz','Bir şey demiyor','Çay utangaç',function(s,h){h.yildiz();return['Demek ki sır saklıyor. Bardağın dibinde küçük bir yıldız bıraktı, sana.',3];}]]}
 ];
 // Bardak oyunu ve yazı tura: ikisinde de seçimin kendisi sonucu değiştirmez
-function bardak(s,h){if(h.sans(1/3)){h.ver(35);return['Susam burada! Gözün keskinmiş. Ödülü hak ettin.',3];}return['Boş. Susam benim yenimdeymiş, nasıl girdi bilmem.',0];}
+function bardak(s,h){if(h.sans(1/3)){h.ver(20);return['Susam burada! Gözün keskinmiş. Ödülü hak ettin.',3];}return['Boş. Susam benim yenimdeymiş, nasıl girdi bilmem.',0];}
 function yazitura(s,h){if(h.sans(.5)){h.et('u',4,170);return['Para da senden yana! Al kuyruğu, ama son simidi bana ayır.',2];}h.et('u',.7,60);return['Ben kazandım! Merak etme, bir dakika sonra hepsi geri gelir.',1];}
 function kese(s,h){var r=Math.random();
   if(r<.22){h.ver(20);return['Keseyi açtın, gökten altın simit yağdı. Ben kaçar, bu işler bulaşıcı.',3];}
@@ -214,17 +215,56 @@ O.simitKonus=function(a,s,o,h,resim,bitti){
   o.s.forEach(function(q){cubuk(q[0],q[1],q[2],function(e){
     hazir=false;O.ses('tik');a.halka(e.firstChild,'#ffd24a',1.6);e.classList.add('sec');
     setTimeout(function(){
-      if(kapandi)return;h.l=[];var c=q[3](s,h),iyi=c[1]!==2;s.olay.n++;s.olay.son=[o.id].concat(s.olay.son).slice(0,9);
-      k.className='ol-kim y'+c[1]+' tepki';soyle(c[0]);alt.innerHTML='';
-      ek.innerHTML=h.l.map(function(m){return '<i class="'+(m[1]?'iyi':'kotu')+'">'+m[0]+'</i>';}).join('');
-      O.ses(iyi?'iyi':'kotu');if(h.l.length)a.patla(ek,h.l[0][1]?'#ffd24a':'#e8503f',26);
-      cubuk(null,'Devam','',kapat).classList.add('tek');setTimeout(function(){hazir=true;},500);h.oldu();
+      if(kapandi)return;h.l=[];h.n=null;var c=q[3](s,h),iyi=c[1]!==2,nd=h.n;s.olay.n++;s.olay.son=[o.id].concat(s.olay.son).slice(0,9);
+      if(nd){if(!nd.t)h.l.unshift(['Şans tutmadı',2]);h.oldu();alt.innerHTML='';nd.m=h.l.filter(function(m){return m[1]===1;}).map(function(m){var q=m[0].split(', ');return m[0][0]==='+'?m[0].slice(1)+' kazandın':q.length>1?q[1]+' boyunca '+q[0]:m[0];}).join(', ');O.simitCark(a,p,nd,function(){if(!kapandi)goster();});}else goster();
+      function goster(){
+      k.className='ol-kim y'+c[1]+' ol-tepki';soyle(c[0]);alt.innerHTML='';
+      if(!h.l.length)h.l.push(['Bu kez bir şey çıkmadı',2]);
+      ek.innerHTML=h.l.map(function(m){return '<i class="'+['kotu','iyi','bos'][+m[1]]+'">'+m[0]+'</i>';}).join('');
+      if(!nd)O.ses(iyi?'iyi':'kotu');if(h.l.length&&h.l[0][1]!==2)a.patla(ek,h.l[0][1]?'#ffd24a':'#e8503f',26);
+      cubuk(null,'Devam','',kapat).classList.add('tek');setTimeout(function(){hazir=true;},500);if(!nd)h.oldu();}
     },260);});});
   return kapat;
 };
 // Sıradaki ziyaretçi: koşulu tutan ve son gelenlerden olmayan
 O.simitOlaySec=function(s){var l=OLAY.filter(function(o){return(!o.k||o.k(s))&&s.olay.son.indexOf(o.id)<0;}),sk=OLAY.filter(function(o){return o.id===s.olay.son[0];})[0],m=l.filter(function(o){return !sk||o.kim!==sk.kim;});return O.sec(m.length?m:l);};
 O.simitOlaylar=OLAY;O.simitSimge=SIMGE;
+
+/* Şans çarkı: düşük şanslı ödüllerde sonucu gösterir. İhtimal gizlidir: altın dilim her ödülde aynı genişliktedir.
+   n: {t: tuttu mu, m: kazanılan ödülün yazısı}. Tutunca çark parlar ve büyük kutlama gelir, tutmayınca renk söner ve damga vurulur. */
+O.simitCark=function(a,p,n,bitti){
+  var c=O.el('',p,'').appendChild(document.createElement('canvas')),k=c.parentNode,B=p.getBoundingClientRect(),ol=O.oran(B.width),W=c.width=Math.round(B.width*ol),H=c.height=Math.round(B.height*ol),x=c.getContext('2d'),R=H*.33,CX=W*.67,CY=H*.5,D=Math.PI*2,w=D*.07,SURE=3.1,t=0,son=0,ses=-1,vur=0,pr=[],YZ='Ubuntu,"DejaVu Sans",sans-serif',N=24;
+  k.className='ol-cark';
+  // Altın dilim çarkın 0 açısında durur; ibrenin düşeceği yer tuttuysa dilimin içi, tutmadıysa dışıdır
+  var yer=n.t?w*(.15+Math.random()*.7):w+(D-w)*(.012+Math.random()*.976),sonA=-Math.PI/2-yer-D*5;
+  function kat(fn){var q=document.createElement('canvas');q.width=q.height=Math.ceil(R*2.4);var y=q.getContext('2d');y.translate(R*1.2,R*1.2);fn(y);return q;}
+  function dilim(y,r,b,s,f){y.beginPath();y.moveTo(0,0);y.arc(0,0,r,b,s);y.closePath();y.fillStyle=f;y.fill();}
+  function carkCiz(sonuk){return kat(function(y){
+    var g,i;for(i=0;i<N;i++){g=y.createRadialGradient(0,0,R*.1,0,0,R);g.addColorStop(0,sonuk?'#3a3733':i%2?'#7a2f1c':'#5b2114');g.addColorStop(1,sonuk?(i%2?'#4d4944':'#403c38'):i%2?'#a8462a':'#84331e');dilim(y,R,i*D/N,(i+1)*D/N,g);}
+    g=y.createRadialGradient(0,0,R*.1,0,0,R);g.addColorStop(0,sonuk?'#8c8472':'#fff3b8');g.addColorStop(.6,sonuk?'#7a725f':'#ffd24a');g.addColorStop(1,sonuk?'#6a6250':'#f09a12');dilim(y,R,0,w,g);
+    y.strokeStyle=sonuk?'#a39a86':'#fffbe0';y.lineWidth=R*.012;y.beginPath();y.moveTo(Math.cos(w)*R,Math.sin(w)*R);y.lineTo(0,0);y.lineTo(R,0);y.stroke();});}
+  var CK=carkCiz(false),SN=n.t?null:carkCiz(true),KN=kat(function(y){
+    var g=y.createLinearGradient(0,-R,0,R);g.addColorStop(0,'#ffe9a0');g.addColorStop(.5,'#c98a1c');g.addColorStop(1,'#7a4a10');y.lineWidth=R*.13;y.strokeStyle='#2b1208';y.beginPath();y.arc(0,0,R*1.055,0,7);y.stroke();y.lineWidth=R*.09;y.strokeStyle=g;y.stroke();
+    y.scale(R/33*.24,R/33*.24);O.simitBuyuk(y,33,true);});
+  function yazi(m,b,Y,f,kn,al){x.save();x.globalAlpha=al;x.font='900 '+Math.round(b)+'px '+YZ;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=b*.22;x.strokeStyle=kn;x.strokeText(m,0,Y);x.fillStyle=f;x.fillText(m,0,Y);x.restore();}
+  (function cevir(z){
+    if(!document.body.contains(c))return;var d=son?Math.min((z-son)/1000,.06):0;son=z||0;t+=d;
+    var q=Math.min(1,t/SURE),A=sonA*(1-Math.pow(1-q,3.2)),bit=t-SURE,s=Math.min(1,t*4),i;
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.translate(CX,CY);x.scale(.7+.3*s,.7+.3*s);x.globalAlpha=s;
+    var tk=Math.floor(-A/(D/N));if(bit<0&&tk!==ses){ses=tk;O.nota(760+O.rast(60),.025);}
+    if(bit>=0&&!vur){vur=1;if(n.t){O.ses('kazan');for(i=0;i<46;i++){var u=Math.random()*D,v=R*(.8+Math.random()*2.2);pr.push([0,-R,Math.cos(u)*v,Math.sin(u)*v-R*.5,.5+Math.random()*.8]);}}else{O.nota(300,.16);O.nota(235,.18,.16);O.nota(165,.4,.34);}}
+    if(n.t&&bit>0){x.globalAlpha=.8*Math.min(1,bit*5);x.drawImage(O.duman('#ffd24a'),-R*1.9,-R*1.9,R*3.8,R*3.8);x.globalAlpha=1;}
+    x.save();x.rotate(A);x.drawImage(CK,-R*1.2,-R*1.2);if(SN&&bit>0){x.globalAlpha=Math.min(1,bit*4);x.drawImage(SN,-R*1.2,-R*1.2);x.globalAlpha=s;}
+    if(n.t&&bit>0){x.globalAlpha=.55+.45*Math.sin(bit*22);dilim(x,R,0,w,'#fffbe0');x.globalAlpha=1;}x.restore();
+    x.drawImage(KN,-R*1.2,-R*1.2);
+    for(i=0;i<20;i++){var y1=i*D/20,ya=bit>0?(n.t?Math.floor(bit*12+i)%2:0):(i+Math.floor(t*9))%4===0;x.fillStyle=ya?'#fffbe0':'#6b3d12';x.beginPath();x.arc(Math.cos(y1)*R*1.055,Math.sin(y1)*R*1.055,R*.022,0,7);x.fill();}
+    var sek=bit<0?Math.sin(t*40)*.09*(1-q):0;x.save();x.translate(0,-R*1.13);x.rotate(sek);x.beginPath();x.moveTo(0,R*.25);x.lineTo(-R*.085,-R*.04);x.quadraticCurveTo(0,-R*.16,R*.085,-R*.04);x.closePath();x.fillStyle='#fff6dc';x.strokeStyle='#2b1208';x.lineWidth=R*.025;x.lineJoin='round';x.fill();x.stroke();x.restore();
+    pr=pr.filter(function(o){o[4]-=d;if(o[4]<=0)return false;o[3]+=R*2.6*d;o[0]+=o[2]*d;o[1]+=o[3]*d;x.globalAlpha=Math.min(1,o[4]*3);x.drawImage(O.isik('#ffe08a'),o[0]-R*.05,o[1]-R*.05,R*.1,R*.1);return true;});x.globalAlpha=1;
+    if(!n.t&&bit>.12){var b2=Math.min(1,(bit-.12)*6);x.save();x.rotate(-.1);x.scale(2-b2,2-b2);x.globalAlpha=b2;x.fillStyle='rgba(24,18,16,.9)';O.kutu(x,-R*.82,-R*.24,R*1.64,R*.48,R*.08);x.fill();x.lineWidth=R*.025;x.strokeStyle='#d8604f';x.stroke();yazi('TUTMADI',R*.3,R*.015,'#ff9484','#3a0f0a',b2);x.restore();}
+    if(bit>(n.t?.75:1.7)){k.remove();if(!n.t){bitti();return;}O.simitKutla(a,{b:'Şansın tuttu!',m:n.m,r:['#ffe27a','#a8460a'],sure:4.2,resim:function(y){O.simitBuyuk(y,30,true);}});setTimeout(bitti,3400);return;}
+    requestAnimationFrame(cevir);
+  })(0);
+};
 
 /* Büyük kutlama: ışınlar, altın yağmuru, dev yazı. o: {b: başlık, m: alt yazı, r: renkler [açık, koyu], sure, resim: çizim işlevi} */
 O.simitKutla=function(a,o){
