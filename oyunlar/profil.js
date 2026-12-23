@@ -64,7 +64,7 @@ var AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara
 function haftaAd(n){var d=new Date(n*6048e5+3456e5);return d.getUTCDate()+' '+AY[d.getUTCMonth()];} // o haftanın pazartesisi
 
 function pencere(s,geri){
-  var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc profil',p),sec=-1;
+  var p=O.perde(),k=O.el('sonuc profil',p),sec=-1;
   function dg(d,ad,fn,c){O.dokun(O.el('dugme '+(c||''),d,ad),function(){O.ses('tik');fn();});}
   function ciz(){
     if(!document.body.contains(p))return false;
@@ -83,14 +83,14 @@ function pencere(s,geri){
     q.oyl.slice(0,q.rek>5?4:5).forEach(function(id){var w=oyun(id),e=O.el('',ik,O.svg(w.ikon));e.style.backgroundColor=w.renk;});if(q.rek>5)O.el('',ik,'+'+(q.rek-4));if(!q.rek)O.el('pbos',o,'Henüz yok.');
     var d=O.el('palt',k),sl=O.el('',d),sg=O.el('',d);
     l.slice(0,7).forEach(function(z){dg(sl,z,function(){s=z;sec=-1;ciz();},z===s?'secili':'');});
-    if(geri)dg(sg,'Sınıflar',function(){p.remove();geri();});dg(sg,'Kapat',function(){p.remove();},'ana');
+    if(geri)dg(sg,'Geri',function(){p.remove();geri();});dg(sg,'Kapat',function(){p.remove();},'ana');
   }
   ciz();O.ag.dinle(ciz);O.ag.esitle(true);
 }
 
 /* ---- Düzenleme ---- */
 function duzenle(bitti){
-  var s=O.ag.sinif(),v=gor(s),f=foto(),sek='Renk',p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc pduzen',p),so=O.el('psol',k),sa=O.el('psag',k),ka=O.el('psek',sa),ic=O.el('pic',sa),d=O.el('palt2',sa),on=null;
+  var s=O.ag.sinif(),v=gor(s),f=foto(),sek='Renk',p=O.el('perde ek',document.getElementById('sahne')),k=O.el('sonuc pduzen',p),so=O.el('psol',k),sa=O.el('psag',k),ka=O.el('psek',sa),ic=O.el('pic',sa),d=O.el('palt2',sa),on=null;
   function dg(a,ad,fn,c){var e=O.el('dugme '+(c||''),a,ad);O.dokun(e,function(){O.ses('tik');fn();});return e;}
   function sol(){so.style.background='linear-gradient(170deg,'+RENK[v.r][0]+','+RENK[v.r][1]+')';so.innerHTML='<div class="bant"></div><div class="arma">'+arma(s,v,f)+'</div><h2>'+(v.a||s)+'</h2><em>'+UNVAN[v.u]+'</em>';}
   function kutular(sinif,l,alan,ek){ic.className='pic '+sinif;l.forEach(function(q,i){var e=O.el(v[alan]===i&&!(alan==='m'&&f)?'sec':'',ic,q);if(ek)ek(e,i);O.dokun(e,function(){O.ses('tik');v[alan]=i;if(alan==='m'||alan==='d')f='';ciz();});});}

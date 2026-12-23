@@ -276,7 +276,7 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .harf:active{transform:scale(.94)}
 .sonuc .harf.sil{width:8.9rem;background:#7a3b34;font-size:1.6rem}
 .sonuc.rekorp{display:flex;padding:1.4rem;width:82rem;max-width:96%;box-sizing:border-box}
-.sonuc .rekoroyun{display:grid;grid-template-columns:1fr 1fr;align-content:start;width:27rem;flex:none}
+.sonuc .rekoroyun{flex-direction:column;justify-content:flex-start;width:27rem;flex:none}
 .sonuc .rekoroyun .dugme{min-height:2.9rem;font-size:1.15rem;margin:.15rem;padding:0 .5rem}
 .sonuc .rekorsag{flex:1 1 0;flex-direction:column;justify-content:space-between;margin-left:1.4rem;min-width:0}
 .rekorsag h2{font-size:2.2rem}
@@ -334,7 +334,6 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sf-yy i.v{background:radial-gradient(circle at 40% 35%,#fff3b0,#f0a81f 70%);box-shadow:0 0 0 .1rem #a86c10}
 .sf-k.yp{min-height:7.4rem;padding:.35rem 0 .5rem}
 .sf-k.yp.is{box-shadow:inset 0 0 0 .22rem #f0a020}
-.rekoroyun #rk-genel{grid-column:span 2;min-height:3.8rem;font-size:1.4rem}
 .lider{list-style:none;padding:0;margin:.8rem 0;width:100%}
 .lider li{display:flex;align-items:center;background:#26384a;border-radius:.7rem;margin:.35rem 0;padding:.4rem 1.1rem .4rem .7rem;font-size:1.6rem;font-weight:bold;text-align:left;min-height:4rem}
 .lider svg{width:3.2rem;height:3.2rem;flex:none}
@@ -464,7 +463,7 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .rekorlar li.biz u,.lider u.biz{color:#7fe0ab}
 .rekorlar li.yeni u{color:var(--koyu)}
 .rekorsag .rekorlar u{margin:0 .4rem}
-.sonuc .rekorkay{grid-column:span 2;background:#16212b;border-radius:.7rem;margin-bottom:.4rem}
+.sonuc .rekorkay{background:#16212b;border-radius:.7rem;margin-top:auto}
 .rekorkay .dugme{flex:1 1 0}
 .sonuc .rekoralt{align-items:center}
 .sonuc .bagli{font-size:1.15rem;color:var(--soluk);margin-right:1.4rem;align-items:center}
@@ -649,7 +648,7 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sonuc .oysim{display:block}.oysim svg{width:100%;height:100%;display:block}
 .sonuc .pencbas{align-items:center}.pencbas .oysim{margin-right:1.1rem}.sonuc .pencbas>div:last-child{display:block;text-align:left}
 .sonuc.isim .pencbas{margin-bottom:.8rem}.sonuc.isim .pencbas p{margin:.2rem 0 0}.sonuc.isim .pencbas .oysim{width:5rem;height:5rem}
-.sonuc .rekoroyun .dugme{justify-content:flex-start}.sonuc .rekoroyun #rk-genel,.sonuc .rekorkay .dugme{justify-content:center}
+.sonuc .rekoroyun .dugme{justify-content:flex-start}.sonuc .rekorust .dugme,.sonuc .rekorkay .dugme{justify-content:center}
 .sonuc .rekoroyun .oysim{width:2.200rem;height:2.200rem;border-radius:.5rem;padding:.15rem;margin-right:.6rem;box-shadow:none}
 .rekorlar li>svg{width:2rem;height:2rem;flex:none;margin-right:.5rem}.rekorlar li b{text-align:center;margin-right:.5rem;width:2rem}
 .rekorlar li:first-child{background:linear-gradient(90deg,#5d4a18,#26384a 70%)}.rekorlar li.yeni:first-child{background:var(--amber)}
@@ -731,8 +730,20 @@ background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0
 .sonuc .rekoralt .aguyari{flex:1 1 0;width:auto;margin:0 1rem 0 0}
 .sonuc .agbos{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .agbos svg{width:6rem;height:6rem;color:#ff9a86}.agbos b{font-size:1.9rem;margin-top:.8rem}.agbos p{font-size:1.3rem;color:var(--soluk);margin:.5rem 0 1.2rem}
-.rekoroyun #rk-sinif{grid-column:span 2;min-height:3.4rem;font-size:1.4rem}.sonuc .rekoroyun #rk-sinif{justify-content:center}
 .rekorsag .kapis-ust{margin-top:.8rem}.rekorsag .kapis-ust .dugme{min-height:3.4rem;font-size:1.3rem;padding:0 1.1rem}
 .sonuc .rekorsag .kapis-govde{flex:1 1 auto;min-height:27rem}
-.rekorsag .kapisma{width:100%}.rekorsag .kapisma span{width:11rem}.rekorsag .kapisma i{width:11.5rem}.rekorsag .kapisma li{font-size:1.7rem}.rekorsag .gecen{font-size:1.3rem}
+.rekorsag .kapisma{width:100%}.rekorsag .kapisma li>span{width:11rem}.rekorsag .kapisma i{width:11.5rem}.rekorsag .kapisma li{font-size:1.7rem}.rekorsag .gecen{font-size:1.3rem}
 .rekorsag .kalem{flex-wrap:wrap}.rekorsag .kalem span{font-size:1.05rem;margin:.15rem .2rem;padding:.3rem .7rem}
+/* Liderlik penceresi hangi bölüm açılırsa açılsın aynı boyda kalır */
+.sonuc.rekorp{height:43rem}
+.sonuc .rekorust{flex-direction:column;margin-bottom:.5rem}.sonuc .rekorust .dugme{min-height:3.8rem;font-size:1.4rem}
+.sonuc .rekoroy{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.sonuc .rekoroy.cok{grid-template-columns:repeat(3,1fr);margin:0 -.3rem}.sonuc .rekoroy.cok .dugme{min-height:2.25rem;font-size:.86rem;padding:0 .3rem;margin:.1rem;line-height:1.05}.sonuc .rekoroy.cok .oysim{width:1.5rem;height:1.5rem;margin-right:.3rem}
+.sonuc .rekorkay .dugme{min-height:3.4rem;font-size:1.2rem}
+.sonuc .rekorsag{justify-content:flex-start}
+.sonuc .rekoralt{margin-top:auto;justify-content:space-between}.sonuc .rekoralt .bagli{margin:0}
+.sonuc .rekorsag .kapis-ust{justify-content:center}.sonuc .rekorsag .kapis-govde{min-height:0;justify-content:flex-start}.rekorsag .kapisma{justify-content:flex-start}
+.perde.arka{visibility:hidden}
+.macbant{overflow:hidden}.macbant s{display:inline-block;min-width:1.5em;text-align:right;text-decoration:none;font-weight:bold;font-variant-numeric:tabular-nums}
+.macbant em{position:absolute;left:0;bottom:0;width:100%;height:.28rem;background:rgba(255,255,255,.75);transform-origin:0 50%;animation:macsure 20s linear both}
+@keyframes macsure{from{transform:scaleX(1)}to{transform:scaleX(0)}}

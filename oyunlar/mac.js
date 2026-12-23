@@ -115,9 +115,11 @@ function Mac(r){
     while(gelen.length&&bekler&&!kapali){var w=bekler,q=gelen.shift();bekler=null;w.f(q.m,q.k);}
     if(bekler&&!gelen.length)yerine();
   }
-  function kayip(k){ // kaç milisaniyedir yok
-    if(k===b)return 0;if(R.h.c.indexOf(k)>=0)return YOK;var g=G[k];
-    return M.max(yg[k]?Date.now()-yg[k]:0,g?g.son-g.bas:0);
+  // Geri sayım, yokluk fark edildiği an 20'den başlar. Kendi okumamız durursa sayaç da durur: bizim bağlantımız koptuysa karşı taraf yok sayılmaz
+  var kp={},okT=Date.now();
+  function izle(){m.sinif.forEach(function(s,i){if(!s||i===b)return;var g=G[i];if(yg[i]||g&&g.son-g.bas>=7500)kp[i]=kp[i]||Date.now();else delete kp[i];});}
+  function kayip(k){ // geri sayımın kaçıncı milisaniyesinde
+    if(k===b)return 0;if(R.h.c.indexOf(k)>=0)return YOK;return kp[k]?M.max(0,M.min(Date.now(),okT+7e3)-kp[k]):0;
   }
   function evSahibi(){for(var i=0;i<m.sinif.length;i++)if(m.sinif[i]&&kayip(i)<YOK)return i===b;return false;}
   function yerine(){
@@ -136,20 +138,26 @@ function Mac(r){
     }).then(function(){yaz=false;hata=0;kopma(false);if(T.length>n||son!==s)yolla();},function(e){yaz=false;if(e.kod===404||kapali)return;dustu();tz=setTimeout(yolla2,hata>2?2500:600);});
   }
   /* Bağlantı bandı: kopan tahta da ötekiler de ne olduğunu ve kalan süreyi görür */
-  var hata=0,kopT=0,bant=null,bantM='',yoktu={},don2='';
+  var hata=0,kopT=0,bant=null,bantM='',bantS='',yoktu={},don2='';
   function dustu(){if(++hata>2||navigator.onLine===false)kopma(true);} // tek bir düşen istek kopma sayılmaz
   function kopma(v){if(v&&!kopT)kopT=Date.now();if(!v&&kopT){kopT=0;don2='Bağlantı geri geldi';setTimeout(function(){don2='';goster();},3000);}m.kopuk=v;goster();}
   function goster(){
-    if(kapali)return;var y='',tip='',ks=kopT?Date.now()-kopT:0;
+    if(kapali)return;izle();var y='',tip='',sn=[],ks=kopT?Date.now()-kopT:0;
+    function say(ms){sn.push(M.ceil((YOK-ms)/1000));return '<s></s>';}
     if(bitti);
-    else if(m.kopuk){tip=ks<YOK?'kotu':'kotu tam';y='<b>Bağlantın koptu</b><span>'+(ks<YOK?M.ceil((YOK-ks)/1000)+' saniye içinde gelmezse yerine bilgisayar oynar.':'Yerine bilgisayar oynuyor. Bağlantı gelince maç son hâliyle açılır.')+'</span>';}
+    else if(m.kopuk){tip=ks<YOK?'kotu':'kotu tam';y='<b>Bağlantın koptu</b><span>'+(ks<YOK?say(ks)+' saniye içinde gelmezse yerine bilgisayar oynar.':'Yerine bilgisayar oynuyor. Bağlantı gelince maç son hâliyle açılır.')+'</span>';}
     else{m.sinif.forEach(function(s,i){
         if(!s||i===b||R.h.c.indexOf(i)>=0)return;var g=kayip(i),c=!!yg[i];
-        if(g>=8e3||c){yoktu[i]=1;tip=tip||'uyari';y+='<b>'+s+(c?' maçtan çıktı':' bağlantısı koptu')+'</b><span>'+(g<YOK?M.ceil((YOK-g)/1000)+' saniye sonra yerine bilgisayar oynar.':'Yerine bilgisayar oynuyor, dönünce devam eder.')+'</span>';}
+        if(kp[i]){yoktu[i]=1;tip=tip||'uyari';y+='<b>'+s+(c?' maçtan çıktı':' bağlantısı koptu')+'</b><span>'+(g<YOK?say(g)+' saniye sonra yerine bilgisayar oynar.':'Yerine bilgisayar oynuyor, dönünce devam eder.')+'</span>';}
         else if(yoktu[i]){delete yoktu[i];don2=s+' geri döndü';O.ses('iyi');setTimeout(function(){don2='';goster();},3500);}});
       if(!y&&don2){tip='iyi';y='<b>'+don2+'</b>';}}
-    if(y===bantM)return;if(y&&!bantM&&tip!=='iyi')O.nota(330,.25);bantM=y;
-    if(!bant||!document.body.contains(bant))bant=O.el('macbant',document.getElementById('sahne'));bant.className='macbant '+tip;bant.innerHTML=y;bant.style.display=y?'':'none';
+    // Yazı yalnız durum değişince kurulur, her saniye sadece rakam değişir
+    if(y!==bantM){
+      if(y&&!bantM&&tip!=='iyi')O.nota(330,.25);bantM=y;bantS='';
+      if(!bant||!document.body.contains(bant))bant=O.el('macbant',document.getElementById('sahne'));
+      bant.className='macbant '+tip;bant.innerHTML=y+(sn.length===1?'<em style="animation-delay:-'+M.max(0,YOK-sn[0]*1000)+'ms"></em>':'');bant.style.display=y?'':'none';
+    }
+    if(sn.join()!==bantS&&bant){bantS=sn.join();[].forEach.call(bant.querySelectorAll('s'),function(e,i){e.textContent=sn[i];});}
   }
   function sonGoster(r,neden){if(bitti)return;bitti=true;goster();var w=r.h.b;m.a.bitti(w===b?'Kazandın!':'Maç bitti',neden||(w>=0?w===b?'Maçı sen aldın.':(r.h.s[w]||'Bilgisayar')+' kazandı.':w===-1?'Berabere.':'Sonuçsuz kaldı.'),w===b,300);}
   function yeniden(){if(m.sessiz)return;if(R.s!==1){sonGoster(R);return;} // biz yokken bitmiş
@@ -167,13 +175,13 @@ function Mac(r){
     }else if(!onEk(L,T))yeniden();
   };
   function geldim(){degistir(m.id,function(y){if(y.s!==1||!y.h.y||!y.h.y[b])return false;y.h.y[b]=0;}).catch(function(){});}
-  // 5 saniyede bir buradayız denir ve ötekilere bakılır. Yalnız okuyabildiğimiz süre sayılır: bizim bağlantımız koptuysa karşı taraf yok sayılmaz
+  // 3 saniyede bir buradayız denir ve ötekilere bakılır
   function yokla(){
     if(kapali||bitti)return;I.iste('acik/'+ben(),{t:{'.sv':'timestamp'}}).then(function(){hata=0;if(m.kopuk&&!yaz)kopma(false);},function(e){if(!e.kod)dustu();});
-    I.iste('acik').then(function(A){var t=Date.now();m.sinif.forEach(function(s,i){if(!s||i===b||R.h.c.indexOf(i)>=0)return;
+    I.iste('acik').then(function(A){var t=okT=Date.now();m.sinif.forEach(function(s,i){if(!s||i===b||R.h.c.indexOf(i)>=0)return;
       var v=A&&A[s]?A[s].t:0,g=G[i];if(!g||g.v!==v||t-g.son>13e3)G[i]={v:v,bas:t,son:t};else g.son=t;});yerine();},function(){});
   }
-  m.bagla=function(){m.kop=kopma;geldim();yokla();m.a.tekrar(yokla,5000);m.a.tekrar(function(){if(!akisVar())macOku();},1200);m.a.tekrar(function(){if(akisVar())macOku();},4000);m.a.tekrar(function(){goster();yerine();},1000);};
+  m.bagla=function(){m.kop=kopma;geldim();yokla();m.a.tekrar(yokla,3000);m.a.tekrar(function(){if(!akisVar())macOku();},1200);m.a.tekrar(function(){if(akisVar())macOku();},4000);m.a.tekrar(goster,200);m.a.tekrar(yerine,1000);};
   m.kapat=function(){
     kapali=true;if(acik===m)acik=null;if(m.sessiz)return;
     if(!bitti)degistir(m.id,function(y){if(y.s!==1)return false;if(onEk(y.h.m,T))y.h.m=T.slice();y.h.y=y.h.y||{};y.h.y[b]=1;}).catch(function(){});
@@ -245,7 +253,7 @@ function yendi(q){ // 11-B, 11-E'yi yendi
 var pen=null;
 function kapatPencere(){if(pen){pen.p.remove();pen=null;}}
 function pencere(){
-  kapatPencere();var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc macp',p),sol=O.el('macsol',k),sag=O.el('macsag',k),bek=false,uyar='',zz=0,kop=navigator.onLine===false;
+  kapatPencere();var p=O.perde(),k=O.el('sonuc macp',p),sol=O.el('macsol',k),sag=O.el('macsag',k),bek=false,uyar='',zz=0,kop=navigator.onLine===false;
   function dg(ata,m,fn,c){var e=O.el('dugme '+(c||''),ata,'<span>'+m+'</span>');O.dokun(e,function(){O.ses('tik');fn();});return e;}
   function yap(s){if(bek)return;bek=true;uyar='';s.then(function(){bek=false;ciz();},function(e){bek=false;uyar=e&&(e.kod===401||e.kod===403)?'Maçlar henüz açılmadı.':'Bağlantı yok, birazdan yeniden dene.';ciz();});}
   function durumu(s){return AC[s]&&I.simdi()-AC[s]<15e4;}

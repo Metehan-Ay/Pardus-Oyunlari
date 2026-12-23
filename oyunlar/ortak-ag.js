@@ -183,7 +183,7 @@ function sinifSor(){
 }
 
 /* ---- Sınıf sıralaması: Liderlik penceresinin sağ yanına çizilir ---- */
-var SEK='sim',ZAM='hafta',GIT=O.svg('<path d="M40 26l24 24-24 24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>');
+var ZAM='hafta',GIT=O.svg('<path d="M40 26l24 24-24 24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>');
 var KOPUK=O.svg('<path d="M12 40q38-34 76 0M27 56q23-20 46 0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="75" r="7" fill="currentColor"/><path d="M16 88L84 12" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>');
 function serit(m){return '<div class="aguyari">'+KOPUK+'<span>'+m+'</span></div>';}
 function saat(){var t=new Date(oku),s=('0'+t.getHours()).slice(-2)+'.'+('0'+t.getMinutes()).slice(-2);return t.toDateString()===new Date().toDateString()?s:t.getDate()+'.'+(t.getMonth()+1)+' '+s;}
@@ -192,18 +192,17 @@ function uyari(){
   if(hata)return serit(oku?'<b>İnternet bağlantısı yok.</b> En son '+saat()+' bilgisi görünüyor.':'<b>İnternet bağlantısı yok.</b> Bağlantı gelince burası kendiliğinden dolar.');
   return gitmedi?serit('<b>Puanımız henüz gönderilemedi.</b> Kendiliğinden yeniden denenecek.'):'';
 }
-function pano(k,profilAc){
+function pano(k,SEK,profilAc,alt){ // SEK: 'sim' ya da 'kul'
   var no=haftaNo(),h=ZAM==='hafta',il=null;try{il=ilerle();yerlestir(il);}catch(e){}
-  k.innerHTML='<h2>Sınıflar</h2>';var u=O.el('kapis-ust',k),s1=O.el('',u),s2=O.el('',u);
-  function sec(a,m,su,fn){O.dokun(O.el('dugme'+(su?' secili':''),a,m),function(){O.ses('tik');fn();pano(k,profilAc);if(pano.son)pano.son();});}
-  sec(s1,'Simit Fırını',SEK==='sim',function(){SEK='sim';});sec(s1,'Kule Savunma',SEK==='kul',function(){SEK='kul';});
-  sec(s2,'Bu hafta',h,function(){ZAM='hafta';});sec(s2,'Genel',!h,function(){ZAM='genel';});
+  k.innerHTML='<h2>'+(SEK==='sim'?'Simit Fırını':'Kule Savunma')+'</h2>';var u=O.el('kapis-ust',k);
+  function yeni(){pano(k,SEK,profilAc,alt);}
+  [['hafta','Bu hafta'],['genel','Genel']].forEach(function(q){O.dokun(O.el('dugme'+(ZAM===q[0]?' secili':''),u,q[1]),function(){O.ses('tik');ZAM=q[0];yeni();});});
   var g=O.el('kapis-govde',k),v=h?HA[no]||{}:SI,l=[],en=0,a,gc=h&&no!==null?kazanan(no-1,SEK):null;
   // Hiç okunmadıysa ya da son okuma geçen haftadan kaldıysa herkesi 0 puan göstermek yanıltır
   if(!oku||h&&(no===null||M.floor((oku+(fark||0)+108e5-3456e5)/HF)!==no)){
     g.innerHTML='<div class="agbos">'+(hata?KOPUK+'<b>İnternet bağlantısı yok</b><p>'+(oku?'Bu haftanın puanları alınamadı.':'Sınıfların puanları alınamadı.')+' Bağlantı gelince burası kendiliğinden dolar.</p>':'<b>Puanlar alınıyor…</b>')+'</div>';
-    if(hata)O.dokun(O.el('dugme',g.firstChild,'Yeniden dene'),function(){O.ses('tik');hata=false;pano(k,profilAc);if(pano.son)pano.son();esitle(true);});
-    return;
+    if(hata)O.dokun(O.el('dugme',g.firstChild,'Yeniden dene'),function(){O.ses('tik');hata=false;yeni();esitle(true);});
+    alt();return;
   }
   for(a in SI)l.push({s:a,d:v[a]?v[a][SEK]:0,e:v[a]?v[a].dal||0:0});
   l.sort(function(x,y){return y.d-x.d||(SEK==='kul'?y.e-x.e:0)||(x.s<y.s?-1:1);});
@@ -212,7 +211,7 @@ function pano(k,profilAc){
   g.innerHTML=uyari()+'<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Haftalık puanlar her pazartesi yenilenir')+'</span><i>'+kalan()+' kaldı</i>':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
     '<ol class="kapisma'+(l.length>5?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<div class="arma">'+O.profil.arma(q.s)+'</div><span>'+q.s+(O.profil.ad(q.s)?'<small>'+O.profil.ad(q.s)+'</small>':q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i><div class="git">'+GIT+'</div></li>';}).join('')+'</ol>'+
     (h&&SEK==='sim'&&il&&il[1]&&il[1].l?'<div class="kalem">'+il[1].l.map(function(q){return '<span>'+q[0]+'<b>'+q[1]+'</b></span>';}).join('')+'</div>':'');
-  [].forEach.call(g.querySelectorAll('.kapisma li'),function(e,i){O.dokun(e,function(){O.ses('tik');profilAc(l[i].s);});});
+  [].forEach.call(g.querySelectorAll('.kapisma li'),function(e,i){O.dokun(e,function(){O.ses('tik');profilAc(l[i].s);});});alt();
 }
 function durumYaz(){return oku?'Son güncelleme '+saat():hata?'':'Bağlanıyor…';}
 
