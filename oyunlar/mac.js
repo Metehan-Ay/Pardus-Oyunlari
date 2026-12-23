@@ -245,7 +245,7 @@ function yendi(q){ // 11-B, 11-E'yi yendi
 var pen=null;
 function kapatPencere(){if(pen){pen.p.remove();pen=null;}}
 function pencere(){
-  kapatPencere();var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc macp',p),sol=O.el('macsol',k),sag=O.el('macsag',k),bek=false,uyar='',zz=0;
+  kapatPencere();var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc macp',p),sol=O.el('macsol',k),sag=O.el('macsag',k),bek=false,uyar='',zz=0,kop=navigator.onLine===false;
   function dg(ata,m,fn,c){var e=O.el('dugme '+(c||''),ata,'<span>'+m+'</span>');O.dokun(e,function(){O.ses('tik');fn();});return e;}
   function yap(s){if(bek)return;bek=true;uyar='';s.then(function(){bek=false;ciz();},function(e){bek=false;uyar=e&&(e.kod===401||e.kod===403)?'Maçlar henüz açılmadı.':'Bağlantı yok, birazdan yeniden dene.';ciz();});}
   function durumu(s){return AC[s]&&I.simdi()-AC[s]<15e4;}
@@ -254,14 +254,14 @@ function pencere(){
     if(!document.body.contains(p)){pen=null;return;}
     var cok=COK[secO],SI=I.siniflar(),l=[],s;for(s in SI)if(s!==ben())l.push(s);for(s in AC)if(s!==ben()&&sinifMi(s)&&l.indexOf(s)<0)l.push(s);
     l.sort(function(x,y){return (durumu(y)?1:0)-(durumu(x)?1:0)||(x<y?-1:1);});l=l.slice(0,8);secS=secS.filter(durumu);if(!cok)secS=secS.slice(0,1);
-    sol.innerHTML='<h2>Başka sınıfla oyna</h2>';var g=O.el('macoyun',sol);
+    sol.innerHTML='<h2>Kapışma</h2>';var g=O.el('macoyun',sol);
     OYUN.slice().sort(function(x,y){return (x==='okey101'?3.5:OYUN.indexOf(x))-(y==='okey101'?3.5:OYUN.indexOf(y));}).forEach(function(id){var o=oyunu(id),e=O.el(id===secO?'sec':'',g,'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><span>'+o.ad+'</span>');O.dokun(e,function(){O.ses('tik');secO=id;ciz();});});
     O.el('macbas',sol,cok?'En çok 3 sınıf seç, boş yerlere bilgisayar oturur':'Hangi sınıfla?');var c=O.el('macsinif',sol);
     if(!l.length)c.innerHTML='<p>Henüz başka sınıf yok.</p>';
-    l.forEach(function(s){var d=durumu(s),e=O.el((secS.indexOf(s)>=0?'sec':'')+(d?'':' kapali'),c,'<div class="arma">'+O.profil.arma(s)+'</div><span>'+s+'<small>'+(d?'Açık':'Kapalı')+'</small></span>'+skor(s));
+    l.forEach(function(s){var d=durumu(s),e=O.el((secS.indexOf(s)>=0?'sec':'')+(d?'':' kapali'),c,'<div class="arma">'+O.profil.arma(s)+'</div><span>'+s+'<small>'+(d?'Açık':kop?'Bilinmiyor':'Kapalı')+'</small></span>'+skor(s));
       O.dokun(e,function(){if(!d){O.ses('kotu');return;}O.ses('tik');var i=secS.indexOf(s);if(i>=0)secS.splice(i,1);else if(cok){if(secS.length<cok-1)secS.push(s);}else secS=[s];ciz();});});
     var y=dg(sol,'Davet gönder',function(){if(secS.length)yap(davetEt(secO,secS.slice()));},'ana');y.style.opacity=secS.length&&!bek?1:.4;
-    sag.innerHTML='<h2>Davetler ve maçlar</h2>';var li=O.el('macliste',sag),L=liste();
+    sag.innerHTML='<h2>Davetler ve maçlar</h2>'+(kop?O.ag.serit('<b>İnternet bağlantısı yok.</b> Başka sınıflarla şimdi oynanamaz, bağlantı gelince açılır.'):'');var li=O.el('macliste',sag),L=liste();
     if(!L.length)li.innerHTML='<p>Şu an davet ya da süren maç yok.</p>';
     L.slice(0,3).forEach(function(q){
       var r=q.r,o=oyunu(r.o),b=digerleri(r),e=O.el('macsatir'+(q.tip?'':' davet'),li,'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div>'),m=O.el('',e),d;
@@ -275,9 +275,9 @@ function pencere(){
     });
     var sn=O.ag.maclar().filter(function(q){return O.macOyun(q.p);}).slice(L.length>2?0:L.length>1?-2:-4).reverse();if(L.length>2)sn=[];
     if(sn.length)O.el('macson',sag,'<h3>Son maçlar</h3>'+sn.map(function(q){var o=O.macOyun(q.p);return '<p>'+'<span class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</span>'+yendi(q)+'<i>'+o.ad+'</i></p>';}).join(''));
-    O.el('macuyar',sag,uyar||(izin===false?'Bağlantı yok ya da maçlar henüz açılmadı.':''));dg(sag,'Kapat',kapatPencere,'');
+    O.el('macuyar',sag,uyar||(izin===false&&!kop?'Maçlara şu an ulaşılamıyor.':''));dg(sag,'Kapat',kapatPencere,'');
   }
-  function acikCek(){if(!document.body.contains(p)){clearInterval(zz);return;}I.iste('acik').then(function(v){AC={};for(var s in v||{})AC[s]=+v[s].t||0;ciz();},function(){});}
+  function acikCek(){if(!document.body.contains(p)){clearInterval(zz);return;}I.iste('acik').then(function(v){AC={};for(var s in v||{})AC[s]=+v[s].t||0;kop=false;ciz();},function(e){var y=!e.kod;if(y!==kop){kop=y;ciz();}});}
   pen={p:p,ciz:ciz};ciz();acikCek();zz=setInterval(acikCek,8000);O.dokun(p,function(e){if(e.target===p)kapatPencere();});
 }
 

@@ -9,11 +9,9 @@ var OK=window.PARDUS_OKUL;if(OK&&OK.adres&&OK.kod)koy('okul',OK);else OK=al('oku
 var var_=!!(OK&&OK.adres&&OK.kod&&window.fetch),SN=al('sinif',null);
 var sira=al('sira',[]),LI=al('liste',{}),SI=al('siniflar',{}),HA=al('haftalar',{}),oku=al('okundu',0),fark=al('saat',null),haber=[],dinle=[],mesgul=false,bekle=0,hata=false,gonT=0,gonV='';
 if(!Array.isArray(sira))sira=[];
-// Bir kerelik düzeltme: 11-E tahtasında yanlışlıkla 9-E seçilmişti. İlerleme aynen kalır, sonradan 9-E seçen gerçek bir tahtaya dokunmaz.
-if(!al('duzelt1',0)){
-  if(SN==='9-E'){SN='11-E';koy('sinif',SN);sira.forEach(function(q){if(q.v&&q.v.s==='9-E')q.v.s=SN;});koy('sira',sira);delete SI['9-E'];koy('siniflar',SI);}
-  koy('duzelt1',1);
-}
+// 11-E tahtasında yanlışlıkla 9-E seçilmişti; okulda bu paketi kullanan 9-E yok. İlerleme aynen kalır.
+if(SN==='9-E'){SN='11-E';koy('sinif',SN);sira.forEach(function(q){if(q.v&&q.v.s==='9-E')q.v.s=SN;});koy('sira',sira);}
+SI=siniflar(SI);for(var hk in HA)HA[hk]=siniflar(HA[hk]);
 
 // Adlar bütün sınıflarda görünür: açık küfür yazılamaz, daha önce yazılmışsa gösterilmez. Harfi yutulmuş (sansürlü) yazımlara karışılmaz.
 var KOTU=/^(AMK|AQ|MK|SIK|SİK|SİKİ|SIKI?M|SİKİ?M|PİÇ|PIC|GÖT|GOT|GÖTÜ[MN]?|OÇ|MAL|MEME|TAŞAK|TASAK|GAVAT|AM[IİC]N|ANAN|YARAĞ[IMN]*|DÖL)$|OROSP|OROSB|S[İI]KT|S[İI]KE[RNYMC]|SİK[İI][ŞSMYNKC]|SIK[İI][ŞSMYK]|SİKLİ|YARRA|YARAK|YARAG|AMINA|AM[ıI]N[AI]K|AMCI|AMC[İI]K|^AMK[^E]|AMK$|ANANI|ANASIN|AVRAD|KAHPE|P[İI]ÇK|P[İI]Ç[İIL]|PEZEVEN|[İI]BNE|GÖTVER|GOTVER|GÖTLE|KALTAK|ŞEREFS|SEREFS|SÜRTÜK|PUŞT|SOKUK|TAŞŞA|PORNO|FUCK|B[İI]TCH|H[İI]TLER/;
@@ -115,7 +113,7 @@ function yukle(){ // kendi sınıfının durumu; cevaptaki zaman sunucu saatini 
 }
 function cek(){
   var no=haftaNo();
-  return Promise.all([iste('skor'),iste('sinif'),no===null?null:iste('hafta')]).then(function(r){
+  return Promise.all([iste('skor'),iste('sinif'),iste('hafta')]).then(function(r){
     var y={},k,pr={};MC=[];for(k in r[0]||{}){var l=[],i;if(k==='mac'){for(i in r[0][k]){var z=r[0][k][i];if(z&&temiz(z.s)&&temiz(z.a))MC.push({id:i,a:temiz(z.a),s:temiz(z.s),p:+z.p||0,y:z.y?1:0,t:+z.t||0});}MC.sort(function(p,q){return p.t-q.t;});continue;}if(k==='profil'){for(i in r[0][k]){var w=r[0][k][i],ws=w&&temiz(w.s);if(ws&&isFinite(w.p)&&(!pr[ws]||w.t>pr[ws].t))pr[ws]={p:+w.p,a:String(w.a),t:+w.t||0};}continue;}for(i in r[0][k]){var q=r[0][k][i];if(q&&typeof q.a==='string'&&isFinite(q.p))l.push({a:q.a.replace(/[^A-ZÇĞİÖŞÜ ]/g,'').slice(0,10),p:+q.p,s:temiz(q.s),t:+q.t||0,y:q.y?1:0});}l=temizAd(l);if(l.length)y[k]=diz(l,l.some(function(q){return q.y;}));}
     var es=HA[no]||{};LI=y;PR=pr;koy('profiller',PR);if(!benim&&PR[SN]){benim={p:PR[SN].p,a:PR[SN].a};koy('profil',benim);}SI=siniflar(r[1]);HA={};for(k in r[2]||{})HA[k]=siniflar(r[2][k]);
     gecis(es,HA[no]||{});oku=Date.now();koy('maclar',MC);koy('liste',LI);koy('siniflar',SI);koy('haftalar',HA);koy('okundu',oku);
@@ -125,7 +123,7 @@ function kazanan(h,a){var b=null,v=HA[h]||{};for(var s in v)if(v[s][a]>0&&(!b||v
 function kalan(){var no=haftaNo();if(no===null)return '';var ms=(no+1)*HF-108e5+3456e5-simdi(),sa=M.max(1,M.ceil(ms/36e5));return sa>=48?M.floor(sa/24)+' gün':sa>=24?'1 gün '+(sa%24?sa%24+' saat':''):sa+' saat';}
 function temiz(s){return String(s||'').replace(/[^0-9A-Z-]/g,'').slice(0,5);}
 function siniflar(v){var y={};for(var k in v||{})if(temiz(k)===k&&v[k])y[k]={sim:+v[k].sim||0,kul:+v[k].kul||0,dal:+v[k].dal||0,t:+v[k].t||0};
-  var e=y['9-E'];if(e&&SN!=='9-E'&&!e.sim&&!e.kul&&!e.dal)delete y['9-E'];return y;} // yanlış seçimden kalan boş satır görünmez
+  var e=y['9-E'];if(e){if(!y['11-E'])y['11-E']=e;delete y['9-E'];}return y;} // o tahta yeni sürümü açana kadar kaydı eski adla gelir
 function gecis(e,y){ // sıralamada bizi geçen ya da geçtiğimiz sınıf Simit Fırını'nın haber bandına düşer
   var b=e[SN],c=y[SN];if(!b||!c)return;
   for(var k in y)if(k!==SN&&e[k]){
@@ -135,10 +133,15 @@ function gecis(e,y){ // sıralamada bizi geçen ya da geçtiğimiz sınıf Simit
   }
   haber=haber.slice(-3);
 }
+// Adımlar birbirini durdurmaz: puanımız gönderilemese de sıralama okunur. Bağlantı yoksa ilk hatada ekrana yazılır, okuma yine denenir
+var gitmedi=false;
 function esitle(hemen){
-  if(!var_||!SN||mesgul||(!hemen&&Date.now()<bekle))return Promise.resolve(false);mesgul=true;var ne=oku;
-  return kuyruk().then(yukle).then(function(){if(hemen||Date.now()-oku>10*DK)return fotoGonder().then(cek).then(fotoCek);}).then(function(){
-    mesgul=false;hata=false;bekle=0;esitle.n=0;if(oku!==ne)bildir();return true;
+  if(!var_||!SN||mesgul||(!hemen&&Date.now()<bekle))return Promise.resolve(false);mesgul=true;var ne=oku,koptu=false,eksik=false;
+  function kac(e){eksik=true;if(e&&e.kod===0){koptu=true;if(!hata){hata=true;bildir();}}}
+  if(navigator.onLine===false)kac({kod:0});
+  return kuyruk().catch(kac).then(function(){if(!koptu)return yukle();}).catch(kac).then(function(){if(hemen||hata||Date.now()-oku>10*DK)return cek();}).then(function(){
+    var h=hata;mesgul=false;hata=false;gitmedi=eksik;if(eksik){esitle.n=M.min(5,(esitle.n||0)+1);bekle=Date.now()+DK*esitle.n;}else{bekle=0;esitle.n=0;}
+    if(oku!==ne||h)bildir();if(oku!==ne)fotoGonder().then(fotoCek).then(bildir);return true;
   },function(){mesgul=false;hata=true;esitle.n=M.min(5,(esitle.n||0)+1);bekle=Date.now()+DK*esitle.n;bildir();return false;});
 }
 function bildir(){dinle=dinle.filter(function(f){return f()!==false;});}
@@ -179,36 +182,41 @@ function sinifSor(){
   },function(){acikSec=false;});
 }
 
-/* ---- Kapışma penceresi ---- */
+/* ---- Sınıf sıralaması: Liderlik penceresinin sağ yanına çizilir ---- */
 var SEK='sim',ZAM='hafta',GIT=O.svg('<path d="M40 26l24 24-24 24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>');
-function pencere(){
-  var p=O.el('perde',document.getElementById('sahne')),k=O.el('sonuc kapis',p),u=O.el('kapis-ust',k),g=O.el('kapis-govde',k),d=O.el('',k),dg=[];
-  function sec(a,m,fn,su){var e=O.el('dugme',a,m);O.dokun(e,function(){O.ses('tik');fn();ciz();});dg.push([e,su]);}
-  var s1=O.el('',u),s2=O.el('',u);
-  sec(s1,'Simit Fırını',function(){SEK='sim';},function(){return SEK==='sim';});sec(s1,'Kule Savunma',function(){SEK='kul';},function(){return SEK==='kul';});
-  sec(s2,'Bu hafta',function(){ZAM='hafta';},function(){return ZAM==='hafta';});sec(s2,'Genel',function(){ZAM='genel';},function(){return ZAM==='genel';});
-  function ciz(){
-    if(!document.body.contains(p))return false;
-    dg.forEach(function(q){q[0].className='dugme'+(q[1]()?' secili':'');});var il=ilerle();yerlestir(il);
-    var no=haftaNo(),h=ZAM==='hafta',v=h?HA[no]||{}:SI,l=[],en=0,a,gc=h&&no!==null?kazanan(no-1,SEK):null;
-    for(a in SI)l.push({s:a,d:v[a]?v[a][SEK]:0,e:v[a]?v[a].dal||0:0});
-    l.sort(function(x,y){return y.d-x.d||(SEK==='kul'?y.e-x.e:0)||(x.s<y.s?-1:1);});
-    function boy(n){return SEK==='sim'&&!h?gun(n):n;}l.forEach(function(q){en=M.max(en,boy(q.d));});
-    function yazi(q){return SEK==='kul'&&!h?q.d+' <small>yıldız</small>':h?q.d+' <small>puan</small>':O.simitYz(q.d)+' <small>simit</small>';}
-    g.innerHTML='<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Haftalık puanlar her pazartesi yenilenir')+'</span><i>'+kalan()+' kaldı</i>':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
-      '<ol class="kapisma'+(l.length>6?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<div class="arma">'+O.profil.arma(q.s)+'</div><span>'+q.s+(O.profil.ad(q.s)?'<small>'+O.profil.ad(q.s)+'</small>':q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i><div class="git">'+GIT+'</div></li>';}).join('')+'</ol>'+
-      (h&&SEK==='sim'&&il[1]&&il[1].l?'<div class="kalem">'+il[1].l.map(function(q){return '<span>'+q[0]+'<b>'+q[1]+'</b></span>';}).join('')+'</div>':'')+'<div class="bagli">'+durumYaz()+'</div>';
-    [].forEach.call(g.querySelectorAll('.kapisma li'),function(e,i){O.dokun(e,function(){O.ses('tik');p.remove();O.profil.pencere(l[i].s,pencere);});});
+var KOPUK=O.svg('<path d="M12 40q38-34 76 0M27 56q23-20 46 0" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="75" r="7" fill="currentColor"/><path d="M16 88L84 12" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>');
+function serit(m){return '<div class="aguyari">'+KOPUK+'<span>'+m+'</span></div>';}
+function saat(){var t=new Date(oku),s=('0'+t.getHours()).slice(-2)+'.'+('0'+t.getMinutes()).slice(-2);return t.toDateString()===new Date().toDateString()?s:t.getDate()+'.'+(t.getMonth()+1)+' '+s;}
+// Bağlantı yoksa Liderlikte gösterilen uyarı; sorun yoksa boş
+function uyari(){
+  if(hata)return serit(oku?'<b>İnternet bağlantısı yok.</b> En son '+saat()+' bilgisi görünüyor.':'<b>İnternet bağlantısı yok.</b> Bağlantı gelince burası kendiliğinden dolar.');
+  return gitmedi?serit('<b>Puanımız henüz gönderilemedi.</b> Kendiliğinden yeniden denenecek.'):'';
+}
+function pano(k,profilAc){
+  var no=haftaNo(),h=ZAM==='hafta',il=null;try{il=ilerle();yerlestir(il);}catch(e){}
+  k.innerHTML='<h2>Sınıflar</h2>';var u=O.el('kapis-ust',k),s1=O.el('',u),s2=O.el('',u);
+  function sec(a,m,su,fn){O.dokun(O.el('dugme'+(su?' secili':''),a,m),function(){O.ses('tik');fn();pano(k,profilAc);if(pano.son)pano.son();});}
+  sec(s1,'Simit Fırını',SEK==='sim',function(){SEK='sim';});sec(s1,'Kule Savunma',SEK==='kul',function(){SEK='kul';});
+  sec(s2,'Bu hafta',h,function(){ZAM='hafta';});sec(s2,'Genel',!h,function(){ZAM='genel';});
+  var g=O.el('kapis-govde',k),v=h?HA[no]||{}:SI,l=[],en=0,a,gc=h&&no!==null?kazanan(no-1,SEK):null;
+  // Hiç okunmadıysa ya da son okuma geçen haftadan kaldıysa herkesi 0 puan göstermek yanıltır
+  if(!oku||h&&(no===null||M.floor((oku+(fark||0)+108e5-3456e5)/HF)!==no)){
+    g.innerHTML='<div class="agbos">'+(hata?KOPUK+'<b>İnternet bağlantısı yok</b><p>'+(oku?'Bu haftanın puanları alınamadı.':'Sınıfların puanları alınamadı.')+' Bağlantı gelince burası kendiliğinden dolar.</p>':'<b>Puanlar alınıyor…</b>')+'</div>';
+    if(hata)O.dokun(O.el('dugme',g.firstChild,'Yeniden dene'),function(){O.ses('tik');hata=false;pano(k,profilAc);if(pano.son)pano.son();esitle(true);});
+    return;
   }
-  O.dokun(O.el('dugme ana',d,'Kapat'),function(){O.ses('tik');p.remove();});
-  ciz();dinle.push(ciz);esitle(true);
+  for(a in SI)l.push({s:a,d:v[a]?v[a][SEK]:0,e:v[a]?v[a].dal||0:0});
+  l.sort(function(x,y){return y.d-x.d||(SEK==='kul'?y.e-x.e:0)||(x.s<y.s?-1:1);});
+  function boy(n){return SEK==='sim'&&!h?gun(n):n;}l.forEach(function(q){en=M.max(en,boy(q.d));});
+  function yazi(q){return SEK==='kul'&&!h?q.d+' <small>yıldız</small>':h?q.d+' <small>puan</small>':O.simitYz(q.d)+' <small>simit</small>';}
+  g.innerHTML=uyari()+'<div class="gecen">'+(h?'<span>'+(gc?'Geçen haftanın birincisi: <b>'+gc+'</b>':'Haftalık puanlar her pazartesi yenilenir')+'</span><i>'+kalan()+' kaldı</i>':(SEK==='sim'?'Yarış başladığından beri pişen simit':'Yarış başladığından beri kazanılan yıldız'))+'</div>'+
+    '<ol class="kapisma'+(l.length>5?' sik':'')+'">'+l.map(function(q,i){return '<li class="l'+(q.d?i:9)+(q.s===SN?' biz':'')+'">'+(q.d?O.madalya(i):'<b>–</b>')+'<div class="arma">'+O.profil.arma(q.s)+'</div><span>'+q.s+(O.profil.ad(q.s)?'<small>'+O.profil.ad(q.s)+'</small>':q.s===SN?'<small>biz</small>':'')+'</span><u><em style="width:'+(en?M.max(q.d?3:0,boy(q.d)/en*100):0)+'%"></em></u><i>'+yazi(q)+'</i><div class="git">'+GIT+'</div></li>';}).join('')+'</ol>'+
+    (h&&SEK==='sim'&&il&&il[1]&&il[1].l?'<div class="kalem">'+il[1].l.map(function(q){return '<span>'+q[0]+'<b>'+q[1]+'</b></span>';}).join('')+'</div>':'');
+  [].forEach.call(g.querySelectorAll('.kapisma li'),function(e,i){O.dokun(e,function(){O.ses('tik');profilAc(l[i].s);});});
 }
-function durumYaz(){
-  if(!oku)return hata?'Bağlantı yok, gelince burası dolar.':'Bağlanıyor…';var t=new Date(oku),b=new Date(),s=('0'+t.getHours()).slice(-2)+'.'+('0'+t.getMinutes()).slice(-2);
-  return (hata?'Bağlantı yok. ':'')+'Son güncelleme '+(t.toDateString()===b.toDateString()?s:t.getDate()+'.'+(t.getMonth()+1)+' '+s);
-}
+function durumYaz(){return oku?'Son güncelleme '+saat():hata?'':'Bağlanıyor…';}
 
-O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pencere:pencere,durum:durumYaz,esitle:esitle,
+O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pano:pano,uyari:uyari,serit:serit,kopuk:function(){return hata;},durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
   profil:profil,profilKoy:profilKoy,macKoy:macKoy,maclar:function(){return MC;},fotoKoy:fotoKoy,foto:function(s){return FO[s]?FO[s].f:'';},ic:{var_:var_,iste:iste,simdi:simdi,adres:function(y){return OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+y+'.json';},olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}

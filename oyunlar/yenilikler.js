@@ -1,6 +1,11 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'23 Aralık 2026',b:'Kapışma ve Liderlik',l:[
+  'Üstteki Kapışma düğmesi artık başka sınıflarla canlı maç ekranını açıyor.',
+  'Simit Fırını ve Kule Savunma sınıf sıralaması Liderliğe taşındı. Liderlikte “Sınıflar”a dokun.',
+  'Tahtanın interneti yoksa Kapışma ve Liderlik bunu açıkça yazıyor.'
+]},
 {g:'23 Aralık 2026',b:'Sınıflar arası maç',l:[
   'Başka sınıfla canlı maç yapabilirsin. Alttaki zile dokun, oyunu ve sınıfı seç, daveti gönder.',
   'Satranç, dama, tavla, okey, 101 Okey, mangala, dörtlü bağla, reversi, nokta kutu ve XOX oynanır. İki okeye de en çok dört sınıf oturur, boş yerlere bilgisayar geçer.',

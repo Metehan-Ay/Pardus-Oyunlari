@@ -1,4 +1,4 @@
-/* Sınıf profili: Kapışmada bir sınıfa dokununca açılır. Her tahta yalnız kendi sınıfının görünüşünü değiştirir.
+/* Sınıf profili: Liderlikte bir sınıfa dokununca açılır. Her tahta yalnız kendi sınıfının görünüşünü değiştirir.
    Bütün sayılar ortak tablodan hesaplanır. Seçilen görünüş ortak tabloya tek sayı olarak gider (kod); biçimi değişirse eski sayılar da okunmalı.
    Fotoğraf Kaydet'e basılınca ortak tabloya gider (ortak-ag.js), bütün tahtalarda görünür. */
 (function(){
@@ -83,7 +83,7 @@ function pencere(s,geri){
     q.oyl.slice(0,q.rek>5?4:5).forEach(function(id){var w=oyun(id),e=O.el('',ik,O.svg(w.ikon));e.style.backgroundColor=w.renk;});if(q.rek>5)O.el('',ik,'+'+(q.rek-4));if(!q.rek)O.el('pbos',o,'Henüz yok.');
     var d=O.el('palt',k),sl=O.el('',d),sg=O.el('',d);
     l.slice(0,7).forEach(function(z){dg(sl,z,function(){s=z;sec=-1;ciz();},z===s?'secili':'');});
-    if(geri)dg(sg,'Kapışma',function(){p.remove();geri();});dg(sg,'Kapat',function(){p.remove();},'ana');
+    if(geri)dg(sg,'Sınıflar',function(){p.remove();geri();});dg(sg,'Kapat',function(){p.remove();},'ana');
   }
   ciz();O.ag.dinle(ciz);O.ag.esitle(true);
 }

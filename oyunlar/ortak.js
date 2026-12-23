@@ -193,7 +193,7 @@ function temizle(){
 var TUR=[['','Tümü'],['hareket','Hareketli'],['masa','Masa'],['zeka','Bulmaca'],['kart','Kart ve Kelime'],['iki','2 Kişilik']],tur='';
 O.menu=function(){
   temizle();O.acikOyun=null;var ag=O.ag&&O.ag.acik();
-  O.el('ad',ust,'<h1>Pardus Oyunları</h1><p>Oynamak istediğin oyuna bir kez dokun.</p>');if(ag){dugme(ust,S.kapis,'Kapışma',function(){O.ses('tik');O.ag.pencere();});var sf=O.el('sinifim',ust,'<div class="arma">'+O.profil.arma(O.ag.sinif())+'</div>'+(O.profil.ad(O.ag.sinif())?'<span>'+O.profil.ad(O.ag.sinif())+'<small>'+O.ag.sinif()+'</small></span>':'<span>'+O.ag.sinif()+'<small>Profilimiz</small></span>'));O.dokun(sf,function(){O.ses('tik');O.profil.pencere(O.ag.sinif());});}
+  O.el('ad',ust,'<h1>Pardus Oyunları</h1><p>Oynamak istediğin oyuna bir kez dokun.</p>');if(ag){dugme(ust,S.kapis,'Kapışma',function(){O.ses('tik');O.mac.pencere();});var sf=O.el('sinifim',ust,'<div class="arma">'+O.profil.arma(O.ag.sinif())+'</div>'+(O.profil.ad(O.ag.sinif())?'<span>'+O.profil.ad(O.ag.sinif())+'<small>'+O.ag.sinif()+'</small></span>':'<span>'+O.ag.sinif()+'<small>Profilimiz</small></span>'));O.dokun(sf,function(){O.ses('tik');O.profil.pencere(O.ag.sinif());});}
   var m=O.el('',sahne);m.id='menu';
   var liste=O.oyunlar.filter(function(o){return !tur||(tur==='iki'?o.iki:o.tur===tur);});
   var karolar=liste.map(function(o){
@@ -291,14 +291,17 @@ function liderler(yerel){
   return l.sort(function(p,q){return q.p-p.p||q.b-p.b;});
 }
 var buTahta=false;
-function rekorPencere(){
-  var p=O.el('perde',sahne),k=O.el('sonuc rekorp',p),sol=O.el('rekoroyun',k),sag=O.el('rekorsag',k),ag=ortak(),acik=null;
+O.liderlik=rekorPencere;
+function rekorPencere(sinif){ // sinif: doğrudan sınıf sıralaması açılır
+  var p=O.el('perde',sahne),k=O.el('sonuc rekorp',p),sol=O.el('rekoroyun',k),sag=O.el('rekorsag',k),ag=ortak(),acik=ag&&sinif===true?'sinif':null,zz=0;
   function isaret(id){[].forEach.call(sol.children,function(e){e.className=e.id?'dugme'+(e.id==='rk-'+id?' secili':''):e.className;});}
-  function kapat(){var d=O.el('rekoralt',sag);if(ag)O.el('bagli',d,buTahta?'Yalnız bu tahtada yapılanlar':O.ag.durum());dugme(d,'','Kapat',function(){O.ses('tik');p.remove();},'ana');}
+  function kapat(){var d=O.el('rekoralt',sag);if(ag&&!buTahta&&acik!=='sinif'&&O.ag.uyari())d.insertAdjacentHTML('beforeend',O.ag.uyari());else if(ag)O.el('bagli',d,buTahta?'Yalnız bu tahtada yapılanlar':O.ag.durum());dugme(d,'','Kapat',function(){O.ses('tik');p.remove();},'ana');}
+  function siniflar(){acik='sinif';isaret('sinif');O.ag.pano(sag,function(s){p.remove();O.profil.pencere(s,function(){rekorPencere(true);});});kapat();}
+  if(ag)O.ag.pano.son=kapat;
   function genel(){
     acik=null;isaret('genel');var l=liderler(buTahta).slice(0,8),b=ag&&O.ag.sinif();
     function ar(q){return ag&&q.s?'<div class="arma">'+O.profil.arma(q.s)+'</div>':'';}
-    sag.innerHTML='<h2>Liderlik tablosu</h2>'+(l.length?'<div class="kursu">'+[1,0,2].map(function(i){var q=l[i];return '<div class="k'+i+'">'+(q?madalya(i)+ar(q)+'<b>'+q.a+'</b><i>'+q.p+' puan</i>':'')+'</div>';}).join('')+'</div><ol class="lider">'+l.slice(3).map(function(q,i){return '<li class="'+(q.s&&q.s===b?'biz':'')+'">'+madalya(i+3)+ar(q)+'<span>'+q.a+'</span><i>'+q.p+' puan</i></li>';}).join('')+'</ol>':'<p>Henüz kimse adını yazdırmadı.<br>Bir oyunda listeye girince adın sorulur.</p>');kapat();
+    sag.innerHTML='<h2>Liderlik tablosu</h2>'+(l.length?'<div class="kursu">'+[1,0,2].map(function(i){var q=l[i];return '<div class="k'+i+'">'+(q?madalya(i)+ar(q)+'<b>'+q.a+'</b><i>'+q.p+' puan</i>':'')+'</div>';}).join('')+'</div><ol class="lider">'+l.slice(3).map(function(q,i){return '<li class="'+(q.s&&q.s===b?'biz':'')+'">'+madalya(i+3)+ar(q)+'<span>'+q.a+'</span><i>'+q.p+' puan</i></li>';}).join('')+'</ol>':ag&&!buTahta&&O.ag.kopuk()?'<p>Liste alınamadı.</p>':'<p>Henüz kimse adını yazdırmadı.<br>Bir oyunda listeye girince adın sorulur.</p>');kapat();
   }
   function sec(o){
     acik=o;isaret(o.id);
@@ -307,13 +310,13 @@ function rekorPencere(){
   }
   function kur(){
     sol.innerHTML='';
-    if(ag){var s=O.el('rekorkay',sol);[['Bütün tahtalar',false],['Bu tahta',true]].forEach(function(q){dugme(s,'',q[0],function(){O.ses('tik');buTahta=q[1];kur();},buTahta===q[1]?'secili':'');});}
-    dugme(sol,'','Genel sıralama',function(){O.ses('tik');genel();}).id='rk-genel';
+    if(ag){var s=O.el('rekorkay',sol);[['Bütün tahtalar',false],['Bu tahta',true]].forEach(function(q){dugme(s,'',q[0],function(){O.ses('tik');buTahta=q[1];if(acik==='sinif')acik=null;kur();},buTahta===q[1]?'secili':'');});}
+    dugme(sol,'','Genel sıralama',function(){O.ses('tik');genel();}).id='rk-genel';if(ag)dugme(sol,'','Sınıflar',function(){O.ses('tik');if(buTahta){buTahta=false;acik='sinif';kur();}else siniflar();}).id='rk-sinif';
     var l=O.oyunlar.filter(function(o){return rekorAnahtar(o).some(function(q){return rekorListe(q[1],buTahta).length;});});
     l.forEach(function(o){var e=dugme(sol,'',o.ad,function(){O.ses('tik');sec(o);});e.id='rk-'+o.id;e.insertAdjacentHTML('afterbegin',oyunSim('',o));});
-    if(acik&&l.indexOf(acik)>=0)sec(acik);else genel();
+    if(acik==='sinif')siniflar();else if(acik&&l.indexOf(acik)>=0)sec(acik);else genel();
   }
-  kur();if(ag){O.ag.dinle(function(){if(!document.body.contains(p))return false;kur();});O.ag.esitle(true);}
+  kur();if(ag){O.ag.dinle(function(){if(!document.body.contains(p))return false;kur();});O.ag.esitle(true);zz=setInterval(function(){if(!document.body.contains(p))clearInterval(zz);else if(O.ag.kopuk())O.ag.esitle(true);},15000);}
 }
 
 // Efektlerde kopyalanan yumuşak ışık ve duman lekeleri, renk başına bir kez çizilir
