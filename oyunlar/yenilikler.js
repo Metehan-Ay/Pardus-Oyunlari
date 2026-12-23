@@ -4,7 +4,8 @@ window.PARDUS_YENILIK=[
 {g:'23 Aralık 2026',b:'Kapışma ve Liderlik',l:[
   'Üstteki Kapışma düğmesi artık başka sınıflarla canlı maç ekranını açıyor.',
   'Simit Fırını ve Kule Savunma sınıf sıralaması Liderliğe taşındı. Liderlikte solda duruyorlar, haftalık ya da genel sıralamayı seçebilirsin.',
-  'Tahtanın interneti yoksa Kapışma ve Liderlik bunu açıkça yazıyor.'
+  'Tahtanın interneti yoksa Kapışma ve Liderlik bunu açıkça yazıyor.',
+  'Taş ve kart sürüklenen oyunlarda taşın havada kalması düzeltildi. Damada çoklu alırken taşı doğrudan son kareye bırakabilirsin.'
 ]},
 {g:'23 Aralık 2026',b:'Sınıflar arası maç',l:[
   'Başka sınıfla canlı maç yapabilirsin. Alttaki zile dokun, oyunu ve sınıfı seç, daveti gönder.',

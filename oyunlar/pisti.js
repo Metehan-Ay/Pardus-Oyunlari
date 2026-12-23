@@ -6,12 +6,12 @@ ikon:'<g transform="rotate(-12 40 55)"><rect x="18" y="22" width="40" height="56
 basla:function(a){
   var d=O.karistir(O.dizi(52,function(i){return i;})),yer=[],el=[[],[]],al=[0,0],puan=[0,0],pis=[0,0],son=0,sira=0,kilit=true,gor=O.dizi(13,0),kap=0,tut=null;
   var kok=O.el('',a.orta),yazi=O.el('',kok);kok.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(#2f7a5b,#174a36);border-radius:1rem;border:.5rem solid #4a2c15';yazi.style.cssText='position:absolute;left:0;right:0;text-align:center;font-size:2.4rem;font-weight:bold;color:#ffb41f;top:70%;z-index:80;text-shadow:0 .15rem .3rem #000';
-  var ks=O.dizi(52,function(k){var e=O.el('kart',kok,'');e.style.transition='left .28s,top .28s,transform .28s';O.surukle(e,function(t,X,Y){
+  var ks=O.dizi(52,function(k){var e=O.el('kart',kok,'');e.style.transition='left .28s,top .28s,transform .28s';O.surukle(e,function(t,X,Y,ip){
     if(t===0){tut=!kilit&&sira===0&&!a.bittiMi()&&el[0].indexOf(k)>=0?{x:X,y:Y,l:e.offsetLeft,t:e.offsetTop}:null;if(tut){e.style.transition='none';e.style.zIndex=200;e.style.transform='scale(1.08)';}return;}
     if(!tut)return;var dx=X-tut.x,dy=Y-tut.y;
     if(t===1){e.style.left=tut.l+dx+'px';e.style.top=tut.t+dy+'px';return;}
-    var gec=Math.hypot(dx,dy)<e.offsetHeight*.15||dy<-e.offsetHeight*.45;tut=null;e.offsetWidth;e.style.transition='left .28s,top .28s,transform .28s';if(gec)at(k);else ciz();
-  });return e;}),yuz=O.dizi(52,null);
+    var gec=Math.hypot(dx,dy)<e.offsetHeight*.15||dy<-e.offsetHeight*.45;tut=null;e.offsetWidth;e.style.transition='left .28s,top .28s,transform .28s';if(gec&&!ip)at(k);else ciz();
+  },true);return e;}),yuz=O.dizi(52,null);
   function koy(k,X,Y,acik,z,ac,gizli){var W=kok.clientWidth,H=kok.clientHeight,g=Math.min(H*.205,W*.13),e=ks[k];e.style.width=g+'px';e.style.height=g*1.4+'px';e.style.left=(W*X-g/2)+'px';e.style.top=(H*Y-g*.7)+'px';e.style.zIndex=z;e.style.transform='rotate('+(ac||0)+'deg)';e.style.visibility=gizli?'hidden':'visible';if(yuz[k]!==acik){yuz[k]=acik;e.innerHTML=O.kartSvg(k,acik);}}
   var top=[[],[]];
   function ciz(){

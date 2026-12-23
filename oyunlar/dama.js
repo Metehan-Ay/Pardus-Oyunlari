@@ -59,9 +59,12 @@ basla:function(a){
       if(uygun[0].yol.length===yol.length){var h=uygun[0];yol=[];secenek=[];M.oyna(h);}else{O.ses('tik');ciz(M);}
       return;
     }
+    var son=d&&i!==yol[0]?secenek.filter(function(h){return h.yol[h.yol.length-1]===i;}):[]; // birden çok taş alırken doğrudan son kareye de bırakılabilir
+    if(son.length===1){yol=[];secenek=[];M.oyna(son[0]);return;}
     if(d>1)return; // çoklu alma sürüyor
     secenek=K.hamleler(M.s).filter(function(h){return h.yol[0]===i;});
     yol=secenek.length?[i]:[];ciz(M);
+    if(!yol.length&&M.s.t[i]*(M.s.sira?-1:1)>0){var al=K.hamleler(M.s);if(al.length&&al[0].ye.length){O.ses('kotu');a.ucan(g.h[i],'Önce taş alınmalı','#ffd24a',.42);al.forEach(function(h,n){if(!n||al[n-1].yol[0]!==h.yol[0])a.halka(g.h[h.yol[0]],'#fff',1);});}}
   }
   var g=a.izgara(8,8,bas);
   a.tasi(g,bas,function(i){if(!M||M.kilitli)return null;if(yol[yol.length-1]!==i)bas(i);return yol[yol.length-1]===i?g.h[i].firstChild:null;});
