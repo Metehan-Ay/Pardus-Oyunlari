@@ -223,7 +223,7 @@ O.kacisOda(13,function(K){ // Kutup İstasyonu
     },
     sandik:function(){
       if(sandik){if(!aldi){aldi=1;K.ver('kibrit');K.ciz();}else K.de('Sandık boş.');return;}
-      var l=[],w=n>4?178:210,p=ped(K,'Sandığın kilidi',function(t,x,y){if(t||y<240||y>450)return;dugme.forEach(function(i,j){if(M.abs(x-(500+(j-(n-1)/2)*w))<w/2&&l.indexOf(i)<0){if(sira[l.length]===i){l.push(i);O.nota(420+l.length*80,.08);yz();if(l.length===n)p.oldu(function(){sandik=true;K.de('Sandık açıldı.');K.ciz();});}else{l=[];K.hata(p.e);yz();}}});});
+      var l=[],w=n>4?178:210,p=ped(K,'Sandığın kilidi',function(t,x,y){if(t||y<240||y>450)return;dugme.forEach(function(i,j){if(M.abs(x-(500+(j-(n-1)/2)*w))<w/2&&l.indexOf(i)<0){{l.push(i);O.nota(420+l.length*80,.08);yz();if(l.length<n)return;if(l.join()===sira.slice(0,n).join())p.oldu(function(){sandik=true;K.de('Sandık açıldı.');K.ciz();});else{l=[];K.hata(p.e);yz();}}}});});
       function yz(){
         var tuy=tasi(0,0,1,yol('M-46 22Q-30-26 44-34 40 14-10 24l-22 0-20 18','#f7ecd2',4,'#4a2c0c')+yol('M-34 20Q0 0 34-26',0,3,'#4a2c0c')),ors=yol('M-54-26h100v18q-34 6-34 26l22 18h-74l20-18q0-20-34-26z','#4a2c0c',3,'#2a1808');
         p.yz(tahta()+kutu(230,34,540,134,'#1a0c05',14,' opacity=".5"')+kutu(224,28,540,134,'url(#o13pr)',14)+kutu(234,38,520,114,'none',9,' stroke="#4a2c0c" stroke-width="3"')+tasi(ters?660:326,94,1.1,tuy)+tasi(ters?326:660,94,1.1,ors)+yol('M410 94h160m-26-24l28 24-28 24',0,12,'#4a2c0c')+
@@ -480,7 +480,7 @@ O.kacisOda(15,function(K){ // Sihirbazın Sahnesi
     masa:function(){
       if(asa===1){asa=2;K.ver('asa');K.ciz();return;}if(kart){bak(K,'Masadaki kartlar',kutu(0,0,1000,540,'url(#o15or)',22)+kutu(16,16,968,508,'none',14,' stroke="url(#o15al)" stroke-width="6"')+son.map(function(q,i){var w=n>4?182:220;return kartc(500+(i-(n-1)/2)*w,270,w-24,q);}).join(''));return;}acik=[];
       var w=n>4?182:220,X=O.dizi(n,function(i){return 500+(i-(n-1)/2)*w;}),p=ped(K,'Masadaki kartlar',function(t,x,y){
-        if(t||y<110||y>430)return;X.forEach(function(q,i){if(M.abs(x-q)>w/2||acik.indexOf(i)>=0||p.bit)return;if(son[i]===prog[acik.length]){acik.push(i);O.nota(420+acik.length*80,.08);yz();if(acik.length===n)p.oldu(function(){kart=true;asa=1;K.de('Masada bir değnek belirdi.');K.ciz();});}else{acik=[];K.hata(p.e);yz();}});
+        if(t||y<110||y>430)return;X.forEach(function(q,i){if(M.abs(x-q)>w/2||acik.indexOf(i)>=0||p.bit)return;acik.push(i);O.nota(420+acik.length*80,.08);yz();if(acik.length<n)return;if(acik.every(function(u,j){return son[u]===prog[j];}))p.oldu(function(){kart=true;asa=1;K.de('Masada bir değnek belirdi.');K.ciz();});else{p.bit=true;K.hata(p.e);K.a.sure(function(){acik=[];p.bit=false;if(K.acikMi(p.e))yz();},500);}});
       });
       function yz(){p.yz(kutu(0,0,1000,540,'url(#o15or)',22)+oval(500,270,470,238,'rgba(255,180,200,.14)')+kutu(16,16,968,508,'none',14,' stroke="url(#o15al)" stroke-width="6"')+[[60,60],[940,60],[60,480],[940,480]].map(function(q){return tasi(q[0]-24,q[1]-24,.48,'<path d="'+K.SEKIL[3]+'" fill="url(#o15al)"/>');}).join('')+X.map(function(x,i){return kartc(x,270,w-24,acik.indexOf(i)>=0?son[i]:-1);}).join(''));}yz();
     },
@@ -502,7 +502,7 @@ O.kacisOda(15,function(K){ // Sihirbazın Sahnesi
     dolap:function(){
       if(z<2){K.sifre('Aynalı dolabın kilidi',kod,K.gecti);return;}
       if(!ici){K.sifre('Aynalı dolabın kilidi',kod,function(){ici=true;K.de('Kapılar açıldı, dolabın içinde bir kilit daha var.');K.ciz();});return;}
-      var l=[],w=178,p=ped(K,'Dolabın içi',function(t,x,y){if(t||y<290||y>500)return;dug.forEach(function(q,i){if(M.abs(x-(500+(i-(n-1)/2)*w))>w/2||l.indexOf(q)>=0||p.bit)return;if(icSira[l.length]===q){l.push(q);O.nota(420+l.length*80,.08);yz();if(l.length===n)p.oldu(K.gecti);}else{l=[];K.hata(p.e);yz();}});});
+      var l=[],w=178,p=ped(K,'Dolabın içi',function(t,x,y){if(t||y<290||y>500)return;dug.forEach(function(q,i){if(M.abs(x-(500+(i-(n-1)/2)*w))>w/2||l.indexOf(q)>=0||p.bit)return;l.push(q);O.nota(420+l.length*80,.08);yz();if(l.length<n)return;if(l.join()===icSira.slice(0,n).join())p.oldu(K.gecti);else{l=[];K.hata(p.e);yz();}});});
       function yz(){p.yz(kutu(0,0,1000,540,'url(#o15ar)',22)+kutu(12,12,976,516,'none',16,' stroke="url(#o15al)" stroke-width="7"')+kutu(210,40,580,220,'url(#o15al)',16)+kutu(222,52,556,196,'none',10,' stroke="#5a340a" stroke-width="3"')+yol('M330 146h340l44 62H286z','#7a1a3a',4,'#5a340a')+O.dizi(n,function(i){return yol('M'+(382+i*50)+' 158h34l'+(i-2)*4+' 38h-38z','#fff3d0',3,'#5a340a');}).join('')+(yonS?yol('M650 98H350m30-26l-32 26 32 26',0,14,'#5a340a'):yol('M350 98h300m-30-26l32 26-32 26',0,14,'#5a340a'))+dug.map(function(q,i){var X=500+(i-(n-1)/2)*w,v=l.indexOf(q)>=0,Y=v?404:396;return top(X,404,84,'#0d0618')+top(X,Y,78,'url(#o15al)')+top(X,Y,62,v?'#ffe9a0':'#fffdf4')+tasi(X-38,Y-38,.76,KS[q]);}).join(''));}yz();
     }
   }};
