@@ -22,7 +22,18 @@ function temizAd(l){return Array.isArray(l)?l.filter(function(q){return !O.kotuA
 delete LI.profil;delete LI.mac;var MC=al('maclar',[]);if(!Array.isArray(MC))MC=[];for(var lk in LI)LI[lk]=temizAd(LI[lk]);sira=sira.filter(function(q){return q&&q.v&&!O.kotuAd(q.v.a);});
 
 /* ---- İstek ---- */
+/* Bağlantının hâli: küçük isteklerin gidiş dönüş süresinden. 'yok' internet kapalı, 'kesik' sunucuya ulaşılamıyor, 'cokyavas', 'yavas', 'iyi'; henüz bilinmiyorsa boş */
+var pg=[],kac_=0,hizD='';
+function olcum(yol,ms){
+  if(ms<0)kac_++;else kac_=0;if(!/^(mac.|acik|sinif.)/.test(yol))return;pg.push(ms<0?9000:ms);if(pg.length>5)pg.shift();
+  var o=pg.reduce(function(a,b){return a+b;},0)/pg.length;hizD=o>4500||hizD==='cokyavas'&&o>3000?'cokyavas':o>1700||hizD&&hizD!=='iyi'&&o>1100?'yavas':'iyi';
+}
+function baglanti(){return navigator.onLine===false?'yok':kac_>1?'kesik':hizD;}
+var BAGM={yok:['İnternet bağlantısı yok.','Bağlantı gelince kendiliğinden devam eder.'],kesik:['Sunucuya ulaşılamıyor.','İnternet kesilmiş olabilir ya da okul ağı izin vermiyor.'],cokyavas:['İnternet çok yavaş.','Davetler ve hamleler geç ulaşır, bazıları yeniden denenebilir.'],yavas:['İnternet yavaş.','Davetler ve hamleler biraz geç ulaşabilir.']};
 function iste(yol,veri,ek){
+  var bas_=Date.now();return iste_(yol,veri,ek).then(function(v){olcum(yol,Date.now()-bas_);return v;},function(e){olcum(yol,e&&e.kod?Date.now()-bas_:-1);throw e;});
+}
+function iste_(yol,veri,ek){
   var k=window.AbortController?new AbortController():null,z=setTimeout(function(){if(k)k.abort();},/^(mac|acik)/.test(yol)?7000:12000);
   return fetch(OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+yol+'.json'+(ek||''),{method:veri===undefined?'GET':'PUT',body:veri===undefined?undefined:JSON.stringify(veri),cache:'no-store',signal:k?k.signal:undefined})
     .then(function(r){return r.text().then(function(m){clearTimeout(z);var v;try{v=JSON.parse(m);}catch(e){throw{kod:0};}if(!r.ok)throw{kod:r.status};return v;});},function(){clearTimeout(z);throw{kod:0};}); // okul filtresinin sayfası JSON değildir
@@ -192,6 +203,7 @@ function saat(){var t=new Date(oku),s=('0'+t.getHours()).slice(-2)+'.'+('0'+t.ge
 // Bağlantı yoksa Liderlikte gösterilen uyarı; sorun yoksa boş
 function uyari(){
   if(hata)return serit(oku?'<b>İnternet bağlantısı yok.</b> En son '+saat()+' bilgisi görünüyor.':'<b>İnternet bağlantısı yok.</b> Bağlantı gelince burası kendiliğinden dolar.');
+  var bz=baglanti();if(/yavas/.test(bz))return serit('<b>'+BAGM[bz][0]+'</b> Sıralama geç yenilenebilir.');
   return gitmedi?serit('<b>Puanımız henüz gönderilemedi.</b> Kendiliğinden yeniden denenecek.'):'';
 }
 function pano(k,SEK,profilAc,alt){ // SEK: 'sim' ya da 'kul'
@@ -217,7 +229,7 @@ function pano(k,SEK,profilAc,alt){ // SEK: 'sim' ya da 'kul'
 }
 function durumYaz(){return oku?'Son güncelleme '+saat():hata?'':'Bağlanıyor…';}
 
-O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pano:pano,uyari:uyari,serit:serit,kopuk:function(){return hata;},durum:durumYaz,esitle:esitle,
+O.ag={acik:function(){return var_&&!!SN;},sinif:function(){return SN;},liste:liste,skor:skor,pano:pano,uyari:uyari,serit:serit,baglanti:baglanti,bagYazi:function(){return BAGM[baglanti()]||null;},kopuk:function(){return hata;},durum:durumYaz,esitle:esitle,
   hepsi:function(k){return liste(k);},dinle:function(f){dinle.push(f);},haber:function(){return haber.shift()||null;},
   profil:profil,profilKoy:profilKoy,macKoy:macKoy,maclar:function(){return MC;},fotoKoy:fotoKoy,foto:function(s){return FO[s]?fotoAyir(FO[s].f,0):'';},ark:function(s){return FO[s]?fotoAyir(FO[s].f,1):'';},ic:{var_:var_,iste:iste,simdi:simdi,adres:function(y){return OK.adres.replace(/\/$/,'')+'/okul/'+OK.kod+'/'+y+'.json';},olc:olc,kazanan:kazanan,listeler:function(){return LI;},gun:gun,haftaNo:haftaNo,sira:function(){return sira;},siniflar:function(){return SI;},haftalar:function(){return HA;}}};
 if(var_){setTimeout(function(){sinifSor();esitle();},1500);setInterval(function(){if(!document.hidden){sinifSor();esitle();}},DK);window.addEventListener('online',function(){bekle=0;setTimeout(esitle,1500);});}

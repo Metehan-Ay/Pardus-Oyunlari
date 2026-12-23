@@ -18,11 +18,11 @@ var GENAD=['Tavşan kanı çay','Beyaz peynir','Siyah zeytin','Sabah kuyruğu','
 var UYANIK=10*60e3;
 /* Eski devir ağacının bedelleri: yeni ağaca geçerken harcanan yıldızlar geri verilir */
 var ESKIAGAC={m1:25,m2:300,m3:3000,m4:3e4,m5:3e5,m6:4e6,g1:5,g2:60,g3:900,g4:2e4,a1:10,a2:120,a3:2500,a4:3e4,t1:8,t2:400,t3:1.2e4,p1:15,p2:250,p3:8000,q1:40,q2:1200,q3:6e4,b1:12,b2:200,b3:5000,u1:30,u2:700,u3:1e5,y1:50,y2:1800,r1:20,r2:500,r3:6000,k1:35};
-/* Yetenek ağacı: ortada bir, yedi dalda yedişer yetenek. n: en çok seviye, v: seviye başına güç, ac: açıklama (toplam değerle) */
+/* Yetenek ağacı: ortada bir, yedi dalda on beşer yetenek. n: en çok seviye, v: seviye başına güç, ac: açıklama (toplam değerle) */
 function yz1(v){return(M.round(v*10)/10+'').replace('.',',');}
 function art(m,k){return function(v){return m.replace('#','%'+yz1(v*(k||100)));};}
 function kat(m){return function(v){return m.replace('#',yz1(v));};}
-// Yetenek: [kimlik, ad, en çok seviye, seviye başına değer, açıklama, bağlı olduğu sıra]. Son sıradaki tek seviyelik büyük güçtür.
+// Yetenek: [kimlik, ad, en çok seviye, seviye başına değer, açıklama, bağlı olduğu sıra]. Yedinci ve on beşinci, tek seviyelik büyük güçtür. Bedel sıraya bağlıdır.
 var DAL=[
  {ad:'Fırın',r:'#ff9a3c',l:[
   ['u1','Kalabalık mahalle',5,.004,art('Sahip olduğun her yapı türü bütün üretimi # artırır')],
@@ -31,7 +31,15 @@ var DAL=[
   ['u4','Çifte kavrulmuş',5,.03,function(v){return 'Adet eşiği geçen yapı 2 yerine '+(2+v).toFixed(2).replace('.',',')+' kat hızlanır';},1],
   ['u5','Nöbet değişimi',5,1,function(v){return 'On dakikada bir bütün fırın 1 dakika '+(1+v)+' kat çalışır';},2],
   ['u6','Uğurlu yedi',4,.5,art('Adedi 7 ile biten yapılar # çok üretir'),3],
-  ['u7','Fırının ruhu',1,.5,art('Durmadan dokundukça bütün üretim de hızlanır, en çok #'),5]]},
+  ['u7','Fırının ruhu',1,.5,art('Durmadan dokundukça bütün üretim de hızlanır, en çok #'),5],
+  ['fa','Erken kalkan',5,.03,art('Sabah 6 ile öğlen 12 arasında üretim # artar'),0],
+  ['fb','Dolup taşan raflar',5,.004,art('Adedi 50’yi geçen her yapı türü bütün üretimi # artırır'),7],
+  ['fc','Göz bebeği',5,.25,art('En yeni yapın # çok üretir'),7],
+  ['fd','Kalfalar',5,.0004,art('Aldığın her geliştirme bütün üretimi # artırır'),8],
+  ['fe','Ustalar loncası',5,.001,art('Yükselttiğin her yapı seviyesi bütün üretimi # artırır'),9],
+  ['ff','Kabaran hamur',5,.08,art('Fırın açık kaldıkça üretim artar, bir saatte en çok # olur'),4],
+  ['fg','Taşan tepsi',5,.04,kat('Dakikada bir tepsiler taşar, # dakikalık simit dökülür'),10],
+  ['fh','Ebedî ateş',1,.25,art('Bütün üretim # artar'),13]]},
  {ad:'Eller',r:'#ff6f7d',l:[
   ['d1','Isınan eller',5,.6,art('Durmadan dokundukça dokunuşun # güçlenir')],
   ['kr','Keskin göz',5,.004,art('Kritik dokunuş şansı # artar'),0],
@@ -39,7 +47,15 @@ var DAL=[
   ['kz','Kor ateş',5,2,kat('Kızgın fırın # saniye uzun sürer'),1],
   ['d3','Şimşek',5,2,kat('Kritik dokunuş, düşen # simide şimşek çaktırır'),1],
   ['kg','Zincirleme',5,.1,art('Kritikten sonraki dokunuş # ihtimalle yine kritik olur'),4],
-  ['d4','Bin el',1,1,function(){return 'Fırın kızışınca hayalet eller seninle birlikte dokunur';},3]]},
+  ['d4','Bin el',1,1,function(){return 'Fırın kızışınca hayalet eller seninle birlikte dokunur';},3],
+  ['la','Güçlü bilek',5,.1,art('Dokunuş # güçlenir'),0],
+  ['lb','Sıcak eller',5,.08,art('Fırın # çabuk kızışır'),7],
+  ['lc','Uzun nefes',4,.15,art('Isınan fırın # yavaş soğur'),7],
+  ['ld','Harlı ateş',5,.1,art('Kızgın fırında dokunuş # çok kazandırır'),8],
+  ['lf','Hız tutkusu',5,.4,art('Hızlı seri ödülü # artar'),9],
+  ['lg','Efsane avcısı',4,.25,art('EFSANE dokunuş # sık gelir'),3],
+  ['le','Altın parmak',5,.0001,art('Her dokunuş # ihtimalle altın simit çağırır'),11],
+  ['lh','Balyoz',1,50,function(v){return 'Her yüzüncü dokunuş '+v+' kat vurur';},13]]},
  {ad:'Altın',r:'#ffd24a',l:[
   ['a1','Uğurlu önlük',5,.08,art('Altın simit # sık çıkar')],
   ['q1','Susam bereketi',5,.2,art('Altın simit etkileri # güçlenir'),0],
@@ -47,7 +63,15 @@ var DAL=[
   ['yg','Altın iz',5,1,kat('Yakaladığın her altın simit # dakikalık üretim de bırakır'),1],
   ['a2','Mıknatıs',4,.25,art('Kaçan altın simit # ihtimalle kendiliğinden yakalanır'),2],
   ['y7','Yedinci his',3,1,kat('777 kat # saniye uzun sürer'),3],
-  ['q2','Altın dokunuş',1,10,kat('Altın simitten sonraki # dokunuş altına dönüşür'),4]]},
+  ['q2','Altın dokunuş',1,10,kat('Altın simitten sonraki # dokunuş altına dönüşür'),4],
+  ['ba','Ağır altın',5,2,kat('Altın simit # saniye daha ekranda kalır'),0],
+  ['bb','Uzun akın',5,2,kat('Akın # saniye uzun sürer'),7],
+  ['bd','Dolu kese',5,.2,art('Altın simitten çıkan simitler # artar'),7],
+  ['be','Kurabiye kokusu',5,.1,art('Kurabiyeler # sık gelir'),8],
+  ['bf','Tereyağlı kurabiye',5,.4,art('Kurabiyeler # çok kazandırır'),9],
+  ['bc','Kıvrak parmaklar',5,1,kat('Tıklama bonusu # saniye uzun sürer'),4],
+  ['bg','Yedi düğüm',4,.1,art('777 # sık gelir'),10],
+  ['bh','Altın saat',1,5,function(v){return 'Yarım saatte bir '+v+' altın simit art arda gelir';},13]]},
  {ad:'Gece',r:'#7fb4ff',l:[
   ['g1','Gece bekçisi',5,.06,art('Sen yokken hız # artar')],
   ['h1','Dev silo',5,4,kat('Ambar # saat geç dolar'),0],
@@ -55,7 +79,15 @@ var DAL=[
   ['g2','Rüya simidi',5,.1,art('Sen yokken pişenler # ihtimalle ikiye katlanır'),1],
   ['g3','Gece vardiyası',5,.05,art('Sen yokken tarif ve inşaat # hızlı ilerler'),1],
   ['h3','Sabah çayı',5,3,kat('Geri döndüğünde # dakika üretim 2 kat'),4],
-  ['g4','Kutup yıldızı',1,30,kat('Uzun ayrılıktan sonra ilk dokunuşun # dakikalık üretim getirir'),5]]},
+  ['g4','Kutup yıldızı',1,30,kat('Uzun ayrılıktan sonra ilk dokunuşun # dakikalık üretim getirir'),5],
+  ['nb','Erken kuş',5,4,kat('Günün ilk açılışında # dakikalık üretim hazır bekler'),0],
+  ['nf','Akşam ekmeği',5,.03,art('Akşam 6’dan sonra üretim # artar'),7],
+  ['nd','Süt ve kurabiye',5,1,kat('Uzun ayrılıktan dönünce # kurabiye seni bekler'),7],
+  ['na','Pamuk yastık',5,.05,art('Sen yokken pişen simitler # artar'),8],
+  ['nc','Kapıdaki misafir',4,.2,art('Uzun ayrılıktan dönünce # ihtimalle bir ziyaretçi kapıda bekler'),9],
+  ['ng','Sabah kuyruğu',5,8,kat('Uzun ayrılıktan dönünce # saniyelik akınla başlarsın'),3],
+  ['ne','Kayan yıldız',4,.02,art('Uzakta geçen her saat # ihtimalle yıldız susam düşürür'),11],
+  ['nh','Dipsiz ambar',1,2,kat('Ambarın dolması # kat uzun sürer'),13]]},
  {ad:'Çarşı',r:'#5fd38a',l:[
   ['f1','Toptancı',5,.04,art('Bir seferde 10 ve daha çok alınca yapılar # ucuz')],
   ['y1','Pazarlık',5,.06,art('Geliştirmeler # ucuzlar'),0],
@@ -63,7 +95,15 @@ var DAL=[
   ['f2','Günün fırsatı',5,.08,art('Her gün başka yapılar # indirime girer'),1],
   ['i3','Açılış töreni',5,2,kat('İnşaat bitince # dakika üretim 5 kat'),2],
   ['ef','Vitrin ustası',5,.04,art('Efsane simitler # ucuzlar'),3],
-  ['e2','İkinci ekip',1,1,function(){return 'Aynı anda iki inşaat sürer';},4]]},
+  ['e2','İkinci ekip',1,1,function(){return 'Aynı anda iki inşaat sürer';},4],
+  ['pa','Tanıdık indirimi',5,.02,art('Bütün yapılar # ucuzlar'),0],
+  ['pb','Bedava fiş',5,.02,art('Aldığın yapıların parası # ihtimalle geri gelir'),7],
+  ['pd','Açılış hediyesi',5,1,kat('Her geliştirme # dakikalık üretim hediye eder'),7],
+  ['pc','Boya badana',5,.05,art('Yapı seviyeleri # ucuzlar'),8],
+  ['pe','Kalabalık çarşı',5,.02,art('Sahip olduğun her 1000 yapı bütün üretimi # artırır'),9],
+  ['pf','Vinç yağı',4,.05,function(v){return 'Her dokunuş süren inşaatı '+(v+'').replace('.',',')+' saniye kısaltır';},4],
+  ['pg','Vitrin ışığı',5,.004,art('Her efsane simit üretimi # daha artırır'),10],
+  ['ph','Kapalıçarşı',1,.1,art('Onlu alımlarda yapılar # daha ucuz'),13]]},
  {ad:'Mutfak',r:'#ff9ae0',l:[
   ['r1','Tarif defteri',5,.08,art('Tarifler # çabuk biter')],
   ['s1','Sadık müşteri',5,.3,art('Sipariş ödülleri # artar'),0],
@@ -71,7 +111,15 @@ var DAL=[
   ['tk','Gizli baharat',5,.004,art('Her üretim tarifi # daha güçlü olur'),2],
   ['mu','Altın mühür',4,.5,art('Mühürler # güçlenir'),1],
   ['r4','Kalabalık defter',2,1,kat('Her gün # sipariş daha gelir'),4],
-  ['r3','İkinci tezgâh',1,1,function(){return 'Aynı anda iki tarif denenir';},3]]},
+  ['r3','İkinci tezgâh',1,1,function(){return 'Aynı anda iki tarif denenir';},3],
+  ['ma','Veresiye un',5,.08,art('Tariflerin bedeli # azalır'),0],
+  ['mb','Karıştıran eller',4,.05,function(v){return 'Her dokunuş pişen tarifi '+(v+'').replace('.',',')+' saniye kısaltır';},7],
+  ['mc','Kısa liste',5,.06,art('Günlük siparişlerin hedefi # azalır'),7],
+  ['md','Usta bileği',5,.004,art('Her dokunuş tarifi # daha güçlü olur'),8],
+  ['mf','Mühür mumu',5,20,kat('Mühür kazanınca # dakikalık üretim gelir'),9],
+  ['me','Taze koku',5,1,kat('Tarif bitince # dakika üretim 2 kat'),3],
+  ['mg','Efsane ocak',5,.08,art('Efsane simitler # çabuk pişer'),11],
+  ['mh','Baş aşçı',1,1,function(){return 'Tarif bitince sıradaki kendiliğinden ocağa girer';},13]]},
  {ad:'Aile',r:'#b48cf2',l:[
   ['c1','Çeyiz',5,3,kat('Devirden sonra ilk # yapıdan 10 tane hazır')],
   ['z1','Açık kapı',5,.06,art('Ziyaretçiler # sık gelir'),0],
@@ -79,8 +127,16 @@ var DAL=[
   ['ys','Yıldız bereketi',5,.04,art('Devir # çok yıldız verir'),2],
   ['s2','Uzun sohbet',5,.1,art('Ziyaretçi etkileri # uzun sürer'),1],
   ['bs','Gurur duvarı',5,.1,art('Başarımlar # güçlenir'),3],
-  ['c2','Aile sırrı',1,1,function(){return 'Devirde dokunuş ve fırın geliştirmeleri sende kalır';},5]]}];
-var YBED=[1,4,20,150,1500,1.5e4,2e5],YBUY=[1.5,1.6,1.7,1.8,1.9,2,2.2];
+  ['c2','Aile sırrı',1,1,function(){return 'Devirde dokunuş ve fırın geliştirmeleri sende kalır';},5],
+  ['wc','Bol bahşiş',5,.12,art('Ziyaretçilerin bıraktığı simit # artar'),0],
+  ['wa','Güler yüz',5,.05,art('Ziyaretçilerde şansın # artar'),7],
+  ['wb','Sağlam kasa',5,.06,art('Şansın tutmayınca kaybettiğin simit # azalır'),7],
+  ['wd','Soyadı',5,.01,art('Her nesil bütün üretimi # artırır'),8],
+  ['we','Anı duvarı',5,.02,art('Her hatıra bütün üretimi # artırır'),9],
+  ['wf','Ata yadigârı',5,.01,art('Aldığın her 10 yetenek seviyesi dokunuşu # güçlendirir'),4],
+  ['wg','Harçlık',5,.5,kat('Yeni nesil, eski fırının # dakikalık üretimiyle başlar'),10],
+  ['wh','Soyağacı',1,.01,function(){return 'Her yıldız susam üretimi %5 yerine %6 artırır';},13]]}];
+var YBED=[1,4,20,150,1500,1.5e4,2e5,3,15,60,500,4000,2e4,4e4,6e5],YBUY=[1.5,1.6,1.7,1.8,1.9,2,2.2,1.5,1.6,1.7,1.8,1.9,1.9,2,2];
 var AGAC=[{id:'mr',ad:'Ana maya',ac:art('Aldığın her yetenek seviyesi üretimi # artırır'),n:5,v:.002,f:1,b:2,dal:-1,s:0}];
 DAL.forEach(function(d,i){d.l.forEach(function(q,j){AGAC.push({id:q[0],ad:q[1],n:q[2],v:q[3],ac:q[4],f:YBED[j],b:YBUY[j],dal:i,s:j+1,on:j?d.l[q[5]][0]:'mr'});});});
 var AG={};AGAC.forEach(function(q){AG[q.id]=q;});
@@ -116,7 +172,7 @@ var BASARIM=[];
   dizi('du','Havada kap',[10,100,1000,5000],'düşen simide dokun',say('du'));
   dizi('hb','Gazete kurdu',[10,100,500],'haber çevir',say('hb'));
   dizi('sr','Seri usta',[1,25,100],'hızlı seri yap',say('sr'));
-  dizi('ye','Yetenekli',[1,10,25,50,100,150],'yetenek seviyesi al',function(s){return E.yetTop(s);});
+  dizi('ye','Yetenekli',[1,10,25,50,100,150,225,300,400],'yetenek seviyesi al',function(s){return E.yetTop(s);});
   dizi('tr','Kâşif',[5,10,20,30,40,50],'çeşit yapıya aynı anda sahip ol',function(s){return s.adet.filter(function(n){return n>0;}).length;});
   dizi('ty','Büyük aile',[100,500,1000,2500,5000,1e4],'yapıya aynı anda sahip ol',function(s){return s.adet.reduce(function(p,q){return p+q;},0);});
   dizi('gl','Durmayan tepsi',[1e3,1e9,1e15,1e21,1e30,1e40],'simidi bir saniyede pişir',function(s){return E.gelir(s);});
@@ -138,26 +194,35 @@ var E={
     return s;},
   yt:function(s,id){return(s.yet[id]||0)*AG[id].v;},
   yetTop:function(s){var n=0;for(var k in s.yet)n+=s.yet[k];return n;},
-  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(sayi)&&(y.sev===undefined||Array.isArray(y.sev)&&y.sev.length<=Y&&y.sev.every(function(v){return sayi(v)&&v<=5;}))&&(y.etk===undefined||Array.isArray(y.etk)&&y.etk.every(function(e){return e&&sayi(e.c)&&sayi(e.t)&&(e.i===undefined||e.i<Y);}))&&[y.ins,y.ins2].every(function(q){return !q||sayi(q.i)&&q.i<Y&&sayi(q.b)&&sayi(q.s);})&&(!y.ef||sayi(y.ef.b)&&sayi(y.ef.s))&&(!y.yet||Object.keys(y.yet).every(function(k){return AG[k]&&sayi(y.yet[k])&&y.yet[k]<=AG[k].n;}))&&(!y.sy||Object.keys(y.sy).every(function(k){return sayi(y.sy[k]);}))&&(y.olay===undefined||!!y.olay&&sayi(y.olay.n)&&Array.isArray(y.olay.son));},
-  ucuz:function(s,i,n){return(n>=10?1-E.yt(s,'f1'):1)*(E.firsat(s,i)?1-E.yt(s,'f2'):1)*E.etki(s,'f');},
+  gecerli:function(y){return !!y&&Array.isArray(y.adet)&&y.adet.length>=14&&y.adet.length<=Y&&!!y.yuk&&[y.para,y.son,y.bas,y.top,y.dok,y.altin].concat(y.adet,['omur','el','yil','sus','tar','hed','bsn','muh','dev','hayat'].map(function(k){return y[k]===undefined?0:y[k];})).every(sayi)&&(y.sev===undefined||Array.isArray(y.sev)&&y.sev.length<=Y&&y.sev.every(function(v){return sayi(v)&&v<=5;}))&&(y.etk===undefined||Array.isArray(y.etk)&&y.etk.every(function(e){return e&&sayi(e.c)&&sayi(e.t)&&(e.i===undefined||e.i<Y);}))&&[y.ins,y.ins2].every(function(q){return !q||sayi(q.i)&&q.i<Y&&sayi(q.b)&&sayi(q.s);})&&(!y.ef||sayi(y.ef.b)&&sayi(y.ef.s))&&(!y.yet||Object.keys(y.yet).every(function(k){return sayi(y.yet[k])&&(!AG[k]||y.yet[k]<=AG[k].n);}))&&(!y.sy||Object.keys(y.sy).every(function(k){return sayi(y.sy[k]);}))&&(y.olay===undefined||!!y.olay&&sayi(y.olay.n)&&Array.isArray(y.olay.son));},
+  ucuz:function(s,i,n){return(n>=10?1-E.yt(s,'f1'):1)*(1-E.yt(s,'pa'))*(n>=10?1-E.yt(s,'ph'):1)*(E.firsat(s,i)?1-E.yt(s,'f2'):1)*E.etki(s,'f');},
   // Günün fırsatı: yapıların beşte biri, her gün değişir
   firsat:function(s,i){return !!s.yet.f2&&!!s.gun&&(s.gun.n*31+i*i*17+i*7)%5===0;},
   bedel:function(s,i,n){var b=0,u=E.ucuz(s,i,n);for(var k=0;k<(n||1);k++)b+=M.ceil(FIYAT[i]*u*M.pow(1.15,s.adet[i]+k));return b;},
   // Paranın yettiği en çok adet
   enCok:function(s,i){function say(t){var n=0,b=0,u=E.ucuz(s,i,t);while(n<MAKS-s.adet[i]){b+=M.ceil(FIYAT[i]*u*M.pow(1.15,s.adet[i]+n));if(b>s.para)break;n++;}return n;}var c=say(10);return c>=10?c:M.min(9,say(1));},
   kat:function(s,i){var k=M.pow(SEVK,s.sev[i])*M.pow(2+E.yt(s,'u4'),esik(s.adet[i],ESIK)),e,v;for(e=0;e<KUSAK.length;e++)if(s.yuk['z'+i+'_'+e])k*=KUSAK[e][1];
-    if(s.yuk['k'+i])k*=1+s.adet[i+7]*.01;if(i>7&&s.yuk['k'+(i-7)])k*=1+s.adet[i-7]*.003;if(i<10&&(v=E.yt(s,'u2')))k*=1+v*E.tur(s);if(v=E.yt(s,'u3'))k*=1+v*((s.adet[i-1]||0)+(s.adet[i+1]||0))/100;if(s.adet[i]%10===7)k*=1+E.yt(s,'u6');return k;},
+    if(s.yuk['k'+i])k*=1+s.adet[i+7]*.01;if(i>7&&s.yuk['k'+(i-7)])k*=1+s.adet[i-7]*.003;if(i<10&&(v=E.yt(s,'u2')))k*=1+v*E.tur(s);if(v=E.yt(s,'u3'))k*=1+v*((s.adet[i-1]||0)+(s.adet[i+1]||0))/100;if(s.adet[i]%10===7)k*=1+E.yt(s,'u6');if((v=E.yt(s,'fc'))&&i===E.enYeni(s))k*=1+v;return k;},
   tur:function(s){for(var i=0,n=0;i<Y;i++)if(s.adet[i])n++;return n;},
   // Kalıcı çarpan: yıldız, başarım, mühür, tarif, efsane simit, yetenekler
-  yilK:function(n){return 1+n*AYAR.yk;},
+  yilK:function(n,s){return 1+n*(AYAR.yk+(s?E.yt(s,'wh'):0));},
+  // Ağacın dış halkasındaki üretim yetenekleri
+  dis:function(s){
+    var k=1+E.yt(s,'fh'),v,n=0,i,h=new Date().getHours();
+    if((v=E.yt(s,'fa'))&&h>=6&&h<12)k*=1+v;if((v=E.yt(s,'nf'))&&h>=18)k*=1+v;
+    if(v=E.yt(s,'fb')){for(i=0;i<Y;i++)if(s.adet[i]>=50)n++;k*=1+v*n;}
+    if(v=E.yt(s,'fd')){n=0;for(i in s.yuk)n++;k*=1+v*n;}
+    if(v=E.yt(s,'fe'))k*=1+v*E.sevTop(s);if(v=E.yt(s,'pe')){n=0;for(i=0;i<Y;i++)n+=s.adet[i];k*=1+v*n/1000;}
+    if(v=E.yt(s,'wd'))k*=1+v*s.dev;if(v=E.yt(s,'we')){n=0;for(i in s.hat)n++;k*=1+v*n;}
+    return k;},
   kalici:function(s){
-    var k=E.yilK(s.yil)*(1+s.bsn*.01*(1+E.yt(s,'bs')))*(1+s.muh*.005*(1+E.yt(s,'mu')))*M.pow(1.2,s.hed),n=0;
+    var k=E.yilK(s.yil,s)*E.dis(s)*(1+s.bsn*.01*(1+E.yt(s,'bs')))*(1+s.muh*.005*(1+E.yt(s,'mu')))*M.pow(1.2+E.yt(s,'pg'),s.hed),n=0;
     for(var i in s.tarif)if(E.tarifTur(+i)===0)n++;
     return k*M.pow(1.05+E.yt(s,'tk'),n)*(1+E.yt(s,'mr')*E.yetTop(s))*(1+E.yt(s,'u1')*E.tur(s));},
   genel:function(s){var k=1;for(var i=0;i<Y-5;i++)if(s.yuk['g'+i])k*=1.15;return k*E.kalici(s);},
   biri:function(s,i,g){return URET[i]*E.kat(s,i)*(g||E.genel(s));},
   gelir:function(s){var t=0,g=E.genel(s);for(var i=0;i<Y;i++)if(s.adet[i])t+=s.adet[i]*E.biri(s,i,g);return t;},
-  tik:function(s,g){var n=0,i,k=1;for(i=0;i<TIKAD.length;i++)if(s.yuk['t'+i])n++;for(i in s.tarif)if(E.tarifTur(+i)===1)k*=1.06;return(M.pow(2,M.min(n,4))+(g===undefined?E.gelir(s):g)*(.02*M.min(n,8)+.01*M.max(0,n-8)))*k;},
+  tik:function(s,g){var n=0,i,k=1;for(i=0;i<TIKAD.length;i++)if(s.yuk['t'+i])n++;for(i in s.tarif)if(E.tarifTur(+i)===1)k*=1.06+E.yt(s,'md');return(M.pow(2,M.min(n,4))+(g===undefined?E.gelir(s):g)*(.02*M.min(n,8)+.01*M.max(0,n-8)))*k;},
   altinGuc:function(s){var k=1+E.yt(s,'q1');for(var i in s.tarif)if(E.tarifTur(+i)===2)k*=1.04;return M.min(k,4);},
   altinAra:function(s){return 1-E.yt(s,'a1');},
   // Alınabilecek geliştirmeler, ucuzdan pahalıya
@@ -169,14 +234,14 @@ var E={
     for(i=1;i<Y-7;i++)if(!y['k'+i]&&s.adet[i]>=75&&s.adet[i+7]>=25)l.push({id:'k'+i,ad:'Ortaklık',y:i,e:4,ac:'Her '+YAPI[i+7]+', '+YAPI[i]+' üretimini %1 artırır',f:M.ceil(FIYAT[i+7]*M.pow(1.15,25)*4*u)});
     return l.sort(function(a,b){return a.f-b.f;});
   },
-  al:function(s,i,n){var b=E.bedel(s,i,n);if(n<1||s.adet[i]+n>MAKS||b>s.para)return false;s.para-=b;s.adet[i]+=n;E.say(s,2,n);if(i===E.enYeni(s))E.say(s,14,n);return true;},
+  al:function(s,i,n){var b=E.bedel(s,i,n);if(n<1||s.adet[i]+n>MAKS||b>s.para)return false;s.para-=b;s.adet[i]+=n;E.say(s,2,n);if(i===E.enYeni(s))E.say(s,14,n);if(M.random()<E.yt(s,'pb')){s.para+=b;return 2;}return true;},
   enYeni:function(s){var n=0;for(var i=0;i<Y;i++)if(s.adet[i])n=i;return n;},
-  alYuk:function(s,u){if(s.yuk[u.id]||u.f>s.para)return false;s.para-=u.f;s.yuk[u.id]=1;E.say(s,3,1);return true;},
+  alYuk:function(s,u){if(s.yuk[u.id]||u.f>s.para)return false;s.para-=u.f;s.yuk[u.id]=1;E.say(s,3,1);if(s.yet.pd)E.kazan(s,E.dakika(s,E.yt(s,'pd')));return true;},
   kazan:function(s,k){s.para+=k;s.top+=k;s.omur+=k;},
 
   /* ---- Uyku: son dokunuştan 10 dakika sonra fırın yavaşlar, ambar dolunca durur. Kapalıyken de aynı kural geçerlidir. ---- */
   uykuHiz:function(s){var h=.2+E.yt(s,'g1');for(var i in s.tarif)if(E.tarifTur(+i)===3)h+=.01;return M.min(h,.85);},
-  ambar:function(s){return 4+E.yt(s,'h1');},
+  ambar:function(s){return (4+E.yt(s,'h1'))*(E.yt(s,'nh')||1);},
   uyanik:function(s){return UYANIK+E.yt(s,'uy')*6e4;},
   // Gece vardiyası: kapalı geçen süre tarif ve inşaatı öne alır
   vardiya:function(s,ms){var v=ms*E.yt(s,'g3');if(v>0)s.tez.concat(s.ins||[],s.ins2||[]).forEach(function(q){q.b-=v;q.s-=v;});},
@@ -189,10 +254,10 @@ var E={
   /* ---- Devir ---- */
   yildiz:function(o){return M.floor(AYAR.yc*M.pow(o/1e13,AYAR.ya)*(o<1e13?M.pow(o/1e13,.3):1)+1e-9);},
   devirKaz:function(s){return M.max(0,M.floor(E.yildiz(s.omur)*(1+E.yt(s,'ys')))-s.yil);},
-  devirKat:function(s){return E.yilK(s.yil+E.devirKaz(s))/E.yilK(s.yil);},
+  devirKat:function(s){return E.yilK(s.yil+E.devirKaz(s),s)/E.yilK(s.yil,s);},
   devret:function(s,t){
-    var k=E.devirKaz(s),c=E.yt(s,'c1'),h=E.yt(s,'hz'),y={};if(E.yt(s,'c2'))for(var j in s.yuk)if(j[0]==='t'||j[0]==='g')y[j]=1;if(k<1)return 0;s.yil+=k;s.sus+=k;s.dev++;s.para=0;s.top=0;s.adet=O.dizi(Y,0);s.yuk=y;s.hayat=t;s.tf=null;
-    for(var i=0;i<c;i++)s.adet[i]=10;if(h)E.etkiEkle(s,'h',3,h*60);return k;},
+    var k=E.devirKaz(s),c=E.yt(s,'c1'),h=E.yt(s,'hz'),hc=E.gelir(s)*60*E.yt(s,'wg'),y={};if(E.yt(s,'c2'))for(var j in s.yuk)if(j[0]==='t'||j[0]==='g')y[j]=1;if(k<1)return 0;s.yil+=k;s.sus+=k;s.dev++;s.para=0;s.top=0;s.adet=O.dizi(Y,0);s.yuk=y;s.hayat=t;s.tf=null;
+    for(var i=0;i<c;i++)s.adet[i]=10;if(h)E.etkiEkle(s,'h',3,h*60);s.para=hc;return k;},
   yetF:function(s,g){return M.ceil(g.f*M.pow(g.b,s.yet[g.id]||0));},
   yetAcik:function(s,g){return !g.on||s.yet[g.on]>0;},
   alYet:function(s,g){var f=E.yetF(s,g),n=s.yet[g.id]||0;if(n>=g.n||s.sus<f||!E.yetAcik(s,g))return false;s.sus-=f;s.yet[g.id]=n+1;return true;},
@@ -203,17 +268,17 @@ var E={
   tarifAc:function(i){return['Bütün üretim %5 artar','Dokunuş %6 artar','Altın simit etkisi %4 artar','Sen yokken hız 1 puan artar'][E.tarifTur(i)];},
   tarifSure:function(s,i){return([.08,.25,.5,1,2,3,4,6][i]||M.min(72,8+(i-8)*1.25))*(1-E.yt(s,'r1'));},
   // Bedel, tarif sıraya geldiği an belirlenir ve değişmez
-  tarifBedel:function(s){var i=E.sonrakiTarif(s),g;if(!s.tf||s.tf[0]!==i){g=E.gelir(s);if(!g)return 50;s.tf=[i,M.ceil(g*900+50)];}return s.tf[1];},
+  tarifBedel:function(s){var i=E.sonrakiTarif(s),g;if(!s.tf||s.tf[0]!==i){g=E.gelir(s);if(!g)return 50;s.tf=[i,M.ceil((g*900+50)*(1-E.yt(s,'ma')))];}return s.tf[1];},
   sonrakiTarif:function(s){return s.tar+s.tez.length;},
   tarifBasla:function(s,t){if(s.tez.length>=(E.yt(s,'r3')?2:1))return false;var b=E.tarifBedel(s),i=E.sonrakiTarif(s);if(b>s.para)return false;s.para-=b;s.tez.push({i:i,b:t,s:t+E.tarifSure(s,i)*SAAT});E.say(s,4,1);return true;},
   tarifBak:function(s,t){var l=[];s.tez=s.tez.filter(function(q){if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return true;l.push(q.i);return false;});
     // ikinci tezgâhta sıradaki tarif önce biterse numaralar yer değiştirir, hiçbir tarif atlanmaz
-    l.forEach(function(){s.tarif[s.tar]=1;s.tar++;});s.tez.forEach(function(q,n){q.i=s.tar+n;});if(l.length&&s.yet.r2)E.kazan(s,E.dakika(s,E.yt(s,'r2')*l.length));return l.length;},
+    l.forEach(function(){s.tarif[s.tar]=1;s.tar++;});s.tez.forEach(function(q,n){q.i=s.tar+n;});if(l.length&&s.yet.r2)E.kazan(s,E.dakika(s,E.yt(s,'r2')*l.length));if(l.length&&s.yet.me)E.etkiEkle(s,'k',2,E.yt(s,'me')*60);return l.length;},
 
   /* ---- Yapı seviyeleri: aynı anda tek inşaat, oyun kapalıyken de sürer ---- */
   sevTop:function(s){return s.sev.reduce(function(a,b){return a+b;},0);},
   // Bedel sabittir: yalnız yapıya ve seviyeye bağlı
-  sevBedel:function(s,i){var q=SEVIYE[s.sev[i]];return q?M.ceil(FIYAT[i]*M.pow(1.15,q.g)*8):0;},
+  sevBedel:function(s,i){var q=SEVIYE[s.sev[i]];return q?M.ceil(FIYAT[i]*M.pow(1.15,q.g)*8*(1-E.yt(s,'pc'))):0;},
   sevSure:function(s,i){var q=SEVIYE[s.sev[i]];return q?q.s*(1-E.yt(s,'i1')):0;},
   insBos:function(s){return !s.ins?'ins':E.yt(s,'e2')&&!s.ins2?'ins2':null;},
   insVar:function(s,i){return !!(s.ins&&s.ins.i===i||s.ins2&&s.ins2.i===i);},
@@ -221,8 +286,8 @@ var E={
   insBak:function(s,t){var r=-1;['ins','ins2'].forEach(function(y){var q=s[y];if(!q||r>=0)return;if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return;s[y]=null;s.sev[q.i]=M.min(5,s.sev[q.i]+1);if(s.yet.i3)E.etkiEkle(s,'t',5,E.yt(s,'i3')*60);r=q.i;});return r;},
 
   /* ---- Ziyaretçilerin bıraktığı geçici etkiler. k: u üretim, d dokunuş, y tek yapı, a altın simit sıklığı, f yapı fiyatı. Yalnız fırın uyanıkken sayar. ---- */
-  // Bütün üretimi çarpan etkiler: u ziyaretçi, b yetişme, h yeni nesil, c sabah çayı, t açılış töreni, n nöbet değişimi
-  URK:'ubhctn',
+  // Bütün üretimi çarpan etkiler: u ziyaretçi, b yetişme, h yeni nesil, c sabah çayı, t açılış töreni, n nöbet değişimi, k taze koku
+  URK:'ubhctnk',
   etki:function(s,k,i){var c=1;s.etk.forEach(function(e){if(e.k===k&&(i===undefined||e.i===i))c*=e.c;});return c;},
   etkiEkle:function(s,k,c,t,i){s.etk=s.etk.filter(function(e){return e.k!==k;});var e={k:k,c:c,t:t};if(i!==undefined)e.i=i;s.etk.push(e);},
   etkiAzalt:function(s,d){if(!s.etk.length)return false;var n=s.etk.length;s.etk.forEach(function(e){e.t-=d;});s.etk=s.etk.filter(function(e){return e.t>0;});return s.etk.length<n;},
@@ -232,21 +297,21 @@ var E={
   gunBak:function(s,t){
     var n=E.gunNo(t);if(s.gun&&s.gun.n>=n)return false;var r=n*7919%9973,l,o=[];
     l=GOREV.map(function(g,i){return i;}).filter(function(i){return !GOREV[i].ok||GOREV[i].ok(s);});
-    while(o.length<3+E.yt(s,'r4')){r=(r*7561+3571)%99991;var k=l.splice(r%l.length,1)[0],g=GOREV[k].n;r=(r*7561+3571)%99991;o.push({k:k,n:g[0]+M.round((g[1]-g[0])*(r%100)/99),v:0,al:0});}
+    while(o.length<3+E.yt(s,'r4')){r=(r*7561+3571)%99991;var k=l.splice(r%l.length,1)[0],g=GOREV[k].n;r=(r*7561+3571)%99991;o.push({k:k,n:M.max(1,M.round((g[0]+M.round((g[1]-g[0])*(r%100)/99))*(1-E.yt(s,'mc')))),v:0,al:0});}
     s.gun={n:n,l:o,bit:0};return true;},
   say:function(s,k,n){if(s.gun)s.gun.l.forEach(function(g){if(g.k===k)g.v=M.min(g.n,g.v+n);});},
   // n dakikalık üretim; oyunun başında toplam pişenin küçük bir payını geçmez ki ilk yapılar atlanmasın
   dakika:function(s,n,g){return M.max(n,M.min((g===undefined?E.gelir(s):g)*60*n,s.omur*.004*n));},
   odul:function(s){return E.dakika(s,30)*(1+E.yt(s,'s1'));},
-  gorevAl:function(s,g){if(g.al||g.v<g.n)return 0;g.al=1;var k=E.odul(s);E.kazan(s,k);if(s.gun.l.every(function(q){return q.al;})&&!s.gun.bit){s.gun.bit=1;s.muh++;}return k;},
+  gorevAl:function(s,g){if(g.al||g.v<g.n)return 0;g.al=1;var k=E.odul(s);E.kazan(s,k);if(s.gun.l.every(function(q){return q.al;})&&!s.gun.bit){s.gun.bit=1;s.muh++;if(s.yet.mf)E.kazan(s,E.dakika(s,E.yt(s,'mf')));}return k;},
 
   /* ---- Efsane simitler ve başarımlar ---- */
   // Yazılı efsaneler bitince yenileri üretilir
   hedef:function(n){var k=n-HEDEF.length;return HEDEF[n]||{ad:HEK[k%15]+' Simit'+(k>14?' '+(M.floor(k/15)+1):''),f:HEDEF[HEDEF.length-1].f*M.pow(300,k+1)};},
   hedefF:function(s){return E.hedef(s.hed).f*(1-E.yt(s,'ef'));},
   // Bedeli ödenir, sonra gerçek saatle pişer; aynı anda tek efsane. Oyun kapalıyken de sürer.
-  EFSURE:12,
-  hedefAl:function(s,t){var h=E.hedef(s.hed),f=E.hedefF(s);if(s.ef||s.para<f)return null;s.para-=f;s.ef={b:t,s:t+E.EFSURE*SAAT};return h;},
+  efSure:function(s){return 12*(1-E.yt(s,'mg'));},
+  hedefAl:function(s,t){var h=E.hedef(s.hed),f=E.hedefF(s);if(s.ef||s.para<f)return null;s.para-=f;s.ef={b:t,s:t+E.efSure(s)*SAAT};return h;},
   hedefBak:function(s,t){var q=s.ef;if(!q)return null;if(q.b>t){q.s-=q.b-t;q.b=t;}if(q.s>t)return null;s.ef=null;s.hed++;if(s.hed===1)s.bitis=t;return E.hedef(s.hed-1);},
   basarimBak:function(s){var l=[];BASARIM.forEach(function(b){if(!b.eski&&!s.bsr[b.id]&&b.ok(s)){s.bsr[b.id]=1;s.bsn++;l.push(b);}});return l;}
 };
