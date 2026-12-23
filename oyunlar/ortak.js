@@ -288,9 +288,18 @@ function ortak(yerel){return !yerel&&O.ag&&O.ag.acik();}
 function rekorListe(k,yerel){return ortak(yerel)?O.ag.liste(k):O.rekorlar(k);}
 function rekorTablo(k,yeni,yerel,en){
   var l=rekorListe(k,yerel),b=ortak(yerel)?O.ag.sinif():'';if(!l.length)return '';en=en||5;
-  return '<ol class="rekorlar">'+l.map(function(q,i){return i<en||i===yeni?'<li class="'+(i===yeni?'yeni':q.s&&q.s===b?'biz':'')+'">'+madalya(i)+'<span>'+(q.a||'isimsiz')+'</span>'+(q.s?'<u>'+q.s+'</u>':'')+'<i>'+q.p+(sayilan(k)?' kez':'')+'</i></li>':'';}).join('')+'</ol>';
+  return '<ol class="rekorlar">'+l.map(function(q,i){return i<en||i===yeni?'<li class="'+(i===yeni?'yeni':q.s&&q.s===b?'biz':'')+'">'+madalya(i)+'<span>'+(q.a||'isimsiz')+'</span>'+(q.s?'<u>'+q.s+'</u>':'')+'<i>'+deger(k,q.p)+'</i></li>':'';}).join('')+'</ol>';
 }
 function oyunSim(k,o){o=o||O.oyunlar.filter(function(q){return q.id===String(k).split('.')[0];})[0];return o?'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div>':'';}
+// Sonuç her yerde kendi birimiyle yazılır: süre, hamle, kat… Burada olmayan oyunların sonucu gerçekten puandır
+var BIRIM={kelimeavi:'sn',labirent:'sn',kaydirma:'hamle',piramit:'hamle',solitaire:'hamle',tup:'hamle',boru:'dokunuş',isik:'dokunuş',hafiza:'deneme',golf:'par',karsiya:'geçiş',kule:'kat',bilgi:'doğru',renksirasi:'tur',madenci:'altın',savunma:'dalga',mayin:'kez',sudoku:'kez',park:'kez'};
+O.deger=deger;
+function deger(k,p){
+  var b=BIRIM[String(k).split('.')[0]];
+  if(b==='sn')return p<60?p+' sn':Math.floor(p/60)+' dk'+(p%60?' '+p%60+' sn':'');
+  if(b==='par')return p?(p>0?'+':'−')+Math.abs(p)+' vuruş':'Par';
+  return p+(b?' '+b:'');
+}
 // Puanı olmayan oyunlarda liste, kişinin o zorluğu kaç kez bitirdiğini tutar
 var SAYILAN={mayin:1,sudoku:1,park:1};
 function sayilan(k){return SAYILAN[String(k).split('.')[0]];}
@@ -301,7 +310,7 @@ function bitirmeEkle(k,ad){
   t=O.rekorlar(k).filter(function(q){return q.a!==ad;}).concat([{a:ad,p:n}]).sort(function(p,q){return q.p-p.p;});yaz('liste.'+k,JSON.stringify(t.slice(0,5)));return n;
 }
 function isimSor(r,fn){
-  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<div class="pencbas">'+oyunSim(r.k)+'<div><h2>'+(r.say?'Bitirdin!':r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'Sonucunu kaydet')+'</h2><p>'+(r.say?'Adını yaz, bitirme sayına eklensin.':'Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz.')+'</p></div></div>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
+  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<div class="pencbas">'+oyunSim(r.k)+'<div><h2>'+(r.say?'Bitirdin!':r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'Sonucunu kaydet')+'</h2><p>'+(r.say?'Adını yaz, bitirme sayına eklensin.':(BIRIM[String(r.k).split('.')[0]]?'Sonucun':'Puanın')+': <b>'+deger(r.k,r.p)+'</b> &nbsp; İstersen adını yaz.')+'</p></div></div>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
   setTimeout(function(){hazir=true;},350);
   try{l=JSON.parse(oku('isimler'))||[];}catch(e){}if(!Array.isArray(l))l=[];
   function goster(){kt.textContent=ad||'En az 3 harf';kt.className='isimkutu'+(ad?'':' bos');var t=ad.length>2;kd.className='dugme'+(t?' ana':'');kd.style.opacity=t?1:.5;}
@@ -479,7 +488,7 @@ function Api(o,z,iki,durum,mac){
     function yer(l){var n=0;while(n<l.length&&(kucukIyi?l[n].p<=puan:l[n].p>=puan))n++;return n;}
     n=yer(l);if(ortak()){l=O.ag.liste(k);g=yer(l);}
     rek={k:k,p:puan,n:n,g:g,y:!!kucukIyi,girer:!!(kucukIyi||puan>0)};
-    return (g<99?g:n)===0&&l.length&&rek.girer?'Yeni rekor!':l.length?'Rekor: '+l[0].p+(l[0].a?' ('+l[0].a+(l[0].s?', '+l[0].s:'')+')':''):'';
+    return (g<99?g:n)===0&&l.length&&rek.girer?'Yeni rekor!':l.length?'Rekor: '+deger(k,l[0].p)+(l[0].a?' ('+l[0].a+(l[0].s?', '+l[0].s:'')+')':''):'';
   };
   function konfeti(){
     var c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=Math.round(sahne.clientWidth*O.oran(sahne.clientWidth)),H=c.height=Math.round(W*sahne.clientHeight/sahne.clientWidth),t=0,s=0;
