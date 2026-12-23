@@ -31,6 +31,7 @@ basla:function(a){
   function kalanY(){var t=toplam();AR.g.forEach(function(r){for(var i=0;i<r;i++)t-=V.ARGF[i];});for(var k in AR.u)for(var j=0;j<AR.u[k];j++)t-=V.USTA[j];return t;}
   function pencere(ic,gen){var p=O.el('perde',a.kok),k=O.el('sonuc',p,ic);k.style.cssText='padding:1.4rem 1.8rem;'+(gen?'width:'+gen+'rem;max-width:96%':'');return{p:p,k:k,kapa:function(){p.remove();}};}
   function dug(ata,yazi,fn,ana){var d=O.el('dugme'+(ana?' ana':''),ata,yazi);O.dokun(d,fn);return d;}
+  a.surer=function(){return false;}; // savaş her dalgada saklanır
   if(is){var ya=is.yarim;is.yarim=null;savas(is.n,is.sonsuz,ya,is.ogren);}
   else if(!kayit('ogren')&&!toplam()&&!yarimOku()){acik={n:0,sonsuz:false,ogren:true};savas(0,false,null,true);} // ilk açılış: oynayarak öğretir
   else{acik=null;haritaEkrani();}

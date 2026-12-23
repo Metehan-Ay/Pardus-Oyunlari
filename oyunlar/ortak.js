@@ -8,6 +8,11 @@ var simdiki=null,boyutcular=[];
 O.uyan=0;O.kalite=1; // tahta yavaş kalırsa çizim çözünürlüğü kendiliğinden düşer
 O.ekle=function(o){O.oyunlar.push(o);};
 O.rast=function(n){return Math.floor(Math.random()*n);};
+/* Tarayıcıların Math.sin gibi işlevleri son basamakta ayrışabilir. Fiziği iki tahtada birebir aynı yürüyen oyunlar bunları kullanır */
+O.kesin=(function(){
+  var P=6.283185307179586;function sin(x){x-=Math.round(x/P)*P;var t=x,s=x,k=1;for(;k<13;k++){t*=-x*x/((2*k)*(2*k+1));s+=t;}return s;}
+  return{sin:sin,cos:function(x){return sin(x+P/4);},exp:function(x){x/=1024;var t=1,s=1,k=1;for(;k<9;k++){t*=x/k;s+=t;}for(k=0;k<10;k++)s*=s;return s;}};
+})();
 O.sec=function(d){return d[O.rast(d.length)];};
 O.karistir=function(d){for(var i=d.length-1;i>0;i--){var j=O.rast(i+1),x=d[i];d[i]=d[j];d[j]=x;}return d;};
 O.dizi=function(n,v){var d=[];for(var i=0;i<n;i++)d.push(typeof v==='function'?v(i):v);return d;};
@@ -65,6 +70,8 @@ O.surukle=function(el,fn,tek){
       fn(son?2:1,x,y,ip);
     }
     A.forEach(function(n){window.addEventListener(n,h);});
+    // Parmağın altındaki parça yeniden çizilirken silinse de sürükleme kopmasın
+    if(e.pointerType==='touch'&&el.setPointerCapture)try{el.setPointerCapture(id);}catch(q){}
     if(tek)suren=bu={id:id,t:Date.now(),kes:function(){sok();fn(2,x,y,true);}};
     fn(0,x,y);
   });
@@ -209,7 +216,7 @@ function temizle(){
 var TUR=[['','Tümü'],['hareket','Hareketli'],['masa','Masa'],['zeka','Bulmaca'],['kart','Kart ve Kelime'],['iki','2 Kişilik']],tur='';
 O.menu=function(){
   temizle();O.acikOyun=null;var ag=O.ag&&O.ag.acik();
-  O.el('ad',ust,'<h1>Pardus Oyunları</h1><p>Oynamak istediğin oyuna bir kez dokun.</p>');if(ag){dugme(ust,S.kapis,'Kapışma',function(){O.ses('tik');O.mac.pencere();});var sf=O.el('sinifim',ust,'<div class="arma">'+O.profil.arma(O.ag.sinif())+'</div>'+(O.profil.ad(O.ag.sinif())?'<span>'+O.profil.ad(O.ag.sinif())+'<small>'+O.ag.sinif()+'</small></span>':'<span>'+O.ag.sinif()+'<small>Profilimiz</small></span>'));O.dokun(sf,function(){O.ses('tik');O.profil.pencere(O.ag.sinif());});}
+  O.el('ad',ust,'<h1>Pardus Oyunları</h1><p>Oynamak istediğin oyuna bir kez dokun.</p>');if(ag){dugme(ust,S.kapis,'Kapışma',function(){O.ses('tik');O.mac.pencere();});var sf=O.el('sinifim',ust,'<div class="arma">'+O.profil.arma(O.ag.sinif())+'</div>'+'<span>'+O.ag.sinif()+'<small>Profilimiz</small></span>');O.dokun(sf,function(){O.ses('tik');O.profil.pencere(O.ag.sinif());});}
   var m=O.el('',sahne);m.id='menu';
   var liste=O.oyunlar.filter(function(o){return !tur||(tur==='iki'?o.iki:o.tur===tur);});
   var karolar=liste.map(function(o){
@@ -234,6 +241,15 @@ O.menu=function(){
 };
 
 /* ---- Oyun aç ---- */
+// Süren oyunu silecek düğme iki dokunuş ister: tahta bazen kendiliğinden dokunma algılıyor.
+// Oyun başlamadıysa, bittiyse ya da kendini saklıyorsa (a.surer false döner) sorulmaz.
+function eminDugme(ata,simge,yazi,fn,sinif){
+  var t=0,d=dugme(ata,simge,yazi,function(){
+    if(!simdiki||!simdiki.surerMi()||Date.now()-t<3000&&d.emin){fn();return;}
+    t=Date.now();if(d.emin)return;d.emin=true;var s=d.querySelector('span'),e=s.innerHTML;s.innerHTML='Emin misin?';O.ses('tik');
+    setTimeout(function(){d.emin=false;s.innerHTML=e;},3000);
+  },sinif);return d;
+}
 // z: 0 kolay, 1 orta, 2 zor. iki: aynı ekranda sırayla iki kişi.
 O.ac=function(o,z,iki,mac){ // mac: başka sınıfla oynanan maç (mac.js)
   temizle();O.acikOyun=o.id;yaz('son',Date.now());
@@ -244,19 +260,19 @@ O.ac=function(o,z,iki,mac){ // mac: başka sınıfla oynanan maç (mac.js)
   var rz=O.el('oyunikon',ust,O.svg(o.ikon));rz.style.backgroundColor=o.renk;O.el('ad',ust,'<h1>'+o.ad+'</h1><p>'+o.nasil+'</p>');
   var durum=O.el('',ust);durum.id='durum';
   var sol=O.el('',cubuk),orta=O.el('',cubuk),sag=O.el('',cubuk);
-  dugme(sol,S.menu,'Menü',O.menu,'ana');
-  if(!o.yenidenYok&&!mac)dugme(sol,S.yeni,'Yeniden',function(){O.ac(o,z,iki);});
+  eminDugme(sol,S.menu,'Menü',O.menu,'ana');
+  if(!o.yenidenYok&&!mac)eminDugme(sol,S.yeni,'Yeniden',function(){O.ac(o,z,iki);});
   if(mac)O.macCubuk(orta,mac);
   if(o.iki&&o.ikiZor&&!mac){
     var k=O.el('grup',orta);
     var kis=(o.kisi||2)>4;if(kis)O.el('kisiyazi',k,'Kişi');
-    dugme(k,'',kis?'1':'1 Kişi',function(){O.ac(o,z,false);},iki?'':'secili');
-    for(var kn=2;kn<=(o.kisi||2);kn++)(function(n){dugme(k,'',kis?''+n:n+' Kişi',function(){O.ac(o,z,n);},iki===n?'secili':'');})(kn);
+    eminDugme(k,'',kis?'1':'1 Kişi',function(){O.ac(o,z,false);},iki?'':'secili');
+    for(var kn=2;kn<=(o.kisi||2);kn++)(function(n){eminDugme(k,'',kis?''+n:n+' Kişi',function(){O.ac(o,z,n);},iki===n?'secili':'');})(kn);
   }
   var g=o.zorYok||mac?null:O.el('grup',orta);
-  if(g)['Kolay','Orta','Zor'].forEach(function(ad,i){dugme(g,'',ad,function(){O.ac(o,i,o.ikiZor&&iki);},i===z&&(o.ikiZor||!iki)?'secili':'');});
+  if(g)['Kolay','Orta','Zor'].forEach(function(ad,i){eminDugme(g,'',ad,function(){O.ac(o,i,o.ikiZor&&iki);},i===z&&(o.ikiZor||!iki)?'secili':'');});
   // Zorluğun yalnız bilgisayarı etkilediği oyunlarda 2 Kişi ayrı bir seçenektir.
-  if(g&&o.iki&&!o.ikiZor)dugme(g,'','2 Kişi',function(){O.ac(o,z,true);},iki?'secili':'');
+  if(g&&o.iki&&!o.ikiZor)eminDugme(g,'','2 Kişi',function(){O.ac(o,z,true);},iki?'secili':'');
   genelDugmeler(sag);
   simdiki=new Api(o,z,iki,durum,mac);
   o.basla(simdiki);
@@ -272,18 +288,28 @@ function ortak(yerel){return !yerel&&O.ag&&O.ag.acik();}
 function rekorListe(k,yerel){return ortak(yerel)?O.ag.liste(k):O.rekorlar(k);}
 function rekorTablo(k,yeni,yerel,en){
   var l=rekorListe(k,yerel),b=ortak(yerel)?O.ag.sinif():'';if(!l.length)return '';en=en||5;
-  return '<ol class="rekorlar">'+l.map(function(q,i){return i<en||i===yeni?'<li class="'+(i===yeni?'yeni':q.s&&q.s===b?'biz':'')+'">'+madalya(i)+'<span>'+(q.a||'isimsiz')+'</span>'+(q.s?'<u>'+q.s+'</u>':'')+'<i>'+q.p+'</i></li>':'';}).join('')+'</ol>';
+  return '<ol class="rekorlar">'+l.map(function(q,i){return i<en||i===yeni?'<li class="'+(i===yeni?'yeni':q.s&&q.s===b?'biz':'')+'">'+madalya(i)+'<span>'+(q.a||'isimsiz')+'</span>'+(q.s?'<u>'+q.s+'</u>':'')+'<i>'+q.p+(sayilan(k)?' kez':'')+'</i></li>':'';}).join('')+'</ol>';
 }
 function oyunSim(k,o){o=o||O.oyunlar.filter(function(q){return q.id===String(k).split('.')[0];})[0];return o?'<div class="oysim" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div>':'';}
+// Puanı olmayan oyunlarda liste, kişinin o zorluğu kaç kez bitirdiğini tutar
+var SAYILAN={mayin:1,sudoku:1,park:1};
+function sayilan(k){return SAYILAN[String(k).split('.')[0]];}
+function bitirmeEkle(k,ad){
+  var v={},n,t;try{v=JSON.parse(oku('bitirme.'+k))||{};}catch(e){}n=+v[ad]||0;
+  if(ortak())O.ag.liste(k).forEach(function(q){if(q.a===ad&&q.s===O.ag.sinif())n=Math.max(n,q.p);});
+  v[ad]=++n;yaz('bitirme.'+k,JSON.stringify(v));
+  t=O.rekorlar(k).filter(function(q){return q.a!==ad;}).concat([{a:ad,p:n}]).sort(function(p,q){return q.p-p.p;});yaz('liste.'+k,JSON.stringify(t.slice(0,5)));return n;
+}
 function isimSor(r,fn){
-  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<div class="pencbas">'+oyunSim(r.k)+'<div><h2>'+(r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'Sonucunu kaydet')+'</h2><p>Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz.</p></div></div>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
+  var ad='',hazir=false,p=O.el('perde',sahne),k=O.el('sonuc isim',p,'<div class="pencbas">'+oyunSim(r.k)+'<div><h2>'+(r.say?'Bitirdin!':r.g<10?(r.g?'Bütün sınıflar arasında '+(r.g+1)+'. oldun!':'Bütün sınıfların en iyisi!'):r.n?r.n+1+'. sıraya girdin!':'Sonucunu kaydet')+'</h2><p>'+(r.say?'Adını yaz, bitirme sayına eklensin.':'Puanın: <b>'+r.p+'</b> &nbsp; İstersen adını yaz.')+'</p></div></div>'),kt=O.el('isimkutu',k),es=O.el('eski',k),kl=O.el('klavye',k),d=O.el('',k),l=[];
   setTimeout(function(){hazir=true;},350);
   try{l=JSON.parse(oku('isimler'))||[];}catch(e){}if(!Array.isArray(l))l=[];
   function goster(){kt.textContent=ad||'En az 3 harf';kt.className='isimkutu'+(ad?'':' bos');var t=ad.length>2;kd.className='dugme'+(t?' ana':'');kd.style.opacity=t?1:.5;}
   function bit(kaydet){
     if(!hazir)return;if(!kaydet){O.ses('tik');p.remove();fn();return;}if(ad.length<3){O.ses('kotu');return;}
     if(O.kotuAd&&O.kotuAd(ad)){O.ses('kotu');ad='';goster();kt.textContent='Başka ad yaz';return;}
-    if(r.n<5){var t=O.rekorlar(r.k);t.splice(r.n,0,{a:ad,p:r.p});yaz('liste.'+r.k,JSON.stringify(t.slice(0,5)));}
+    if(r.say){r.p=bitirmeEkle(r.k,ad);r.n=0;O.rekorlar(r.k).forEach(function(q,i){if(q.a===ad)r.n=i;});}
+    else if(r.n<5){var t=O.rekorlar(r.k);t.splice(r.n,0,{a:ad,p:r.p});yaz('liste.'+r.k,JSON.stringify(t.slice(0,5)));}
     var sr=r.n;if(ortak()){O.ag.skor(r.k,ad,r.p,r.y);sr=-1;O.ag.liste(r.k).forEach(function(q,i){if(q.a===ad&&q.s===O.ag.sinif()&&q.p===r.p)sr=i;});}
     l=[ad].concat(l.filter(function(q){return q!==ad;})).slice(0,7);yaz('isimler',JSON.stringify(l));O.ses('iyi');p.remove();fn(sr);
   }
@@ -295,7 +321,7 @@ function isimSor(r,fn){
   var kd=dugme(d,'','Kaydet',function(){bit(true);},'ana');dugme(d,'','Atla',function(){bit(false);});goster();
 }
 /* Liderlik tablosu: genel sıralama bütün oyunlardaki derecelerin toplamıdır, sonra oyun oyun listeler gelir */
-var REKORLU='2048 araba bilgi blok boru hafiza isik karsiya kaydirma kelimeavi kule kus labirent madenci mucevher okcu pars patlat golf renksirasi solitaire tugla tup uzay yilan meyve bicak toptugla'.split(' ');
+var REKORLU='2048 araba bilgi blok boru hafiza isik karsiya kaydirma kelimeavi kule kus labirent madenci mucevher okcu pars patlat golf renksirasi solitaire tugla tup uzay yilan meyve bicak toptugla mayin sudoku park'.split(' ');
 var MADALYA=['#ffcf3f','#cfd8e0','#d9925a'];
 O.madalya=madalya;
 function madalya(i){return i<3?O.svg('<path d="M26 4h18l10 34H38zM74 4H56L46 38h16z" fill="'+['#e8503f','#3d9be0','#3fbf7f'][i]+'"/><circle cx="50" cy="64" r="30" fill="'+MADALYA[i]+'" stroke="rgba(0,0,0,.35)" stroke-width="4"/><circle cx="50" cy="64" r="21" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><text x="50" y="76" font-size="34" font-weight="bold" text-anchor="middle" fill="#3a2a10">'+(i+1)+'</text>'):'<b>'+(i+1)+'</b>';}
@@ -309,8 +335,8 @@ function liderler(yerel){
 var buTahta=false;
 O.liderlik=rekorPencere;
 function rekorPencere(sinif){ // sinif: 'sim' ya da 'kul' verilirse doğrudan o sınıf sıralaması açılır
-  var p=O.perde(),k=O.el('sonuc rekorp',p),sol=O.el('rekoroyun',k),sag=O.el('rekorsag',k),ag=ortak(),acik=ag&&(sinif==='sim'||sinif==='kul')?sinif:null,zz=0;
-  function isaret(id){[].forEach.call(sol.querySelectorAll('[id]'),function(e){e.className='dugme'+(e.id==='rk-'+id?' secili':'');});}
+  var p=O.perde(),k=O.el('sonuc rekorp',p),sol=O.el('rekoroyun',k),sag=O.el('rekorsag',k),ag=ortak(),acik=ag&&(sinif==='sim'||sinif==='kul')?sinif:null,zz=0;if(acik)buTahta=false;
+  function isaret(id){[].forEach.call(sol.querySelectorAll('.dugme[id]'),function(e){e.className='dugme'+(e.id==='rk-'+id?' secili':'');});}
   function kapat(){var d=O.el('rekoralt',sag);if(ag&&!buTahta&&!sinifMi()&&O.ag.uyari())d.insertAdjacentHTML('beforeend',O.ag.uyari());else if(ag)O.el('bagli',d,buTahta?'Yalnız bu tahtada yapılanlar':O.ag.durum());dugme(d,'','Kapat',function(){O.ses('tik');p.remove();},'ana');}
   function sinifMi(){return acik==='sim'||acik==='kul';}
   function siniflar(n){acik=n;isaret(n);O.ag.pano(sag,n,function(s){O.profil.pencere(s,function(){rekorPencere(n);});},kapat);}
@@ -328,7 +354,7 @@ function rekorPencere(sinif){ // sinif: 'sim' ya da 'kul' verilirse doğrudan o 
     sol.innerHTML='';
     var us=O.el('rekorust',sol),oy=O.el('rekoroy',sol);
     dugme(us,'','Genel sıralama',function(){O.ses('tik');genel();}).id='rk-genel';
-    if(ag)[['sim','Simit Fırını'],['kul','Kule Savunma']].forEach(function(q){dugme(us,'',q[1],function(){O.ses('tik');if(buTahta){buTahta=false;acik=q[0];kur();}else siniflar(q[0]);}).id='rk-'+q[0];});
+    if(ag&&!buTahta)[['sim','Simit Fırını'],['kul','Kule Savunma']].forEach(function(q){dugme(us,'',q[1],function(){O.ses('tik');siniflar(q[0]);}).id='rk-'+q[0];});
     var l=O.oyunlar.filter(function(o){return rekorAnahtar(o).some(function(q){return rekorListe(q[1],buTahta).length;});});if(l.length>16)oy.className='rekoroy cok';
     l.forEach(function(o){var e=dugme(oy,'',o.id==='savunma'?'Sonsuz Savaş':o.ad,function(){O.ses('tik');sec(o);});e.id='rk-'+o.id;e.insertAdjacentHTML('afterbegin',oyunSim('',o));});
     if(ag){var s=O.el('rekorkay',sol);[['Bütün tahtalar',false],['Bu tahta',true]].forEach(function(q){dugme(s,'',q[0],function(){O.ses('tik');buTahta=q[1];if(q[1]&&sinifMi())acik=null;kur();},buTahta===q[1]?'secili':'');});}
@@ -347,9 +373,12 @@ O.isik=function(c){return lekeci(c,0);};O.duman=function(c){return lekeci(c,1);}
 
 function Api(o,z,iki,durum,mac){
   var a=this,canli=true,zamanlar=[],bittiMi=false;
-  var kok=O.el('oyun',sahne),orta=O.el('orta',kok),yan=null;
+  var kok=O.el('oyun'+(mac?' macta':''),sahne),orta=O.el('orta',kok),yan=null;
   a.z=z;a.iki=iki>1;a.kisi=iki||1;a.orta=orta;a.kok=kok;
   a.mac=mac||null;if(mac)mac.a=a;
+  // Oyuna dokunuldu mu: pencereler sayılmaz
+  var dokundu=false;kok.addEventListener(window.PointerEvent?'pointerdown':'mousedown',function(e){if(!e.target.closest||!e.target.closest('.perde'))dokundu=true;},true);
+  a.surerMi=function(){return dokundu&&!bittiMi&&!mac&&(!a.surer||a.surer());};
   a.kapat=function(){canli=false;if(mac)mac.kapat();zamanlar.forEach(function(z){clearTimeout(z);clearInterval(z);});};
   // Durum yazısı parçalara ayrılıp kart olarak gösterilir: "Puan: 5 &nbsp; Hamle: 3"
   var durumT=null;a.durum=function(t){if(t===durumT)return;durumT=t;durum.innerHTML=t?t.split(/\s*&nbsp;\s*/).filter(Boolean).map(function(q){var m=/^([^:<]{1,18}): (.+)$/.exec(q);return '<span class="cip">'+(m?'<i>'+m[1]+'</i>'+m[2]:q)+'</span>';}).join(''):'';};
@@ -471,7 +500,7 @@ function Api(o,z,iki,durum,mac){
   /* Ortak efektler: parça, halka, uçan yazı ve çizgi. Üst tuval yalnız efekt sürerken vardır, boşta işlemci harcamaz.
      Yer olarak kare (DOM öğesi) ya da a.nokta(x,X,Y) ile alınan tuval noktası verilir. */
   var fc=null,fx=null,fl=[],fs=0;
-  function fyer(e){if(e.b)return e;var r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,b:Math.min(r.width,r.height)};}
+  function fyer(e){if(e&&e.b)return e;if(!e||!e.getBoundingClientRect)return{x:-999,y:-999,b:1};var r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,b:Math.min(r.width,r.height)||1};}
   function fkos(t){
     if(!canli||!fl.length){if(fc)fc.remove();fc=null;fs=0;return;}
     var d=fs?Math.min((t-fs)/1000,.1):0,W=fc.width/fx.o,H=fc.height/fx.o;fs=t;fx.clearRect(0,0,W,H);
@@ -539,9 +568,10 @@ function Api(o,z,iki,durum,mac){
     void e.offsetWidth;e.style.transition='transform '+(ms||190)+'ms ease-out';e.style.transform='none';
     a.sure(function(){k.style.zIndex='';k.style.overflow='';},(ms||190)+30);
   };
+  if(mac)['patla','parcala','halka','ucan','cizgi','salla'].forEach(function(n){var f=a[n];a[n]=function(){if(!mac.hizli())f.apply(a,arguments);};}); // eski hamleler hızla oynanırken efekt çıkmaz
   a.bittiMi=function(){return bittiMi;};
   a.bitti=function(baslik,alt,iyi,bekle,ek){ // ek: Menü yerine konan düğmeler, [[yazı,işlev]]
-    if(bittiMi)return;bittiMi=true;
+    if(bittiMi)return;bittiMi=true;if(iyi&&SAYILAN[o.id])rek={k:o.id+'.'+z,say:true,girer:true};if(mac&&mac.izle){baslik=mac.sonuc();iyi=true;ek=null;}
     O.ses(iyi?'kazan':'bitti');
     // Beklemeli açılır ki hızlı dokunuşlar yanlışlıkla düğmeye denk gelmesin.
     a.sure(function(){if(rek&&rek.girer)isimSor(rek,sonuc);else sonuc();},bekle||900);
@@ -549,7 +579,7 @@ function Api(o,z,iki,durum,mac){
       var p=O.el('perde',sahne),k=O.el('sonuc bitis'+(iyi?' iyi':''),p,'<div class="amblem" style="background-color:'+o.renk+'">'+O.svg(o.ikon)+'</div><h2>'+baslik+'</h2><p>'+(alt||'')+'</p>'+(rek?rekorTablo(rek.k,yeni):'')),d=O.el('',k),hazir=false;
       a.sure(function(){hazir=true;},350);
       (ek||[]).forEach(function(q,i){dugme(d,'',q[0],function(){if(hazir)q[1]();},i?'':'ana');});
-      if(mac)dugme(d,'','Rövanş',function(){if(hazir)mac.rovans();},'ana');
+      if(mac&&mac.izle);else if(mac)dugme(d,'','Rövanş',function(){if(hazir)mac.rovans();},'ana');
       else dugme(d,'','Tekrar oyna',function(){if(hazir)O.ac(o,z,iki);},ek?'':'ana');
       if(!ek)dugme(d,'','Menü',function(){if(hazir)O.menu();});
     }
@@ -575,7 +605,8 @@ function Api(o,z,iki,durum,mac){
         else a.bitti(k===0?'Kazandın!':'Bilgisayar kazandı',ek,k===0,1400);
         return;
       }
-      if(mac)a.durum((ek?ek+' &nbsp; ':'')+'Rengin: '+m.adlar[mac.ben]+' &nbsp; '+(M.kilitli?'Sıra: '+mac.ad[M.s.sira]:'Sıra sende'));
+      if(mac&&mac.izle)a.durum((ek?ek+' &nbsp; ':'')+[0,1].map(function(k){return m.adlar[k]+': '+mac.ad[k];}).join(' &nbsp; ')+' &nbsp; Sıra: '+mac.ad[M.s.sira]);
+      else if(mac)a.durum((ek?ek+' &nbsp; ':'')+'Rengin: '+m.adlar[mac.ben]+' &nbsp; '+(M.kilitli?'Sıra: '+mac.ad[M.s.sira]:'Sıra sende'));
       else a.durum((ek?ek+' &nbsp; ':'')+(M.iki?'Sıra: '+m.adlar[M.s.sira]:M.s.sira?'Bilgisayar oynuyor':'Sıra sende'));
       if(M.kilitli&&mac)mac.al(M.s.sira,function(q){var h=bul(q);if(h===undefined)return;M.kilitli=false;M.oyna(h);},function(geri){geri(kod(m.sec?m.sec(M.s,1):O.dusun(M.s,m.K,m.d[1],600,0)));});
       else if(M.kilitli&&m.dusun)m.dusun(M,function(h){M.kilitli=false;M.oyna(h);});

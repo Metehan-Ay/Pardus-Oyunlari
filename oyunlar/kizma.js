@@ -1,4 +1,5 @@
-/* Kızma Birader: 1-4 kişi. Boş renkleri istenirse bilgisayar oynar. */
+/* Kızma Birader: 1-4 kişi. Boş renkleri istenirse bilgisayar oynar.
+   Sınıflar arası maçta koltuk numarası renktir. Zar tohumdan çıkar; listeye 'z' (zar atıldı) ve birden çok seçenek varsa oynanan piyonun numarası yazılır. */
 (function(){
 var Y=[[4,0],[4,1],[4,2],[4,3],[4,4],[3,4],[2,4],[1,4],[0,4],[0,5],[0,6],[1,6],[2,6],[3,6],[4,6],[4,7],[4,8],[4,9],[4,10],[5,10],[6,10],[6,9],[6,8],[6,7],[6,6],[7,6],[8,6],[9,6],[10,6],[10,5],[10,4],[9,4],[8,4],[7,4],[6,4],[6,3],[6,2],[6,1],[6,0],[5,0]];
 var EV=[[[5,1],[5,2],[5,3],[5,4]],[[1,5],[2,5],[3,5],[4,5]],[[5,9],[5,8],[5,7],[5,6]],[[9,5],[8,5],[7,5],[6,5]]];
@@ -6,42 +7,47 @@ var US=[[0.78,0.78],[0.78,7.78],[7.78,7.78],[7.78,0.78]],RN=['#e8503f','#3d9be0'
 O.ekle({id:'kizma',ad:'Kızma Birader',tur:'masa',iki:true,ikiZor:true,kisi:4,renk:'#a33f3f',nasil:'Zara dokun, sonra piyonunu seç. 6 gelince piyon çıkar ve bir daha atarsın.',
 ikon:'<rect x="10" y="10" width="80" height="80" rx="8" fill="#f2f5f7"/><path d="M10 10h30v30H10z" fill="#e8503f"/><path d="M60 10h30v30H60z" fill="#3d9be0"/><path d="M60 60h30v30H60z" fill="#ffb41f"/><path d="M10 60h30v30H10z" fill="#3fbf7f"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#20242a"/><g fill="#fff"><circle cx="44" cy="44" r="2.500"/><circle cx="56" cy="44" r="2.500"/><circle cx="50" cy="50" r="2.500"/><circle cx="44" cy="56" r="2.500"/><circle cx="56" cy="56" r="2.500"/></g>',
 basla:function(a){
-  var B=60,W=11*B,ins=[[0],[0,2],[0,1,2],[0,1,2,3]][a.kisi-1],bot=a.kisi===1||a.kisi<4&&O.oku('kizma.bot')!=='0',oyn=bot?[0,1,2,3]:ins,p=RN.map(function(){return[-1,-1,-1,-1];}),s=0,zar=0,hal='zar',hak=3,don=0,anim=null,sec=[];
-  function insan(q){return ins.indexOf(q===undefined?s:q)>=0;}
+  var B=60,W=11*B,mac=a.mac,ins=mac?[mac.ben]:[[0],[0,2],[0,1,2],[0,1,2,3]][a.kisi-1],bot=a.kisi===1||a.kisi<4&&O.oku('kizma.bot')!=='0',oyn=bot?[0,1,2,3]:ins,p=RN.map(function(){return[-1,-1,-1,-1];}),s=0,zar=0,hal='zar',hak=3,don=0,anim=null,sec=[];
+  function insan(q){return ins.indexOf(q===undefined?s:q)>=0&&!(mac&&mac.hizli());}
+  function sinifMi(){return !!mac&&!!mac.sinif[s];} // sırası gelen bir sınıf mı, bilgisayar mı
+  function sure(f,ms){if(mac)mac.sure(f,ms);else a.sure(f,ms);}
+  function kim(c){return mac?mac.ad[c]:insan(c)?a.iki?AD[c]:'Sen':'Bilgisayar';}
   function yer(c,n,i){if(n<0)return[US[c][0]+(i>1?1.44:0),US[c][1]+(i%2)*1.44];if(n>39)return EV[c][n-40];return Y[(n+c*10)%40];}
   function hamleler(){var h=[];p[s].forEach(function(n,i){var y=n<0?(zar===6?0:-1):n+zar;if(y<0||y>43||p[s].indexOf(y)>=0)return;h.push(i);});return h;}
   function rakip(y,c){if(y>39)return null;var k=(y+c*10)%40;for(var q=0;q<4;q++)if(q!==c&&oyn.indexOf(q)>=0)for(var i=0;i<4;i++)if(p[q][i]>=0&&p[q][i]<40&&(p[q][i]+q*10)%40===k)return[q,i];return null;}
-  function yaz(t){a.durum((a.iki||s?AD[s]:'Sen')+': '+t);liste();}
-  function liste(){sat.forEach(function(e,c){if(!e)return;var n=p[c].filter(function(q){return q>39;}).length;e.className='oyuncu'+(c===s?' sirada':'');e.innerHTML='<i style="margin:0 .7rem 0 0;background:'+RN[c]+'"></i><span>'+(insan(c)?a.iki?AD[c]:'Sen':'Bilgisayar')+'</span>'+O.dizi(4,function(i){return '<i style="background:'+RN[c]+(i<n?'':';opacity:.2')+'"></i>';}).join('');});}
-  function at(){if(hal!=='zar')return;hal='doner';don=.75;zar=1+O.rast(6);zm=O.zarM(zar);zd=[(Math.random()<.5?1:-1)*(9+Math.random()*5),(Math.random()-.5)*16,(Math.random()-.5)*10];O.gurultu(.3,1500,.35);}
+  function yaz(t){a.durum((mac?AD[s]+' ('+mac.ad[s]+')':a.iki||s?AD[s]:'Sen')+': '+t);liste();}
+  function liste(){sat.forEach(function(e,c){if(!e)return;var n=p[c].filter(function(q){return q>39;}).length;e.className='oyuncu'+(c===s?' sirada':'');e.innerHTML='<i style="margin:0 .7rem 0 0;background:'+RN[c]+'"></i><span>'+kim(c)+'</span>'+O.dizi(4,function(i){return '<i style="background:'+RN[c]+(i<n?'':';opacity:.2')+'"></i>';}).join('');});}
+  function at(){if(hal!=='zar')return;hal='doner';if(mac)mac.sonraki=s;zar=1+(mac?mac.rast(6):O.rast(6));if(mac&&mac.hizli()){don=0;zm=O.zarM(zar);sure(geldi,0);return;}don=.75;zm=O.zarM(zar);zd=[(Math.random()<.5?1:-1)*(9+Math.random()*5),(Math.random()-.5)*16,(Math.random()-.5)*10];O.gurultu(.3,1500,.35);}
+  function zarAt(){if(hal!=='zar')return;if(mac)mac.gonder('z');at();}
   function oyna(i){
     var n=p[s][i],y=n<0?0:n+zar,yol=[yer(s,n,i)];if(n<0)yol.push(yer(s,0,i));else for(var k=n+1;k<=y;k++)yol.push(yer(s,k,i));
-    hal='yurur';sec=[];anim={i:i,yol:yol,t:0,y:y};
+    hal='yurur';sec=[];anim={i:i,yol:yol,t:0,y:y};if(mac&&mac.hizli())sure(bitir,0);
   }
   function bitir(){
     var r=rakip(anim.y,s);if(r){var kq=yer(s,anim.y,anim.i),kn=a.nokta(x,(kq[1]+.5)*B,(kq[0]+.5)*B,60);a.patla(kn,RN[r[0]],26);a.halka(kn,'#fff',1.6);a.ucan(kn,'Kırdı!','#fff',.75);p[r[0]][r[1]]=-1;O.gurultu(.25,500,.6);a.salla();}
     p[s][anim.i]=anim.y;if(anim.y>39){var eq=yer(s,anim.y,0);a.patla(a.nokta(x,(eq[1]+.5)*B,(eq[0]+.5)*B,50),'#ffd24a',18);O.ses('iyi');}anim=null;
-    if(p[s].every(function(n){return n>39;})){a.bitti(insan()?a.iki?AD[s]+' kazandı!':'Kazandın!':AD[s]+' bilgisayar kazandı','Dört piyon da eve girdi.',insan());hal='son';return;}
+    if(p[s].every(function(n){return n>39;})){hal='son';if(mac){mac.son(s);a.bitti(s===mac.ben?'Kazandın!':mac.ad[s]+' kazandı','Dört piyon da eve girdi.',s===mac.ben);return;}a.bitti(insan()?a.iki?AD[s]+' kazandı!':'Kazandın!':AD[s]+' bilgisayar kazandı','Dört piyon da eve girdi.',insan());return;}
     if(zar===6){hak=1;bekle();}else gec();
   }
   function gec(){s=oyn[(oyn.indexOf(s)+1)%oyn.length];hak=p[s].every(function(n){return n<0||n>39;})?3:1;bekle();}
-  function bekle(){hal='zar';sec=[];yaz(insan()?'zara dokun':'oynuyor');if(!insan())a.sure(at,480);}
+  function bekle(){hal='zar';sec=[];yaz(insan()?'zara dokun':'oynuyor');if(insan())return;if(sinifMi())mac.al(s,at,function(geri){geri('z');});else sure(at,480);}
   function geldi(){
     O.nota(260+zar*40,.1);O.gurultu(.06,900,.5);var h=hamleler();
-    if(!h.length){hak--;yaz(zar+' geldi');hal='ara';a.sure(hak>0&&zar!==6?bekle:gec,700);return;}
-    if(!insan()){hal='ara';a.sure(function(){oyna(akil(h));},420);return;}
+    if(!h.length){hak--;yaz(zar+' geldi');hal='ara';sure(hak>0||zar===6?bekle:gec,700);return;}
+    if(!insan()){hal='ara';if(sinifMi()&&h.length>1)mac.al(s,function(q){oyna(h.indexOf(+q)>=0?+q:h[0]);},function(geri){geri(akil(h));});else sure(function(){oyna(h.length>1?akil(h,mac&&mac.rast):h[0]);},420);return;}
     hal='sec';sec=h;yaz(zar+' geldi, piyon seç');if(h.length===1)a.sure(function(){if(hal==='sec')oyna(h[0]);},380);
   }
-  function akil(h){
+  // rast: boş koltuktaki bilgisayarın hamlesi bütün tahtalarda aynı çıksın diye maçın kendi sayıları
+  function akil(h,rast){
     if(a.z===0&&Math.random()<.6)return O.sec(h);
     var en=-1e9,iyi=h[0];h.forEach(function(i){
-      var n=p[s][i],y=n<0?0:n+zar,u=y*.6+Math.random();if(rakip(y,s))u+=60+(p[rakip(y,s)[0]][rakip(y,s)[1]]);if(y>39)u+=35;if(n<0)u+=30;
+      var n=p[s][i],y=n<0?0:n+zar,u=y*.6+(rast?rast(1e6)/1e6:Math.random());if(rakip(y,s))u+=60+(p[rakip(y,s)[0]][rakip(y,s)[1]]);if(y>39)u+=35;if(n<0)u+=30;
       if(a.z>1&&y<40)[0,1].forEach(function(g){var kk=((g?n:y)+s*10)%40;if(n<0&&g)return;oyn.forEach(function(q){if(q!==s)p[q].forEach(function(m){if(m<0||m>39)return;var f=(kk-(m+q*10)%40+40)%40;if(f>0&&f<7)u+=g?14:-(8+y*.5);});});});
       if(u>en){en=u;iyi=i;}});return iyi;
   }
   function dokun(X,Yy){
-    if(!insan())return;if(hal==='zar'){at();return;}
-    if(hal==='sec'){var en=70,iyi=-1;sec.forEach(function(i){var q=yer(s,p[s][i],i),u=Math.hypot((q[1]+.5)*B-X,(q[0]+.5)*B-Yy);if(u<en){en=u;iyi=i;}});if(iyi>=0)oyna(iyi);}
+    if(!insan())return;if(hal==='zar'){zarAt();return;}
+    if(hal==='sec'){var en=70,iyi=-1;sec.forEach(function(i){var q=yer(s,p[s][i],i),u=Math.hypot((q[1]+.5)*B-X,(q[0]+.5)*B-Yy);if(u<en){en=u;iyi=i;}});if(iyi>=0&&hal==='sec'){if(mac&&sec.length>1)mac.gonder(iyi);oyna(iyi);}}
   }
   function piyon(x,X,Yy,c,r){x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(X+3,Yy+15,17,8,0,0,7);x.fill();O.damga(x,'piyon'+c,48,64,function(x){
     function govde(){x.beginPath();x.moveTo(-16,14);x.quadraticCurveTo(-5,2,-6,-9);x.lineTo(6,-9);x.quadraticCurveTo(5,2,16,14);x.quadraticCurveTo(0,24,-16,14);}
@@ -51,7 +57,7 @@ basla:function(a){
   },X,Yy-1);}
   // Yan panel: zar, oyuncular, boş renkler
   var pn=O.el('',a.panel()),zc=document.createElement('canvas'),zx=zc.getContext('2d'),zm=O.zarM(6),zd=[0,0,0],sat=[];pn.style.width='100%';
-  zc.width=zc.height=600;zx.en=200;zx.setTransform(3,0,0,3,0,0);zc.style.cssText='display:block;width:20rem;height:20rem;margin:0 auto .6rem';pn.appendChild(zc);O.dokun(zc,function(){if(insan())at();});
+  zc.width=zc.height=600;zx.en=200;zx.setTransform(3,0,0,3,0,0);zc.style.cssText='display:block;width:20rem;height:20rem;margin:0 auto .6rem';pn.appendChild(zc);O.dokun(zc,function(){if(insan())zarAt();});
   [0,1,2,3].forEach(function(c){sat[c]=oyn.indexOf(c)>=0?O.el('oyuncu',pn):null;});
   if(a.kisi===2||a.kisi===3){var bt=O.el('tus',pn,'Boş renkler: '+(bot?'bilgisayar':'kapalı'));bt.style.fontSize='1.35rem';O.dokun(bt,function(){O.yaz('kizma.bot',bot?'0':'1');O.ac(O.oyunlar.filter(function(o){return o.id==='kizma';})[0],a.z,a.kisi);});}
   function zarCiz(){

@@ -1,6 +1,16 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'23 Aralık 2026',b:'Kaçış Odası, Piramit ve maç izleme',l:[
+  'Yeni oyun: Kaçış Odası. Sınıfça ipuçlarını bulup kapıları açarsınız, bölümler ilerledikçe zorlaşır. Şifreler her oynayışta değişir.',
+  'Yeni oyun: Piramit. Toplamı 13 olan kartları kaldırıp piramidi aç.',
+  'Başka sınıfla canlı maça Pişti, Kızma Birader, Bilardo ve Tank Düellosu eklendi. Kızma Birader’i en çok dört sınıf oynar.',
+  'Bir sınıf maçtaysa profiline girip maçını canlı izleyebilirsin. Eller izleyene kapalı görünür.',
+  'Canlı maçta alttaki Tepki düğmesiyle karşı sınıfa hazır tepki gönderebilirsin.',
+  'Sınıf profilinde hangi sayıların, kutuların ve başarıların görüneceğini siz seçiyorsunuz. Arka plana kendi görselinizi koyabilirsiniz, yeni unvanlar da var. Takma ad kalktı.',
+  'Mayın Tarlası, Sudoku ve Park Kurtarma’da bitirme sayın Liderlikte görünür. Bitirince adını yazman yeterli.',
+  'Süren oyunda Menü ya da Yeniden’e basınca “Emin misin?” çıkar, onaylamak için bir kez daha basılır.'
+]},
 {g:'23 Aralık 2026',b:'Kapışma ve Liderlik',l:[
   'Üstteki Kapışma düğmesi artık başka sınıflarla canlı maç ekranını açıyor.',
   'Simit Fırını ve Kule Savunma sınıf sıralaması Liderliğe taşındı. Liderlikte solda duruyorlar, haftalık ya da genel sıralamayı seçebilirsin.',

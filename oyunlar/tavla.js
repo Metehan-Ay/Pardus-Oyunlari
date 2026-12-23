@@ -186,7 +186,7 @@ basla:function(a){
     sec_=null;
   }
   function hedefBul(X,Y){if(sec_===null)return null;var h=hane(X,Y),hd=hedefler(sec_);return h!==null&&hd[h]?h:null;}
-  function yap(h){var yol=hedefler(sec_)[h];sec_=null;if(!yol)return;var i=0;bekle=true;(function g(){if(i>=yol.length){bekle=false;if(!kalan.length||!adimlar(s,sira,kalan).length)bz=a.sure(function(){bizde=true;bitir();},mac?900:500);return;}adimYap(yol[i++]);a.sure(g,260);})();}
+  function yap(h){var yol=hedefler(sec_)[h];sec_=null;if(!yol)return;var i=0;bekle=true;(function g(){if(i>=yol.length){bekle=false;if(!kalan.length||!adimlar(s,sira,kalan).length)bz=a.sure(function(){bizde=true;bitir();},1500);return;}adimYap(yol[i++]);a.sure(g,260);})();}
   function offYer(pl,k){return[(RB+W-8)/2,pl?24+6+k*9.5:H-24-6-k*9.5];}
   /* ---- Çizim ---- */
   var geriKutu=null;

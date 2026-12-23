@@ -72,8 +72,8 @@ nasil:'Ortadan çek ya da soldakinin attığını al. Setleri ıstakada yan yana
 basla:function(a){
   var W=1280,H=800,TW=56,TH=78,SX=(W-15*(TW+4))/2,SY=[H-186,H-96],AD=['Sen','Sağ','Karşı','Sol'],KK=K();
   // Sınıflar arası maçta koltuklar her tahtada kendi sınıfın alta gelecek kadar döner: yk ekrandaki yeri, kk masadaki koltuğu verir
-  var mac=a.mac,B=mac?mac.ben:0;function yk(k){return(k-B+4)%4;}function kk(p){return(p+B)%4;}
-  if(mac)AD=[0,1,2,3].map(function(p){return p?mac.sinif[kk(p)]||'Bilgisayar':'Sen';});
+  var mac=a.mac,B=mac?mac.yon:0,izle=!!mac&&mac.izle;function yk(k){return(k-B+4)%4;}function kk(p){return(p+B)%4;}
+  if(mac)AD=[0,1,2,3].map(function(p){return p||izle?mac.sinif[kk(p)]||'Bilgisayar':'Sen';});
   function insanMi(p){return !!(mac&&mac.sinif[kk(p)]);}
   function sure(f,ms){if(mac)mac.sure(f,ms);else a.sure(f,ms);}
   var acildiBuTur=[0,0,0,0],CEZ=[0,0,0,0],elNo=0,dagitan=mac?yk(mac.rast(4)):O.rast(4),el,yer,ort,atik,gos,ok,sira,hal,masa,acti,acTur,tur,yandan,ilkAt,mesaj='',msure=0,tut=null,anim=[],saat=0,sonuc=null,DUG=[],SETK=[];
@@ -112,7 +112,7 @@ basla:function(a){
   function cek(p,kaynak){
     var t;if(kaynak==='sol'){t=solAtik(p).pop();yandan=t;}else t=ort.pop();
     el[p].push(t);hal='at';acildiBuTur[p]=0;var fr=kaynak==='sol'?ATIK[(p+3)%4]:DESTE,to=p===0?null:oyuncuXY(p);
-    anim.push({t:t,fx:fr[0],fy:fr[1],tx:to?to[0]:null,ty:to?to[1]:null,k:0,gizli:p!==0&&kaynak!=='sol'});if(mac&&mac.hizli())anim=[];if(p===0)yerKoy(t);O.nota(520,.04);
+    anim.push({t:t,fx:fr[0],fy:fr[1],tx:to?to[0]:null,ty:to?to[1]:null,k:0,gizli:(p!==0||izle)&&kaynak!=='sol'});if(mac&&mac.hizli())anim=[];if(p===0)yerKoy(t);O.nota(520,.04);
   }
   function setKoy(p,l,tr){
     l.forEach(function(t){var i=el[p].indexOf(t);el[p].splice(i,1);if(p===0)yerSil(t);if(t===yandan)yandan=null;});
@@ -150,7 +150,7 @@ basla:function(a){
   }
   function sonPencere(){
     var atla=mac&&mac.hizli(),bitti=elNo>=EL;if(atla&&!bitti){sonrakiEl();return;}
-    var s=sonuc,neden=s.k<0?'Ortada taş kalmadı, kimse bitiremedi.':(s.k===0?'Eli bitirdin':AD[s.k]+' eli bitirdi')+[s.elden?', elden':'',s.cift?', çiftten':'',s.okAt?', okey atarak':''].join('')+'.';
+    var s=sonuc,neden=s.k<0?'Ortada taş kalmadı, kimse bitiremedi.':(s.k===0&&!izle?'Eli bitirdin':AD[s.k]+' eli bitirdi')+[s.elden?', elden':'',s.cift?', çiftten':'',s.okAt?', okey atarak':''].join('')+'.';
     var p=O.el('perde',a.kok),q=O.el('sonuc',p,'<h2>'+(elNo>=EL?'Son el bitti':elNo+'. el bitti')+'</h2><p>'+neden+'</p>'),t=O.el('',q);t.style.cssText='display:grid;grid-template-columns:repeat(3,auto);gap:.4rem 2.4rem;justify-content:center;font-size:1.6rem;margin-bottom:1.4rem';
     t.innerHTML='<b style="color:#93a7b8">Oyuncu</b><b style="color:#93a7b8">Bu el</b><b style="color:#93a7b8">Toplam</b>'+AD.map(function(n,i){return '<span style="color:'+PR[i]+';font-weight:bold">'+n+'</span><span>'+(s.sat[i]>0?'+':'')+s.sat[i]+'</span><b>'+CEZ[i]+'</b>';}).join('');
     var d=O.el('',q);
@@ -190,7 +190,7 @@ basla:function(a){
   // Sırası gelen: parmakla biz, listeden başka sınıf (ya da maça dönünce eski hamlelerimiz), hesapla bilgisayar
   function siradaki(ms){
     if(hal==='son')return;if(mac){for(var i=0;i<4&&!insanMi((sira+i)%4);)i++;mac.sonraki=kk((sira+i)%4);}
-    if(sira===0&&!(mac&&mac.hizli()))return;if(!insanMi(sira)){sure(bot,ms);return;}
+    if(sira===0&&!izle&&!(mac&&mac.hizli()))return;if(!insanMi(sira)){sure(bot,ms);return;}
     var p=sira;mac.al(kk(p),function(q){uygula(p,q);},function(geri){geri(botSec(p));});
   }
   // o ortadan çek, s soldan al, r<taş.taş-taş.taş> seri aç/indir, d<...> çift aç/indir, i<taş.set> işle, a<taş> at. Kurala uymayan yok sayılır
@@ -282,7 +282,7 @@ basla:function(a){
     // Deste ve gösterge
     var dn=ort.length;for(var i=0;i<M.min(5,M.ceil(dn/6));i++)tas(DESTE[0]-i*1.5,DESTE[1]-i*2,null,{w:50,h:70,arka:1});
     x.fillStyle='#fff';x.font='bold 17px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='right';x.fillText(dn,DESTE[0]-10,DESTE[1]+40);
-    if(sira===0&&hal==='cek'&&dn){x.strokeStyle='rgba(255,210,90,'+(.5+M.sin(saat*5)*.3)+')';x.lineWidth=3;O.kutu(x,DESTE[0]-12,DESTE[1]-14,74,92,9);x.stroke();}
+    if(sira===0&&!izle&&hal==='cek'&&dn){x.strokeStyle='rgba(255,210,90,'+(.5+M.sin(saat*5)*.3)+')';x.lineWidth=3;O.kutu(x,DESTE[0]-12,DESTE[1]-14,74,92,9);x.stroke();}
     tas(GOS[0],GOS[1],gos,{w:50,h:70});
     // Masadaki setler: sahibine göre renkli alt çizgi
     SETK=[];var mx=156,my=146,TW2=30,TH2=42,sg=12,sat=56;
@@ -294,16 +294,16 @@ basla:function(a){
       else{x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;O.kutu(x,A[0],A[1],TW,TH,7);x.stroke();}
       if(p===0&&sira===0&&hal==='at'){x.strokeStyle='rgba(255,210,90,'+(.45+M.sin(saat*5)*.3)+')';x.lineWidth=3;O.kutu(x,A[0]-8,A[1]-8,TW+16,TH+16,9);x.stroke();}}
     // Istaka
-    for(i=0;i<30;i++){var t=yer[i];if(!t||(tut&&tut.surdu&&tut.t===t))continue;if(anim.some(function(q){return q.t===t;}))continue;var sl=slotXY(i);tas(sl[0],sl[1],t,{isik:t===yandan});}
+    for(i=0;i<30;i++){var t=yer[i];if(!t||(tut&&tut.surdu&&tut.t===t))continue;if(anim.some(function(q){return q.t===t;}))continue;var sl=slotXY(i);tas(sl[0],sl[1],t,{isik:t===yandan&&!izle,arka:izle});}
     anim.forEach(function(q){var e=q.k*q.k*(3-2*q.k),tx=q.tx,ty=q.ty;if(tx===null){var i=yer.indexOf(q.t),s=slotXY(i<0?0:i);tx=s[0];ty=s[1];}tas(q.fx+(tx-q.fx)*e,q.fy+(ty-q.fy)*e-M.sin(q.k*M.PI)*30,q.t,{arka:q.gizli});});
     if(tut&&tut.surdu)tas(tut.x-TW/2,tut.y-TH/2,tut.t,{isik:1});
     // Düğmeler
     DUG=[];function dug(t,X,Y,w,f,ana){DUG.push({x:X,y:Y,w:w,h:42,f:f});x.fillStyle=ana?'#ffb41f':'rgba(10,30,20,.7)';O.kutu(x,X,Y,w,42,10);x.fill();x.fillStyle=ana?'#1a1206':'#fff';x.font='600 18px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='center';x.fillText(t,X+w/2,Y+27);}
-    var by=SY[0]-58;x.fillStyle=sira===0&&hal!=='son'?'#ffd24a':PR[0];x.font='bold 19px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='left';x.fillText('Sen  '+CEZ[0]+(acti[0]?' · açtın'+(acti[0]==='cift'?' (çift)':''):''),SX-18,by-12);
-    if(hal!=='son'){dug('Seri diz',SX,by,118,function(){diz('seri');});dug('Çift diz',SX+126,by,118,function(){diz('cift');});
+    var by=SY[0]-58;x.fillStyle=sira===0&&hal!=='son'?'#ffd24a':PR[0];x.font='bold 19px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='left';x.fillText(AD[0]+'  '+CEZ[0]+(acti[0]?izle?' · açtı':' · açtın'+(acti[0]==='cift'?' (çift)':''):''),SX-18,by-12);
+    if(hal!=='son'&&!izle){dug('Seri diz',SX,by,118,function(){diz('seri');});dug('Çift diz',SX+126,by,118,function(){diz('cift');});
       if(sira===0&&hal==='at'){if(acti[0]!=='cift')dug(acti[0]?'Seri indir':'Seri aç',SX+262,by,130,seriAc,true);if(acti[0]!=='seri')dug(acti[0]?'Çift indir':'Çift aç',SX+400,by,130,ciftAc,!acti[0]);}
       if(!acti[0]){var e=0;gruplar().forEach(function(c){var y=setMi(c,ok);if(y)e+=y.d;});x.fillStyle='rgba(255,255,255,.75)';x.font='600 17px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='left';x.fillText('Dizili setler: '+e,SX+548,by+27);}}
-    var yz=mesaj||(hal==='son'?'':sira===0?(hal==='cek'?'Ortadan çek ya da soldakinin taşını al':'Sağına bir taş at'):'');
+    var yz=mesaj||(hal==='son'?'':sira===0&&!izle?(hal==='cek'?'Ortadan çek ya da soldakinin taşını al':'Sağına bir taş at'):'');
     if(yz){x.font='600 20px Ubuntu,"DejaVu Sans",sans-serif';x.textAlign='center';var w=x.measureText(yz).width+44;x.fillStyle='rgba(8,22,14,.82)';O.kutu(x,W/2-w/2,470,w,40,20);x.fill();x.fillStyle='#fff6e0';x.fillText(yz,W/2,497);}
   });
   yeniEl();

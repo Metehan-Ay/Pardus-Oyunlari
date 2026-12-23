@@ -9,6 +9,7 @@ function yz(n,sabit){if(n<1000)return(n<10&&n%1?n.toFixed(1):Math.floor(n)+'').r
 O.ekle({id:'simit',ad:'Simit Fırını',tur:'hareket',zorYok:true,yenidenYok:true,renk:'#8a4d1f',nasil:'Simide dokun, yapı al, tarif dene, fırını yeni nesillere devret. Sen yokken de yavaşça pişer.',
 ikon:'<circle cx="50" cy="50" r="30" fill="none" stroke="#5f2b0c" stroke-width="27"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c9772b" stroke-width="23"/><circle cx="49" cy="48" r="30" fill="none" stroke="#eaa851" stroke-width="10"/><g stroke="#7a3a12" stroke-width="3" opacity=".6"><path d="M50 8l7 24M79 20L68 43M92 50L68 57M80 80L57 68M50 92l-7-24M21 80l11-23M8 50l24-7M20 20l23 12"/></g><g fill="#fff0c8">'+O.dizi(26,function(i){var A=i*2.4,r=30+8*Math.sin(i*5),X=(50+Math.cos(A)*r).toFixed(1),Y=(50+Math.sin(A)*r).toFixed(1);return '<ellipse cx="'+X+'" cy="'+Y+'" rx="2.6" ry="1.5" transform="rotate('+i*50+' '+X+' '+Y+')"/>';}).join('')+'</g>',
 basla:function(a){
+  a.surer=function(){return false;}; // fırın kendini saklar
   var s=null,yeniS=false;try{s=JSON.parse(O.oku('simit'));}catch(e){}
   if(!E.gecerli(s))s=E.yeni(Date.now());else if(s.omur===undefined)yeniS=true;
   s=E.tamamla(s);
