@@ -22,7 +22,8 @@ var UYANIK=10*60e3;
 /* Eski devir ağacının bedelleri: yeni ağaca geçerken harcanan yıldızlar geri verilir */
 var ESKIAGAC={m1:25,m2:300,m3:3000,m4:3e4,m5:3e5,m6:4e6,g1:5,g2:60,g3:900,g4:2e4,a1:10,a2:120,a3:2500,a4:3e4,t1:8,t2:400,t3:1.2e4,p1:15,p2:250,p3:8000,q1:40,q2:1200,q3:6e4,b1:12,b2:200,b3:5000,u1:30,u2:700,u3:1e5,y1:50,y2:1800,r1:20,r2:500,r3:6000,k1:35};
 /* Yetenek ağacı: ortada bir, yedi dalda on beşer yetenek. n: en çok seviye, v: seviye başına güç, ac: açıklama (toplam değerle) */
-function yz1(v){return(M.round(v*10)/10+'').replace('.',',');}
+// Ekrana yazılan her sayı buradan geçer: en çok iki basamak, sondaki sıfırlar atılır (3 × 0,05 = 0,15000000000000002 görünmesin)
+function yz1(v){return(M.round(v*100+1e-7)/100+'').replace('.',',');}
 function art(m,k){return function(v){return m.replace('#','%'+yz1(v*(k||100)));};}
 function kat(m){return function(v){return m.replace('#',yz1(v));};}
 // Yetenek: [kimlik, ad, en çok seviye, seviye başına değer, açıklama, bağlı olduğu sıra, varsa kendi ilk bedeli ve artış katı]. Yedinci ve on beşinci, tek seviyelik büyük güçtür. Bedel sıraya bağlıdır.
@@ -31,7 +32,7 @@ var DAL=[
   ['u1','Kalabalık mahalle',5,.004,art('Sahip olduğun her yapı türü bütün üretimi # artırır')],
   ['u2','Eski dostlar',5,.012,art('İlk 10 yapı, sahip olduğun her tür için # çok üretir'),0],
   ['u3','Kardeş dükkânlar',5,.05,art('Yapılar, yandaki iki komşunun her 100 adedi için # çok üretir'),0],
-  ['u4','Çifte kavrulmuş',5,.03,function(v){return 'Adet eşiği geçen yapı 2 yerine '+(2+v).toFixed(2).replace('.',',')+' kat hızlanır';},1],
+  ['u4','Çifte kavrulmuş',5,.03,function(v){return 'Adet eşiği geçen yapı 2 yerine '+yz1(2+v)+' kat hızlanır';},1],
   ['u5','Nöbet değişimi',5,1,function(v){return 'On dakikada bir bütün fırın 1 dakika '+(1+v)+' kat çalışır';},2],
   ['u6','Uğurlu yedi',4,.5,art('Adedi 7 ile biten yapılar # çok üretir'),3],
   ['u7','Fırının ruhu',1,.5,art('Durmadan dokundukça bütün üretim de hızlanır, en çok #'),5],
@@ -105,7 +106,7 @@ var DAL=[
   ['pd','Açılış hediyesi',5,1,kat('Her geliştirme # dakikalık üretim hediye eder'),7],
   ['pc','Boya badana',5,.05,art('Yapı seviyeleri # ucuzlar'),8],
   ['pe','Kalabalık çarşı',5,.02,art('Sahip olduğun her 1000 yapı bütün üretimi # artırır'),9],
-  ['pf','Vinç yağı',4,.05,function(v){return 'Her dokunuş süren inşaatı '+(v+'').replace('.',',')+' saniye kısaltır';},4],
+  ['pf','Vinç yağı',4,.05,function(v){return 'Her dokunuş süren inşaatı '+yz1(v)+' saniye kısaltır';},4],
   ['pg','Vitrin ışığı',5,.004,art('Her efsane simit üretimi # daha artırır'),10],
   ['ph','Kapalıçarşı',1,.1,art('Onlu alımlarda yapılar # daha ucuz'),13]]},
  {ad:'Mutfak',r:'#ff9ae0',l:[
@@ -117,7 +118,7 @@ var DAL=[
   ['r4','Kalabalık defter',2,1,kat('Her gün # sipariş daha gelir'),4],
   ['r3','İkinci tezgâh',1,1,function(){return 'Aynı anda iki tarif denenir';},3],
   ['ma','Veresiye un',5,.08,art('Tariflerin bedeli # azalır'),0],
-  ['mb','Karıştıran eller',4,.05,function(v){return 'Her dokunuş pişen tarifi '+(v+'').replace('.',',')+' saniye kısaltır';},7],
+  ['mb','Karıştıran eller',4,.05,function(v){return 'Her dokunuş pişen tarifi '+yz1(v)+' saniye kısaltır';},7],
   ['mc','Kısa liste',5,.06,art('Günlük siparişlerin hedefi # azalır'),7],
   ['md','Usta bileği',5,.004,art('Her dokunuş tarifi # daha güçlü olur'),8],
   ['mf','Mühür mumu',5,20,kat('Mühür kazanınca # dakikalık üretim gelir'),9],
