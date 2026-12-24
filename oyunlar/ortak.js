@@ -27,7 +27,7 @@ O.RENK={kirmizi:'#e8503f',amber:'#ffb41f',mavi:'#3d9be0',yesil:'#3fbf7f',mor:'#9
    Yarışa sayılan kayıtların sonuna görünmeyen bir mühür (64 boşluk/sekme) eklenir; JSON ve sayı okuyan her şey bunu yok sayar, eski sürüm de okur.
    Dışarıdan değiştirilen kaydın mührü tutmaz, yerine son sağlam yedek gelir. Yedek yoksa kayıt olduğu gibi kabul edilir: ilerleme hiçbir durumda silinmez.
    Mühürsüz kayıt yalnız ilk geçişte ya da eski sürüme dönülmüşse kabul edilir */
-var DENEME=window.PARDUS_DENEME|0,KORU=/^(simit|savunma\.(yildiz|dalga)|liste\..+|bitirme\..+|ag\.sira)$/,yedT={};
+var DENEME=window.PARDUS_DENEME|0,KORU=/^(simit|savunma\.(yildiz|dalga)|liste\..+|bitirme\..+|ag\.sira|basari)$/,yedT={};
 function ham(k){try{return localStorage.getItem('pardusoyun.'+k);}catch(e){return null;}}
 function koyHam(k,v){try{localStorage.setItem('pardusoyun.'+k,v);return true;}catch(e){return false;}}
 function muhur(k,v){
@@ -140,6 +140,8 @@ O.nota=function(f,sure,gec,tip){
     g.gain.exponentialRampToValueAtTime(.001,t+sure);o.connect(g);g.connect(ses.destination);o.start(t);o.stop(t+sure);
   }catch(e){}
 };
+// Kendi seslerini kuran gösteriler için: ses kapalıysa null
+O.sesci=function(){return O.sus||!sesli||!ses||ses.state!=='running'?null:ses;};
 // Kısa hışırtı: patlama, vuruş, kart sesi
 O.gurultu=function(sure,f,guc){
   if(O.sus||!sesli||!ses||ses.state!=='running')return;
@@ -348,6 +350,15 @@ function deger(k,p){
 // Puanı olmayan oyunlarda liste, kişinin o zorluğu kaç kez bitirdiğini tutar
 var SAYILAN={mayin:1,sudoku:1,park:1};
 function sayilan(k){return SAYILAN[String(k).split('.')[0]];}
+/* Oyun başına başarı sayacı (kilitli unvanlar için): w kazanma, z zor seviyede kazanma, e en yüksek, d en düşük sonuç.
+   Okurken eski rekor ve bitirme listeleri de sayılır, sayaçtan önceki emek boşa gitmez */
+function basariYaz(id,f){var v={};try{v=JSON.parse(oku('basari'))||{};}catch(e){}var q=v[id]=v[id]||{},o=JSON.stringify(q);f(q);if(JSON.stringify(q)!==o)yaz('basari',JSON.stringify(v));}
+O.basari=function(id){
+  var q={},r={w:0,z:0,e:0,d:Infinity},i,b,k;try{q=(JSON.parse(oku('basari'))||{})[id]||{};}catch(e){}
+  r.w=+q.w||0;r.z=+q.z||0;r.e=+q.e||0;if(q.d!==undefined)r.d=+q.d;
+  for(i=0;i<3;i++){O.rekorlar(id+'.'+i).forEach(function(p){r.e=Math.max(r.e,p.p);r.d=Math.min(r.d,p.p);if(i===2)r.zl=1;});b={};try{b=JSON.parse(oku('bitirme.'+id+'.'+i))||{};}catch(e){}var n=0;for(k in b)n+=+b[k]||0;r.b=(r.b||0)+n;if(i===2)r.bz=n;}
+  r.w=Math.max(r.w,r.b);r.z=Math.max(r.z,r.bz);return r;
+};
 function bitirmeEkle(k,ad){
   var v={},n,t;try{v=JSON.parse(oku('bitirme.'+k))||{};}catch(e){}n=+v[ad]||0;
   if(ortak())O.ag.liste(k).forEach(function(q){if(q.a===ad&&q.s===O.ag.sinif())n=Math.max(n,q.p);});
@@ -529,7 +540,7 @@ function Api(o,z,iki,durum,mac){
   // Puan hemen yazılmaz; a.bitti isim sorar, Atla denirse kaydedilmez
   var rek=null;
   a.rekor=function(puan,kucukIyi,anahtar){
-    var k=anahtar||o.id+'.'+z,l=O.rekorlar(k),n,g=99;puan=+puan;
+    var k=anahtar||o.id+'.'+z,l=O.rekorlar(k),n,g=99;puan=+puan;if(!anahtar&&isFinite(puan)&&!(mac&&mac.izle))basariYaz(o.id,function(q){if(!(q.e>=puan))q.e=puan;if(!(q.d<=puan))q.d=puan;});
     function yer(l){var n=0;while(n<l.length&&(kucukIyi?l[n].p<=puan:l[n].p>=puan))n++;return n;}
     n=yer(l);if(ortak()){l=O.ag.liste(k);g=yer(l);}
     rek={k:k,p:puan,n:n,g:g,y:!!kucukIyi,girer:!!(kucukIyi||puan>0)};
@@ -624,8 +635,9 @@ function Api(o,z,iki,durum,mac){
   };
   if(mac)['patla','parcala','halka','ucan','cizgi','salla'].forEach(function(n){var f=a[n];a[n]=function(){if(!mac.hizli())f.apply(a,arguments);};}); // eski hamleler hızla oynanırken efekt çıkmaz
   a.bittiMi=function(){return bittiMi;};
+  a.kazandi=function(){if(mac?mac.izle:a.iki)return;basariYaz(o.id,function(q){q.w=(q.w||0)+1;if(z===2)q.z=(q.z||0)+1;});};
   a.bitti=function(baslik,alt,iyi,bekle,ek){ // ek: Menü yerine konan düğmeler, [[yazı,işlev]]
-    if(bittiMi)return;bittiMi=true;if(iyi&&SAYILAN[o.id])rek={k:o.id+'.'+z,say:true,girer:true};if(mac&&mac.izle){baslik=mac.sonuc();iyi=true;ek=null;}
+    if(bittiMi)return;bittiMi=true;if(iyi&&SAYILAN[o.id])rek={k:o.id+'.'+z,say:true,girer:true};if(iyi&&!/^Berabere/.test(baslik))a.kazandi();if(mac&&mac.izle){baslik=mac.sonuc();iyi=true;ek=null;}
     O.ses(iyi?'kazan':'bitti');
     // Beklemeli açılır ki hızlı dokunuşlar yanlışlıkla düğmeye denk gelmesin.
     a.sure(function(){if(rek&&rek.girer)isimSor(rek,sonuc);else sonuc();},bekle||900);

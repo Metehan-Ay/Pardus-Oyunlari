@@ -361,7 +361,7 @@ basla:function(a){
   function bitir(s){
     terfiKapat();bitis=s;on=null;sec=-1;hed=[];oklar=[];kaydet();var iyi=cift()||s.k<0||s.k===ben||!!a.mac&&a.mac.izle,ek_='';
     if(a.mac)a.mac.son(s.k);if(oz||a.mac);else if(!a.iki&&!yardim){var so=s.k<0?.5:s.k===ben?1:0,f=Math.round((mac<10?40:24)*(so-1/(1+Math.pow(10,(elo-benim)/400))));benim=Math.max(100,benim+f);mac++;O.yaz('satranc.benim',benim);O.yaz('satranc.mac',mac);ek_='<br>Elon: '+benim+' ('+(f<0?'−':'+')+Math.abs(f)+')';}else if(!a.iki)ek_='<br>Yardım aldığın için Elo değişmedi.';
-    ciz();dugmeler();panelYaz();O.ses(iyi?'kazan':'bitti');if(s.k>=0&&iyi)a.kutla();
+    if(s.k>=0&&!cift()&&s.k===ben)a.kazandi();ciz();dugmeler();panelYaz();O.ses(iyi?'kazan':'bitti');if(s.k>=0&&iyi)a.kutla();
     a.sure(function(){pencere(s.k<0?'Berabere!':cift()?['Beyaz','Siyah'][s.k]+' kazandı!':s.k===ben?'Kazandın!':a.mac?a.mac.ad[s.k]+' kazandı':'Bilgisayar kazandı',s.m+ek_,a.mac&&a.mac.izle?[['Menü',O.menu]]:a.mac?[['Rövanş',function(){a.mac.rovans();}],['Maçı analiz et',analiz],['Menü',O.menu]]:oz?[['Baştan oyna',function(){baslat();}],['Masaya dön',masa],['Tahtaya bak',function(){}]]:[['Maçı analiz et',analiz],['Yeni maç',giris],['Tahtaya bak',function(){}]]);},1200);
   }
 

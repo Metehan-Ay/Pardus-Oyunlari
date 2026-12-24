@@ -135,7 +135,7 @@ O.simitSlot=function(a,saniye){
   }
   function kutuY(X,Y,w,h,r){O.kutu(x,X,Y,w,h,r);x.stroke();}
   (function kare(z){
-    if(!document.body.contains(c))return;var d=son?Math.min((z-son)/1000,.06):0;son=z||0;t+=d;if(t>=T.son){c.remove();return;}
+    if(!document.body.contains(c)){O.simitKutla.son=0;return;}var d=son?Math.min((z-son)/1000,.06):0;son=z||0;t+=d;if(t>=T.son){c.remove();return;}
     while(dd<ADIM.length&&t>=ADIM[dd][0])ADIM[dd++][1]();
     ciz(d);requestAnimationFrame(kare);
   })(0);

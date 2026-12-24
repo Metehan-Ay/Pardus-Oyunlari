@@ -25,7 +25,7 @@ var ESKIAGAC={m1:25,m2:300,m3:3000,m4:3e4,m5:3e5,m6:4e6,g1:5,g2:60,g3:900,g4:2e4
 function yz1(v){return(M.round(v*10)/10+'').replace('.',',');}
 function art(m,k){return function(v){return m.replace('#','%'+yz1(v*(k||100)));};}
 function kat(m){return function(v){return m.replace('#',yz1(v));};}
-// Yetenek: [kimlik, ad, en çok seviye, seviye başına değer, açıklama, bağlı olduğu sıra]. Yedinci ve on beşinci, tek seviyelik büyük güçtür. Bedel sıraya bağlıdır.
+// Yetenek: [kimlik, ad, en çok seviye, seviye başına değer, açıklama, bağlı olduğu sıra, varsa kendi ilk bedeli ve artış katı]. Yedinci ve on beşinci, tek seviyelik büyük güçtür. Bedel sıraya bağlıdır.
 var DAL=[
  {ad:'Fırın',r:'#ff9a3c',l:[
   ['u1','Kalabalık mahalle',5,.004,art('Sahip olduğun her yapı türü bütün üretimi # artırır')],
@@ -52,7 +52,8 @@ var DAL=[
   ['kg','Zincirleme',5,.1,art('Kritikten sonraki dokunuş # ihtimalle yine kritik olur'),4],
   ['d4','Bin el',1,1,function(){return 'Fırın kızışınca hayalet eller seninle birlikte dokunur';},3],
   ['la','Güçlü bilek',5,.1,art('Dokunuş # güçlenir'),0],
-  ['lb','Sıcak eller',5,.08,art('Fırın # çabuk kızışır'),7],
+  // Kızışma iki kat dokunuş ister; bu yetenek dolunca eski hızına (0,021) döner. Bedeli kendine özgü: ilk devirde açılır, oyunun ortasında dolar.
+  ['lb','Sıcak eller',5,.2,art('Fırının kızışma hızı # artar'),7,6,2.3],
   ['lc','Uzun nefes',4,.15,art('Isınan fırın # yavaş soğur'),7],
   ['ld','Harlı ateş',5,.1,art('Kızgın fırında dokunuş # çok kazandırır'),8],
   ['lf','Hız tutkusu',5,.4,art('Hızlı seri ödülü # artar'),9],
@@ -141,7 +142,7 @@ var DAL=[
   ['wh','Soyağacı',1,.01,function(){return 'Her yıldız susam üretimi %5 yerine %6 artırır';},13]]}];
 var YBED=[1,4,20,150,1500,1.5e4,2e5,3,15,60,500,4000,2e4,4e4,6e5],YBUY=[1.5,1.6,1.7,1.8,1.9,2,2.2,1.5,1.6,1.7,1.8,1.9,1.9,2,2];
 var AGAC=[{id:'mr',ad:'Ana maya',ac:art('Aldığın her yetenek seviyesi üretimi # artırır'),n:5,v:.002,f:1,b:2,dal:-1,s:0}];
-DAL.forEach(function(d,i){d.l.forEach(function(q,j){AGAC.push({id:q[0],ad:q[1],n:q[2],v:q[3],ac:q[4],f:YBED[j],b:YBUY[j],dal:i,s:j+1,on:j?d.l[q[5]][0]:'mr'});});});
+DAL.forEach(function(d,i){d.l.forEach(function(q,j){AGAC.push({id:q[0],ad:q[1],n:q[2],v:q[3],ac:q[4],f:q[6]||YBED[j],b:q[7]||YBUY[j],dal:i,s:j+1,on:j?d.l[q[5]][0]:'mr'});});});
 var AG={};AGAC.forEach(function(q){AG[q.id]=q;});
 var TARIF=['Sokak simidi','Ankara simidi','İzmir gevreği','Pekmezli simit','Çıtır simit','Kaşarlı simit','Zeytinli simit','Sucuklu simit','Tereyağlı simit','Ayçekirdekli simit','Haşhaşlı simit','Çörek otlu simit','Kandil simidi','Tahinli çörek','Peynirli açma','Zeytinli açma','Patatesli poğaça','Dereotlu poğaça','Cevizli çörek','Mahlepli çörek','Tam buğday simidi','Çavdar simidi','Mısır unlu simit','Siyez simidi','Yulaflı simit','Pastırmalı simit','Acılı simit','Kekikli simit','Biberiyeli simit','Domatesli simit','Sarımsaklı simit','Ballı simit','Tarçınlı simit','Fındıklı simit','Antep fıstıklı simit','Çikolatalı simit','Kahveli simit','Portakallı simit','Vanilyalı simit','Karamelli simit','Çift kavrulmuş simit','Odun ateşi simidi','Taş devri simidi','Saray simidi','Kervan simidi','İpek Yolu simidi','Boğaz simidi','Kutup simidi','Çöl simidi','Volkan simidi','Bulut simidi','Ay simidi','Mars simidi','Yerçekimsiz simit','Işık hızında simit','Antimadde simidi','Kuantum simidi','Zamansız simit','Paralel simit','Kusursuz simit'];
 var HEDEF=['Altın','Yakut','Zümrüt','Safir','Ametist','Ay Taşı','Kehribar','Buz','Ateş','Gece','Elmas','Meteor','Kuyruklu Yıldız','Galaksi','Nova','Mercan','Safran','Obsidyen','Opal','Aurora','Bulutsu','Pulsar','Kuasar','Süpernova','Gök Kuşağı','Zaman','Ejderha','Anka','Evren','Sonsuz'].map(function(a){return{ad:a+' Simit',f:0};});

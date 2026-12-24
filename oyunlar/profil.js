@@ -12,7 +12,39 @@ var UNVAN=['Kapışmaya hazır','Fırının ustaları','Kalenin bekçileri','Rek
  'Kantin komşuları','Pencere kenarı','Beklenmedik hamle','Ders arası efsanesi','Dikkatli eller','Stratejinin sınıfı','Zirveye oynayanlar','Kolay lokma değil','Takım işi','Soğukkanlılar','Tahtanın sahipleri','Hamlesi belli olmaz','Son dakika golcüleri','Az laf çok hamle','Sıra dışı sınıf','Hedefi büyük olanlar',
  'Yenildik ama güzel yenildik','Zil çaldı, kurtuldunuz','Hile değil yetenek','Tesadüfen birinci','Rakibi ağlatanlar','Kaybedince lag vardı','Simit için her şeyi yaparız','Hocam beş dakika daha','Uyuyan devler, hâlâ uyuyor','Klavye değil parmak delikanlısı','Bizi okul yönetimi bile tanıyor','Şans eseri buradayız','Rakibe peçete lazım mı?','Bir tek dersi geçemedik','Kazanınca biz, kaybedince tahta','Korkma, acıtmayız',
  'Kantin borcu sonsuz','Ödev mi, o ne?','Sınav yoksa biz varız','Elimiz kaydı, kazandık','Dokunmatik kabadayılar','Tebeşir tozu mafyası','Son sıranın son umudu','Yoklamada yok, oyunda var','Teneffüse sığmayanlar','Gözlüğü sil de gel','Simit bitti, sabır bitti','Rakip bulamıyoruz','Kopya değil, ilham','Beş karış surat ekibi','Taktik yok, bam güm','Kaybetmeyi unutanlar',
- 'Çırağı kovduk','Fırına kedi girdi','Kuleleri de kendi diker','Martıyla ortak','Bugün de çok iyiyiz','Mütevazıyız ama en iyisiyiz','Anneme söylerim','Yedi kere yandık','Patlamış mısır getirin','Bizimle oynama, üzülürsün','Pardon, orası bizim yer','Sessiz olun, kazanıyoruz','Rövanş isteyen kuyruğa','Tahta bozuk değil, biz iyiyiz','Müdür de bizi tutuyor','Ağlamak serbest']; // sıra değişmez, sona eklenir; sayfa başına 16
+ 'Çırağı kovduk','Fırına kedi girdi','Kuleleri de kendi diker','Martıyla ortak','Bugün de çok iyiyiz','Mütevazıyız ama en iyisiyiz','Anneme söylerim','Yedi kere yandık','Patlamış mısır getirin','Bizimle oynama, üzülürsün','Pardon, orası bizim yer','Sessiz olun, kazanıyoruz','Rövanş isteyen kuyruğa','Tahta bozuk değil, biz iyiyiz','Müdür de bizi tutuyor','Ağlamak serbest']; // sıra değişmez, sona eklenir
+// Listeden kalkan unvanlar: numaraları durur ki seçmiş olan sınıfın unvanı değişmesin
+var KALKAN=['Kantin komşuları','Pencere kenarı','Beklenmedik hamle','Dikkatli eller','Stratejinin sınıfı','Zirveye oynayanlar','Kolay lokma değil','Takım işi','Soğukkanlılar','Hamlesi belli olmaz','Az laf çok hamle','Sıra dışı sınıf','Hedefi büyük olanlar','Rakip bulamıyoruz','Bugün de çok iyiyiz','Şans eseri buradayız'];
+/* Kilitli unvanlar, numaraları 96'dan başlar: [unvan, oyun, tür, sayı, koşul]. Sıra değişmez, sona eklenir.
+   w kazanma, z zor seviyede kazanma, r zor seviyede bitirme (eski rekorlar da sayılır), e en az bu sonuç, d en çok bu sonuç; s simit kaydı, k kule kaydı */
+var KILIT=[
+ ['Fırını çocuklara bıraktık','simit','s',function(s){return s.dev>=3;},'Fırını 3 kez devret'],['Parmak izimiz simitte kaldı','simit','s',function(s){return s.dok>=25e3;},'Simide 25.000 kez dokun'],
+ ['Vitrin dolu, cep boş','simit','s',function(s){return s.hed>=10;},'10 efsane simit pişir'],['Yedi, yedi, yedi, doydu','simit','s',function(s){return s.yedi>=1;},'777’yi gör'],
+ ['Kapı hep açık, çay hep taze','simit','s',function(s){return s.olay&&s.olay.n>=50;},'50 ziyaretçi ağırla'],['Kurabiyeyi biz yemedik','simit','s',function(s){return s.sy&&s.sy.ku>=500;},'500 kurabiye yakala'],
+ ['Başarıya doymayanlar','simit','s',function(s){return s.bsn>=150;},'150 başarım topla'],['Milyonda bir','simit','s',function(s){return s.bing>=1;},'Gizli'],
+ ['Kaleyi biz kiraladık','savunma','k',20,'20 yıldız kazan'],['Düşman yolu şaşırdı','savunma','k',100,'100 yıldız kazan'],['Surların muhtarı','savunma','k',220,'220 yıldız kazan'],['Diyarın tapusu bizde','savunma','k',360,'360 yıldız kazan'],
+ ['Dalga mı geçiyorsun','savunma','l',100,'100 dalgaya dayan'],['Bin dalgaya bir çay','savunma','l',1000,'1.000 dalgaya dayan'],
+ ['Kasayı taşırmadan taşıdık','meyve','e',1500,'1.500 puan yap'],['Bıçak sırtında','bicak','z',1,'Zor seviyede 8. hedefi geç'],['Şemsiyesiz çıkmışlar','toptugla','z',1,'Zor seviyede 20. tura ulaş'],['Ehliyeti dün aldık','araba','e',1000,'1.000 puan yap'],
+ ['Uzayda park yeri bulduk','uzay','z',1,'Zor seviyede 6. dalgaya ulaş'],['Istakayı ters tutanlar','bilardo','w',3,'3 kez kazan'],['Yel değirmenine rağmen','golf','d',-1,'Parın altında bitir'],['Tankı vitesten attık','tank','w',5,'5 kez kazan'],
+ ['Kaleci hâlâ uçuyor','penalti','w',5,'5 kez kazan'],['Elma yerinde, ok yok','okcu','w',5,'5 kez kazan'],['Altın çıktı, sırt gitti','madenci','z',1,'Zor seviyede 4. bölüme ulaş'],['Parsın nefesi kesildi','pars','e',1000,'1.000 puan yap'],
+ ['Sağa sola bakmadan','karsiya','e',15,'15 geçiş yap'],['Usta, duvar gitti','tugla','e',2500,'2.500 puan yap'],['Uzun çubuk gelmedi','blok','e',5000,'5.000 puan yap'],['Kuyruğuna basma','yilan','e',40,'40 puan yap'],
+ ['Kanadı kırık şampiyon','kus','e',40,'40 puan yap'],['Müteahhit biziz','kule','e',25,'25 kat çık'],['Şahı kahveye yolladık','satranc','w',3,'3 kez kazan'],['Damadan dama sıçradık','dama','w',5,'5 kez kazan'],
+ ['Zarı üfledik, oldu','tavla','w',3,'3 kez kazan'],['Taşı topladık, kuyuyu doldurduk','mangala','w',5,'5 kez kazan'],['Birader kızdı, biz güldük','kizma','w',3,'3 kez kazan'],['Dördü bir arada','dortlu','w',5,'5 kez kazan'],
+ ['Taraf değiştirttik','reversi','w',5,'5 kez kazan'],['Son çizgiyi biz çektik','noktakutu','w',5,'5 kez kazan'],['X’i bulan sınıf','xox','w',10,'10 kez kazan'],['Vale kimde? Bizde','pisti','w',5,'5 kez kazan'],
+ ['Okey bizde, belli etmeyin','okey','w',3,'3 kez kazan'],['Tek başına kalabalık','solitaire','r',1,'Zor seviyede aç'],['Firavun bizi aradı','piramit','r',1,'Zor seviyede piramidi aç'],
+ ['Kapı açıkmış meğer','kacis','w',1,'Bütün odalardan kaç'],['Kelimeler kifayetsiz','kelime','z',5,'Zor seviyede 5 kelime bil'],['Gözden kaçmaz','kelimeavi','r',1,'Zor seviyede hepsini bul'],['Hocam ben biliyorum','bilgi','e',25,'25 soruyu doğru bil'],
+ ['El freni çekikmiş','park','r',5,'Zor seviyede 5 kez çık'],['Kuyumcu amcayı üzdük','mucevher','z',1,'Zor seviyede hedefe ulaş'],['Kimyadan kalmadık','tup','r',1,'Zor seviyede bitir'],['Tesisatçı lazım mı?','boru','r',1,'Zor seviyede bitir'],
+ ['Çıkışta buluşalım','labirent','r',1,'Zor seviyede çıkışı bul'],['Dokuza kadar sayabiliyoruz','sudoku','r',3,'Zor seviyede 3 kez çöz'],['Piksel piksel sabır','resim','z',3,'Zor seviyede 3 resim tamamla'],['Bastık ama patlamadı','mayin','r',3,'Zor seviyede 3 kez temizle'],
+ ['İkiye iki daha, ne yapar?','2048','z',1,'Zor seviyede hedefe ulaş'],['Az önce buradaydı','hafiza','r',1,'Zor seviyede bitir'],['Kırmızı, mavi, neydi o?','renksirasi','e',12,'12 tur doğru yap'],['Boşluk bırakmayız','kaydirma','r',1,'Zor seviyede bitir'],
+ ['Boya kokusu geçmedi','renkseli','z',1,'Zor seviyede bitir'],['Faturayı düşürdük','isik','r',1,'Zor seviyede bitir'],['Patlat gitsin','patlat','z',1,'Zor seviyede en çok 5 blok bırak']];
+function unvan(n){return n<UNVAN.length?UNVAN[n]:KILIT[n-UNVAN.length][0];}
+function acikMi(){
+  var s=null,y=null,yl=0,H={};try{s=JSON.parse(O.oku('simit'));}catch(e){}try{y=JSON.parse(O.oku('savunma.yildiz'));}catch(e){}
+  for(var n in y||{})if(Array.isArray(y[n]))y[n].forEach(function(v){yl+=+v||0;});
+  return function(q){
+    if(q[2]==='s')return !!s&&!!q[3](s);if(q[2]==='k')return yl>=q[3];if(q[2]==='l')return(+O.oku('savunma.dalga')||0)>=q[3];
+    var b=H[q[1]]=H[q[1]]||O.basari(q[1]);return q[2]==='w'?b.w>=q[3]:q[2]==='z'?b.z>=q[3]:q[2]==='r'?Math.max(b.z,b.zl||0)>=q[3]:q[2]==='e'?b.e>=q[3]:b.d<=q[3];};
+}
 var IK={
  simit:'<circle cx="50" cy="50" r="27" fill="none" stroke="#b9691c" stroke-width="21"/><circle cx="50" cy="48" r="27" fill="none" stroke="#e39a3c" stroke-width="15"/><path d="M29 32l6 5M50 18v7M70 31l-5 5M78 52h-7M66 70l-4-5M36 71l4-6M21 52h7" stroke="#fff3d0" stroke-width="4.500" stroke-linecap="round"/>',
  yildiz:'<path d="M50 12l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="#ffc83a" stroke="#a86a10" stroke-width="4" stroke-linejoin="round"/>',
@@ -34,7 +66,7 @@ function oyun(id){return O.oyunlar.filter(function(o){return o.id===id;})[0];}
 function resim(n){if(!n)return '';if(n<20)return IK[SIM[n-1]]||'';var o=oyun(OYUN[n-20]);return o?'<rect x="2" y="2" width="96" height="96" rx="20" fill="'+o.renk+'"/>'+o.ikon:'';}
 
 /* ---- Görünüş: r renk, d desen, m resim, c çerçeve, u unvan; vitrin: say sayılar, kut kutular, giz gizlenen başarılar ---- */
-var ALAN=[['r',RENK.length],['d',DESEN.length],['m',20+OYUN.length],['c',CER.length],['u',UNVAN.length]];
+var ALAN=[['r',RENK.length],['d',DESEN.length],['m',20+OYUN.length],['c',CER.length],['u',UNVAN.length+KILIT.length]];
 // Vitrin, eskiden takma adın durduğu on harflik alana yazılır (32'lik): beş sayı 4'er, üç kutu 3'er bit, üstünde gizlenen başarılar. Harf içermez, eski sürüm bunu ad sanmaz
 var HRF='0123456789!#$%&()*+,-./:;<=>?@[]';
 function vkodla(v){var t=0,i,y='';for(i=20;i>=0;i--)t=t*2+(v.giz.indexOf(i)>=0?1:0);for(i=2;i>=0;i--)t=t*8+(v.kut[i]===undefined?7:v.kut[i]);for(i=4;i>=0;i--)t=t*16+(v.say[i]===undefined?15:v.say[i]);for(i=0;i<10;i++){y+=HRF[t%32];t=M.floor(t/32);}return y;}
@@ -45,7 +77,7 @@ function vcoz(v,a){
   if(s.length)v.say=s;if(k.length)v.kut=k;if(g.length<ROZ.length)v.giz=g;return v;
 }
 function kodla(v){var t=0;for(var i=4;i>=0;i--)t=t*100+v[ALAN[i][0]];return t;}
-function coz(p,a){var v={};p=M.floor(+p||0);if(!(p>=0&&p<1e10))p=0;ALAN.forEach(function(q){var n=p%100;p=M.floor(p/100);v[q[0]]=n<q[1]?n:0;});return vcoz(v,a);}
+function coz(p,a){var v={};p=M.floor(+p||0);if(!(p>=0&&p<1e11))p=0;ALAN.forEach(function(q,i){var n=i<4?p%100:p;p=M.floor(p/100);v[q[0]]=n<q[1]?n:0;});return vcoz(v,a);}
 function gor(s){var q=AG.profil(s);if(q)return coz(q.p,q.a);var h=0;for(var i=0;i<s.length;i++)h=h*7+s.charCodeAt(i);var B={'11-E':0,'11-B':1,'11-F':2};return coz(B[s]===undefined?h%RENK.length:B[s],'');}
 function foto(k){var f=O.oku('profil.'+(k||'foto'));return f&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f)?f:'';}
 var KAL='M50 9l36 10.500v33.500c0 24.500-17.500 41-36 51.500C31.500 94 14 77.500 14 53V19.500z';
@@ -91,7 +123,7 @@ function pencere(s,geri){
     var B=bilgi(),q=B.b[s]||B.b[s=AG.sinif()],v=gor(s),biz=s===AG.sinif(),l=Object.keys(B.b).sort(function(x,y){return x.length-y.length||(x<y?-1:1);}),ar=biz?foto('ark'):AG.ark(s);k.innerHTML='';
     k.className='sonuc profil'+(ar?' arkali':'');k.style.backgroundImage=ar?'linear-gradient(rgba(8,14,20,.25),rgba(8,14,20,.5)),url('+ar+')':'';
     function yer(a){if(!q[a])return 0;return 1+l.filter(function(z){return B.b[z][a]>q[a];}).length;}
-    var u=O.el('pust',k,'<div class="bant"></div><div class="arma">'+arma(s,v)+'</div><div class="padi"><h2>'+s+(biz?'<small>Bizim sınıf</small>':'')+'</h2><em>'+UNVAN[v.u]+'</em><div class="psira">'+[['Simit Fırını','sim'],['Kule Savunma','kul'],['Rekorlar','rek']].map(function(r){var n=yer(r[1]);return '<span class="'+(n===1?'bir':'')+'">'+r[0]+'<b>'+(n?n+'.':'–')+'</b></span>';}).join('')+'</div></div>');
+    var u=O.el('pust',k,'<div class="bant"></div><div class="arma">'+arma(s,v)+'</div><div class="padi"><h2>'+s+(biz?'<small>Bizim sınıf</small>':'')+'</h2><em>'+unvan(v.u)+'</em><div class="psira">'+[['Simit Fırını','sim'],['Kule Savunma','kul'],['Rekorlar','rek']].map(function(r){var n=yer(r[1]);return '<span class="'+(n===1?'bir':'')+'">'+r[0]+'<b>'+(n?n+'.':'–')+'</b></span>';}).join('')+'</div></div>');
     u.style.background='linear-gradient(120deg,'+RENK[v.r][0]+','+RENK[v.r][1]+')';if(biz)dg(u,'Düzenle',function(){duzenle(function(){if(ciz()===false)pencere(s,geri);});},'pduz');var cn=O.mac.canli(s);cnl=anahtar();if(cn)dg(u,'<i class="recnok"></i><span>'+cn.ad+' maçını izle<small>'+cn.kim.join(' – ')+'</small></span>',function(){p.remove();O.mac.izle(cn.id,s);},'pizle');
     O.el('pstat',k,v.say.map(function(n){return '<div>'+O.svg(IK[SAY[n][0]])+'<span><b>'+SAY[n][2](q,s)+'</b><small>'+SAY[n][1]+'</small></span></div>';}).join(''));
     var g=O.el('pgov',k),KUR=[
@@ -127,9 +159,9 @@ function pencere(s,geri){
 
 /* ---- Düzenleme ---- */
 function duzenle(bitti){
-  var s=AG.sinif(),v=gor(s),f=foto(),ar=foto('ark'),us=M.floor(v.u/16),sek='Renk',p=O.el('perde ek',document.getElementById('sahne')),k=O.el('sonuc pduzen',p),so=O.el('psol',k),sa=O.el('psag',k),ka=O.el('psek',sa),ic=O.el('pic',sa),d=O.el('palt2',sa),on=null;
+  var s=AG.sinif(),v=gor(s),f=foto(),ar=foto('ark'),ac=acikMi(),UL=UNVAN.map(function(q,i){return i;}).filter(function(i){return KALKAN.indexOf(UNVAN[i])<0;}).concat(KILIT.map(function(q,i){return UNVAN.length+i;})),us=M.max(0,M.floor(UL.indexOf(v.u)/16)),sek='Renk',p=O.el('perde ek',document.getElementById('sahne')),k=O.el('sonuc pduzen',p),so=O.el('psol',k),sa=O.el('psag',k),ka=O.el('psek',sa),ic=O.el('pic',sa),d=O.el('palt2',sa),on=null;
   function dg(a,ad,fn,c){var e=O.el('dugme '+(c||''),a,ad);O.dokun(e,function(){O.ses('tik');fn();});return e;}
-  function sol(){so.style.background=ar?'linear-gradient(rgba(8,14,20,.2),rgba(8,14,20,.45)),url('+ar+') 50% 50%/cover':'linear-gradient(170deg,'+RENK[v.r][0]+','+RENK[v.r][1]+')';so.innerHTML='<div class="bant"></div><div class="arma">'+arma(s,v,f)+'</div><h2>'+s+'</h2><em>'+UNVAN[v.u]+'</em>';}
+  function sol(){so.style.background=ar?'linear-gradient(rgba(8,14,20,.2),rgba(8,14,20,.45)),url('+ar+') 50% 50%/cover':'linear-gradient(170deg,'+RENK[v.r][0]+','+RENK[v.r][1]+')';so.innerHTML='<div class="bant"></div><div class="arma">'+arma(s,v,f)+'</div><h2>'+s+'</h2><em>'+unvan(v.u)+'</em>';}
   function kutular(sinif,l,alan,ek){ic.className='pic '+sinif;l.forEach(function(q,i){var e=O.el(v[alan]===i&&!(alan==='m'&&f)?'sec':'',ic,q);if(ek)ek(e,i);O.dokun(e,function(){O.ses('tik');v[alan]=i;if(alan==='m'||alan==='d')f='';ciz();});});}
   var SEK={
     Renk:function(){kutular('prenk',RENK.map(function(){return '';}),'r',function(e,i){e.style.background='linear-gradient(135deg,'+RENK[i][0]+','+RENK[i][1]+')';});},
@@ -137,8 +169,10 @@ function duzenle(bitti){
     Resim:function(){var l=['<b>Yok</b>'],i;for(i=1;i<20+OYUN.length;i++)l.push(resim(i)?O.svg(resim(i)):null);ic.className='pic presim';l.forEach(function(q,i){if(q===null)return;var e=O.el(v.m===i&&!f?'sec':'',ic,q);O.dokun(e,function(){O.ses('tik');v.m=i;f='';ciz();});});},
     'Çerçeve':function(){kutular('pdesen',CER.map(function(c,i){var w={r:v.r,d:v.d,m:v.m,c:i,u:0};return arma(s,w,f)+'<span>'+c[0]+'</span>';}),'c');},
     Unvan:function(){
-      ic.className='pic punvan';UNVAN.slice(us*16,us*16+16).forEach(function(q,i){i+=us*16;var e=O.el(v.u===i?'sec':'',ic,q);O.dokun(e,function(){O.ses('tik');v.u=i;ciz();});});
-      var n=M.ceil(UNVAN.length/16),y=O.el('usayfa',ic),b1=dg(y,O.ok(270),function(){us=(us+n-1)%n;ciz();});O.el('',y,'<b>'+(us+1)+' / '+n+'</b>');dg(y,O.ok(90),function(){us=(us+1)%n;ciz();});
+      ic.className='pic punvan';UL.slice(us*16,us*16+16).forEach(function(i){
+        var q=KILIT[i-UNVAN.length],kap=q&&v.u!==i&&!ac(q),e=O.el((v.u===i?'sec ':'')+(kap?'kilitli':q?'bas_':''),ic,kap?O.svg('<path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#8fa1b1" stroke-width="11"/><rect x="16" y="44" width="68" height="50" rx="9" fill="#8fa1b1"/>')+q[0]+'<small>'+oyun(q[1]).ad+': '+q[4]+'</small>':unvan(i));
+        O.dokun(e,function(){if(kap){O.ses('kotu');return;}O.ses('tik');v.u=i;ciz();});});
+      var n=M.ceil(UL.length/16),y=O.el('usayfa',ic),b1=dg(y,O.ok(270),function(){us=(us+n-1)%n;ciz();});O.el('',y,'<b>'+(us+1)+' / '+n+'</b>');dg(y,O.ok(90),function(){us=(us+1)%n;ciz();});
     },
     Vitrin:function(){
       ic.className='pic vitrin';

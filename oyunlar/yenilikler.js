@@ -1,6 +1,9 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'24 Aralık 2026',b:'Fırının kızışması',l:[
+  'Simit Fırını’nda Sıcak eller yeteneği güçlendi. Seviyesi arttıkça fırın çok daha az dokunuşla kızışır. Aldığın seviyeler duruyor.'
+]},
 {g:'24 Aralık 2026',b:'Karşıya Geç, Kaçış Odası ve ziyaretçiler',l:[
   'Karşıya Geç baştan yapıldı. Yol yukarı doğru hiç bitmeden uzar, engeller ve yerler her oyunda rastgele gelir.',
   'Kaçış Odası’nda sıra isteyen kilitler yanlışı ancak hepsi girilince söyler. Bölümler kolaydan zora sıralandı.',
