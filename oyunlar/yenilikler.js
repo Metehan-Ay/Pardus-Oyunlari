@@ -1,6 +1,10 @@
 /* Yenilikler penceresi. En yeni sürüm en üstte. g: tarih, b: eski sürümler listesinde görünen kısa başlık.
    Yalnız oyuncunun işine yarayan şeyler yazılır: yeni oyun, değişen kural, taşınan düğme. Teknik ayrıntı ve ufak düzeltme yazılmaz. */
 window.PARDUS_YENILIK=[
+{g:'25 Aralık 2026',b:'Ziyaretçiler daha insaflı',l:[
+  'Simit Fırını’nda ziyaretçiler %40 daha az simit götürür ve elindekinin en çok %60 kadarını alabilir. Yavaşlama cezası en çok 5 dakika sürer.',
+  'Yetenek ağacına Tatlı dil eklendi. Ortadaki Ana maya’dan hemen sonra alınabilir, dolunca bu sınır %15 olur.'
+]},
 {g:'24 Aralık 2026',b:'Fırının kızışması',l:[
   'Simit Fırını’nda Sıcak eller yeteneği güçlendi. Seviyesi arttıkça fırın çok daha az dokunuşla kızışır. Aldığın seviyeler duruyor.'
 ]},

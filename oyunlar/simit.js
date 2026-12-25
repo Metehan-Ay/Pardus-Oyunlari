@@ -46,7 +46,7 @@ basla:function(a){
   var gec=SAAT()-s.son,sn0=Math.max(0,gec/1000),an=Array.isArray(s.an)&&s.an.length===7&&s.an.every(isFinite)?s.an:null,ekk=0,G0=E.gelir(s),ruya=false,cayi=0;
   s.etk=s.etk.filter(function(e){if(e.k==='b')return true;if(e.k==='p'||e.k==='n'&&e.i!==undefined)return false;if(E.URK.indexOf(e.k)>=0)ekk+=G0*(e.c-1)*Math.min(e.t,sn0);e.t-=sn0;return e.t>0;});
   if(an){ekk+=G0*6*Math.max(0,Math.min(an[0],sn0));akin=Math.max(0,an[0]-sn0);ber=Math.max(0,an[1]-sn0);kiz=Math.max(0,an[4]-sn0);yedi=Math.max(0,an[6]);}
-  var kaz=E.ilerle(s,SAAT())+ekk;E.kazan(s,ekk);if(gec>6e5){if(kaz>0&&Math.random()<E.yt(s,'g2')){ruya=true;E.kazan(s,kaz);kaz*=2;}E.vardiya(s,gec);}
+  s.etk.forEach(function(e){if(e.k==='u'&&e.c<1)e.t=Math.min(e.t,300);});var kaz=E.ilerle(s,SAAT())+ekk;E.kazan(s,ekk);if(gec>6e5){if(kaz>0&&Math.random()<E.yt(s,'g2')){ruya=true;E.kazan(s,kaz);kaz*=2;}E.vardiya(s,gec);}
   if(gec>3e5&&kaz>0&&s.yet.na){var yas=kaz*E.yt(s,'na');E.kazan(s,yas);kaz+=yas;}
   var uzun=gec>36e5;if(uzun&&s.yet.ne){var kys=0;for(var ks=0;ks<Math.min(24,gec/36e5);ks++)if(Math.random()<E.yt(s,'ne'))kys+=Math.max(1,Math.floor(s.yil*.0005));s.sus+=kys;}
   if(gec>36e5&&s.yet.h3)E.etkiEkle(s,'c',2,E.yt(s,'h3')*60);if(gec>72e5&&s.yet.g4)ilkD=true;var bit0=E.tarifBak(s,SAAT()),dolu=E.durum(s,SAAT())===2,insB=E.insBak(s,SAAT());s.el=SAAT();var ilkA=E.gunBak(s,s.el)&&s.yet.nb&&G0>0?E.dakika(s,E.yt(s,'nb')):0;E.kazan(s,ilkA);if(uzun&&s.yet.ng&&G0>0)akin+=E.yt(s,'ng');if(uzun&&!s.olay.bek&&Math.random()<E.yt(s,'nc'))s.olay.z=6;E.basarimBak(s);
@@ -273,9 +273,11 @@ function resKoy(k,fn){if(!resK[k]){var i=new Image();i.src=resim(fn,4).toDataURL
   function sureAd(n){return n<60?n+' saniye':((n/60)+'').replace('.',',').slice(0,3)+' dakika';}
   // Şans tutmazsa kasanın büyük bir parçası gider; kasa boşsa eksik kalan üretimden çıkar, yani parayı önce harcamak kaybı önlemez
   var h={l:[],n:null,nadir:function(p,c){var t=Math.random()<p*(1+E.yt(s,'wa'));h.n={p:p,t:t};if(!t)h.kayip(c||1);return t;},dk:function(n){return E.dakika(s,n,G);},
-    kayip:function(c){var b=h.dk(30)*c,k=Math.floor(Math.max(Math.min(s.para*.9,b),s.para*.4*c)*(1-E.yt(s,'wb')));if(k>0){s.para-=k;h.l.push(['−'+yz(k)+' simit',0]);}if(k<b*.5&&G>0)h.et('u',.5,Math.round(Math.max(60,Math.min(600,(b-k)/G))));},
+    // Ziyaretçinin götürdüğü simit %40 azaltıldı (AZ), Tatlı dil daha da azaltır. Bir seferde eldeki simidin en çok %60'ı gider, Tatlı dil dolunca %15'i. Simit yetmezse kalanı yavaşlama cezası olur: 1-5 dakika
+    AZ:function(){return .6*(1-E.yt(s,'wk'));},
+    kayip:function(c){var w=1-E.yt(s,'wb'),o=h.AZ()*w,b=h.dk(30)*c*o,yok=s.para*.6<b*.5,k=Math.floor(Math.min(Math.max(b,s.para*.4*c*o),s.para*(.6-.9*E.yt(s,'wk'))*w));if(k>0){s.para-=k;h.l.push(['−'+yz(k)+' simit',0]);}if(yok&&G>0)h.et('u',.5,Math.round(Math.max(60,Math.min(300,(b-k)/G))));},
     ver:function(n){var k=h.dk(n)*(1+E.yt(s,'wc'));E.kazan(s,k);h.l.push(['+'+yz(k)+' simit',1]);},
-    al:function(n){var k=Math.floor(Math.min(s.para*.25,h.dk(n)));if(k<1)return;s.para-=k;h.l.push(['−'+yz(k)+' simit',0]);},
+    al:function(n){var k=Math.floor(Math.min(s.para*.25,h.dk(n))*h.AZ());if(k<1)return;s.para-=k;h.l.push(['−'+yz(k)+' simit',0]);},
     et:function(k,c,t,i){if(c>=1||k==='f')t*=1.25*(1+E.yt(s,'s2'));E.etkiEkle(s,k,c,t,i);h.l.push([O.simitEtkiAd({k:k,c:c,i:i})+', '+sureAd(t),+(c>=1||k==='f')]);},
     hat:function(k){if(s.hat[k])return;s.hat[k]=1;h.l.push(['Yeni hatıra',1]);},
     tarif:function(p){if(!s.tez.length)return false;var n=SAAT();s.tez.forEach(function(q){var z=q.s-n;q.s=n+z*p;q.b=Math.min(q.b,n);});h.l.push(['Tarif hızlandı',1]);return true;},

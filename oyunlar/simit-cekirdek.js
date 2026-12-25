@@ -140,10 +140,12 @@ var DAL=[
   ['we','Anı duvarı',5,.02,art('Her hatıra bütün üretimi # artırır'),9],
   ['wf','Ata yadigârı',5,.01,art('Aldığın her 10 yetenek seviyesi dokunuşu # güçlendirir'),4],
   ['wg','Harçlık',5,.5,kat('Yeni nesil, eski fırının # dakikalık üretimiyle başlar'),10],
-  ['wh','Soyağacı',1,.01,function(){return 'Her yıldız susam üretimi %5 yerine %6 artırır';},13]]}];
+  ['wh','Soyağacı',1,.01,function(){return 'Her yıldız susam üretimi %5 yerine %6 artırır';},13],
+  // Doğrudan Ana maya'ya bağlıdır ve ucuzdur, ilk devirden sonra alınabilir
+  ['wk','Tatlı dil',5,.1,function(v){return 'Ziyaretçiler elindeki simidin en çok %'+yz1(60-90*v)+' kadarını götürebilir, kaybın da %'+yz1(v*100)+' azalır';},-1,1,1.6]]}];
 var YBED=[1,4,20,150,1500,1.5e4,2e5,3,15,60,500,4000,2e4,4e4,6e5],YBUY=[1.5,1.6,1.7,1.8,1.9,2,2.2,1.5,1.6,1.7,1.8,1.9,1.9,2,2];
 var AGAC=[{id:'mr',ad:'Ana maya',ac:art('Aldığın her yetenek seviyesi üretimi # artırır'),n:5,v:.002,f:1,b:2,dal:-1,s:0}];
-DAL.forEach(function(d,i){d.l.forEach(function(q,j){AGAC.push({id:q[0],ad:q[1],n:q[2],v:q[3],ac:q[4],f:q[6]||YBED[j],b:q[7]||YBUY[j],dal:i,s:j+1,on:j?d.l[q[5]][0]:'mr'});});});
+DAL.forEach(function(d,i){d.l.forEach(function(q,j){AGAC.push({id:q[0],ad:q[1],n:q[2],v:q[3],ac:q[4],f:q[6]||YBED[j],b:q[7]||YBUY[j],dal:i,s:j+1,on:j&&q[5]>=0?d.l[q[5]][0]:'mr'});});});
 var AG={};AGAC.forEach(function(q){AG[q.id]=q;});
 var TARIF=['Sokak simidi','Ankara simidi','İzmir gevreği','Pekmezli simit','Çıtır simit','Kaşarlı simit','Zeytinli simit','Sucuklu simit','Tereyağlı simit','Ayçekirdekli simit','Haşhaşlı simit','Çörek otlu simit','Kandil simidi','Tahinli çörek','Peynirli açma','Zeytinli açma','Patatesli poğaça','Dereotlu poğaça','Cevizli çörek','Mahlepli çörek','Tam buğday simidi','Çavdar simidi','Mısır unlu simit','Siyez simidi','Yulaflı simit','Pastırmalı simit','Acılı simit','Kekikli simit','Biberiyeli simit','Domatesli simit','Sarımsaklı simit','Ballı simit','Tarçınlı simit','Fındıklı simit','Antep fıstıklı simit','Çikolatalı simit','Kahveli simit','Portakallı simit','Vanilyalı simit','Karamelli simit','Çift kavrulmuş simit','Odun ateşi simidi','Taş devri simidi','Saray simidi','Kervan simidi','İpek Yolu simidi','Boğaz simidi','Kutup simidi','Çöl simidi','Volkan simidi','Bulut simidi','Ay simidi','Mars simidi','Yerçekimsiz simit','Işık hızında simit','Antimadde simidi','Kuantum simidi','Zamansız simit','Paralel simit','Kusursuz simit'];
 var HEDEF=['Altın','Yakut','Zümrüt','Safir','Ametist','Ay Taşı','Kehribar','Buz','Ateş','Gece','Elmas','Meteor','Kuyruklu Yıldız','Galaksi','Nova','Mercan','Safran','Obsidyen','Opal','Aurora','Bulutsu','Pulsar','Kuasar','Süpernova','Gök Kuşağı','Zaman','Ejderha','Anka','Evren','Sonsuz'].map(function(a){return{ad:a+' Simit',f:0};});
